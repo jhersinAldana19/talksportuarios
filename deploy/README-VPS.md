@@ -5,7 +5,7 @@ Sigue el manual del administrador de la VPS: `vps-alojar-otro-proyecto.md`. Cadd
 | Dato | Valor |
 | --- | --- |
 | `<p>` / `name:` | `talksportuarios` / `tecport-talksportuarios` |
-| Carpeta | `/home/academyadmin/talksportuarios` |
+| Carpeta | `/home/devacademy/talksportuarios` (usuario SSH `devacademy`, con sudo) |
 | Alias en `tecport-edge` | `talksportuarios-web` |
 | Puerto interno | `3000` (Next.js 16, standalone) |
 | Sitio de Caddy | `/srv/edge/sites/talksportuarios.caddy` (copia de `deploy/talksportuarios.caddy`) |
