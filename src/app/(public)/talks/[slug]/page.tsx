@@ -78,7 +78,7 @@ export default async function TalkPage({ params }: PageProps<"/talks/[slug]">) {
       </nav>
 
       <header className="mb-6">
-        <h1 className="max-w-3xl text-2xl leading-tight font-medium tracking-tight text-titulo sm:text-4xl">
+        <h1 className="max-w-3xl text-[2rem] leading-[2.5rem] font-light text-titulo sm:text-[3rem] sm:leading-[3.5rem]">
           {talk.titulo}
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-texto/70">
@@ -105,7 +105,7 @@ export default async function TalkPage({ params }: PageProps<"/talks/[slug]">) {
       <div className="mt-8 grid gap-10 md:grid-cols-[1fr_16rem]">
         <div className="space-y-8">
           <section aria-labelledby="titulo-resumen">
-            <h2 id="titulo-resumen" className="mb-3 text-xl font-semibold text-titulo">
+            <h2 id="titulo-resumen" className="mb-3 text-[2rem] leading-[2.5rem] font-light text-titulo">
               Resumen
             </h2>
             <p className="max-w-prose leading-relaxed text-texto/90">{talk.resumen}</p>
@@ -113,7 +113,7 @@ export default async function TalkPage({ params }: PageProps<"/talks/[slug]">) {
 
           {talk.puntosClave.length > 0 && (
             <section aria-labelledby="titulo-puntos">
-              <h2 id="titulo-puntos" className="mb-3 text-xl font-semibold text-titulo">
+              <h2 id="titulo-puntos" className="mb-3 text-[2rem] leading-[2.5rem] font-light text-titulo">
                 Puntos clave
               </h2>
               <ul className="max-w-prose list-disc space-y-2 pl-5 text-texto/90">
@@ -128,7 +128,7 @@ export default async function TalkPage({ params }: PageProps<"/talks/[slug]">) {
         <aside className="space-y-6">
           {talk.invitados.length > 0 && (
             <section aria-labelledby="titulo-invitados">
-              <h2 id="titulo-invitados" className="text-base font-semibold text-titulo">
+              <h2 id="titulo-invitados" className="text-[2rem] leading-[2.5rem] font-light text-titulo">
                 {talk.invitados.length === 1 ? "Invitado" : "Invitados"}
               </h2>
               <ul className="mt-3 space-y-4">
@@ -148,7 +148,7 @@ export default async function TalkPage({ params }: PageProps<"/talks/[slug]">) {
 
           {talk.tags.length > 0 && (
             <section aria-labelledby="titulo-temas">
-              <h2 id="titulo-temas" className="text-base font-semibold text-titulo">
+              <h2 id="titulo-temas" className="text-[2rem] leading-[2.5rem] font-light text-titulo">
                 Temas
               </h2>
               <ul className="mt-3 space-y-1 text-sm text-texto/80">

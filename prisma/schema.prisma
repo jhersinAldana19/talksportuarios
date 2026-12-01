@@ -236,7 +236,7 @@ model ConfiguracionSitio {
   colorSecundario String
   /// Terciario (claro).
   colorTerciario  String
-  /// Logo personalizado (ruta /… o URL). Null = logo SVG de marca.
+  /// Logo personalizado (ruta /… o URL). Null = logo oficial 2026.
   logoUrl         String?
   /// Imagen hero del inicio.
   heroUrl         String

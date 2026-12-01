@@ -42,7 +42,7 @@ export default async function EventosPage() {
       {datosEstructurados.length > 0 && <JsonLd datos={datosEstructurados} />}
 
       <header className="mb-8">
-        <h1 className="text-2xl font-medium tracking-tight text-titulo sm:text-3xl">Próximos eventos</h1>
+        <h1 className="text-[2rem] leading-[2.5rem] font-light text-titulo sm:text-[3rem] sm:leading-[3.5rem]">Próximos eventos</h1>
         <p className="mt-3 max-w-prose text-texto/80">
           Una visita a bordo y el primer encuentro presencial, ambos con cupo por WhatsApp.
         </p>

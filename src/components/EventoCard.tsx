@@ -13,11 +13,11 @@ export function EventoDestacado({ evento }: { evento: EventoConRelaciones }) {
   return (
     <article className="flex items-start gap-4 sm:gap-6">
       <p className="shrink-0 text-titulo">
-        <span className="block text-3xl font-medium leading-none tracking-tight">{dia}</span>
+        <span className="block text-3xl font-light leading-none">{dia}</span>
         <span className="mt-1 block text-sm">{mes}</span>
       </p>
       <div className="min-w-0">
-        <h2 className="text-2xl font-medium leading-snug tracking-tight text-titulo sm:text-3xl">{evento.titulo}</h2>
+        <h2 className="text-[2rem] leading-[2.5rem] font-light text-titulo">{evento.titulo}</h2>
         {lugar && <p className="mt-3 text-sm text-texto/75">{lugar}</p>}
         {evento.cupoLimitado && <p className="mt-1 text-sm text-texto/75">Cupo limitado</p>}
         <p className="mt-3 max-w-prose text-sm leading-relaxed text-texto/85">{evento.descripcion}</p>
@@ -43,7 +43,7 @@ export function LineaEvento({ evento }: { evento: EventoConRelaciones }) {
         <span className="mt-1 block text-sm">{mes.toLocaleLowerCase("es-PE")}</span>
       </span>
       <span className="min-w-0">
-        <span className="block font-medium leading-snug text-titulo group-hover:text-magenta">{evento.titulo}</span>
+        <span className="block text-base leading-5 font-bold text-titulo group-hover:text-magenta">{evento.titulo}</span>
         {detalle && <span className="mt-1 block text-sm text-texto/70">{detalle}</span>}
       </span>
     </>

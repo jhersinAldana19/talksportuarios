@@ -38,7 +38,7 @@ export function MenuConfiguracion() {
               <Icono />
             </span>
             <span className="flex min-w-0 flex-col gap-0.5">
-              <span className="text-sm font-semibold leading-snug">{s.texto}</span>
+              <span className="text-base leading-5 font-bold">{s.texto}</span>
               <span className="hidden text-xs font-normal leading-snug text-texto/65 sm:block">
                 {s.descripcionCorta}
               </span>

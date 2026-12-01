@@ -20,7 +20,7 @@ export function EncabezadoAdmin({
           </Link>
         )}
         <h1
-          className={`${volver ? "mt-3 sm:mt-4" : ""} text-2xl font-medium tracking-tight text-titulo sm:text-4xl`}
+          className={`${volver ? "mt-3 sm:mt-4" : ""} text-[2rem] leading-[2.5rem] font-light text-titulo`}
         >
           {titulo}
         </h1>

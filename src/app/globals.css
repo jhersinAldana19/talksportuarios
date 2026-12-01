@@ -7,32 +7,31 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
-  Marca (primario / secundario / terciario).
-  Por defecto = oficial Talks Portuarios. El layout puede sobrescribir
-  --brand-* desde la BD (panel → Marca).
+  Marca 2026 (primario = Blue 500, secundario = Magenta 500, terciario = blanco).
+  El layout puede sobrescribir --brand-* desde la BD (panel → Marca).
 */
 :root {
   color-scheme: light;
-  --brand-primario: #111966;
-  --brand-secundario: #e60d55;
-  --brand-terciario: #fefdfd;
-  --brand-primario-oscuro: #0b1049;
-  --brand-secundario-oscuro: #c20a47;
+  --brand-primario: #252875;
+  --brand-secundario: #db165a;
+  --brand-terciario: #ffffff;
+  --brand-primario-oscuro: #1a1c56;
+  --brand-secundario-oscuro: #c0124e;
 
-  --fondo: #f4f5fb;
-  --superficie: #fefdfd;
-  --texto: #1b1d3b;
+  --fondo: #f1f1f8;
+  --superficie: #ffffff;
+  --texto: #1a1a1a;
   --titulo: var(--brand-primario);
   --borde: color-mix(in srgb, var(--brand-primario) 12%, transparent);
   --suave: color-mix(in srgb, var(--brand-primario) 6%, transparent);
-  --panel: color-mix(in srgb, var(--brand-primario) 12%, #fefdfd);
+  --panel: color-mix(in srgb, var(--brand-primario) 12%, #ffffff);
 }
 
 .dark {
   color-scheme: dark;
   --fondo: color-mix(in srgb, var(--brand-primario) 72%, #000);
   --superficie: color-mix(in srgb, var(--brand-primario) 55%, #000);
-  --texto: #e6e7f2;
+  --texto: #e4e4e4;
   --titulo: var(--brand-terciario);
   --borde: color-mix(in srgb, var(--brand-terciario) 12%, transparent);
   --suave: color-mix(in srgb, var(--brand-terciario) 8%, transparent);
@@ -56,21 +55,23 @@
   --color-suave: var(--suave);
   --color-panel: var(--panel);
 
-  --font-sans: var(--font-roboto);
-  --font-script: var(--font-dancing);
+  --font-sans: var(--font-inter);
 }
 
 body {
   background: var(--fondo);
   color: var(--texto);
+  font-size: 1rem;
+  line-height: 1.25;
+  font-weight: 400;
 }
 
-/* Inputs y controles heredan Roboto del body (el navegador no lo hace solo). */
+/* La familia se hereda; el tamaño lo pone cada rol (Tailwind o .boton). */
 button,
 input,
 textarea,
 select {
-  font: inherit;
+  font-family: inherit;
 }
 
 /*
@@ -84,10 +85,10 @@ select {
   background: var(--color-magenta);
   color: var(--color-claro);
   border: 0;
-  padding: 0.85rem 1.4rem;
-  font-size: 0.9375rem;
-  line-height: 1.2;
-  font-weight: 500;
+  padding: 0.65rem 1.35rem;
+  font-size: 1.125rem;
+  line-height: 1.555;
+  font-weight: 700;
   letter-spacing: 0;
   text-transform: none;
   border-radius: 3px;
@@ -109,10 +110,11 @@ select {
 */
 .etiqueta-admin {
   display: block;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--titulo);
 }
 
@@ -121,9 +123,9 @@ select {
   margin-top: 0.5rem;
   width: 100%;
   box-sizing: border-box;
-  border: 1px solid rgb(17 25 102 / 0.18);
+  border: 1px solid color-mix(in srgb, var(--brand-primario) 22%, transparent);
   border-radius: 0.65rem;
-  background-color: #eef0f8;
+  background-color: #f1f1f8;
   color: var(--texto);
   padding: 0.75rem 0.9rem;
   font-size: 0.875rem;
@@ -147,8 +149,8 @@ select {
 }
 
 .campo-admin:hover {
-  border-color: rgb(17 25 102 / 0.35);
-  background-color: #e8ebf6;
+  border-color: color-mix(in srgb, var(--brand-primario) 40%, transparent);
+  background-color: #DDDDF0;
 }
 
 .dark .campo-admin:hover {
@@ -260,7 +262,7 @@ textarea.campo-admin {
 
 select.campo-admin {
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23111966' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23252875' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.85rem center;
   background-size: 0.75rem;
@@ -268,7 +270,7 @@ select.campo-admin {
 }
 
 .dark select.campo-admin {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23fefdfd' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 .ayuda-admin {
@@ -290,25 +292,25 @@ select.campo-admin {
   background: color-mix(in srgb, var(--color-magenta) 6%, var(--superficie));
 }
 
-@layer components {
-  .enlace {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.75rem;
-    line-height: 1.3;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-titulo);
-  }
+/* Fuera de @layer, igual que .boton: Turbopack a veces no emite cambios dentro de @layer. */
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 1.125rem;
+  line-height: 1.555;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-titulo);
+  text-decoration: none;
+}
 
-  .enlace:hover {
-    color: var(--color-magenta);
-  }
+.enlace:hover {
+  color: var(--color-magenta);
+}
 
-  .enlace:focus-visible {
-    outline: 2px solid var(--color-magenta);
-    outline-offset: 3px;
-  }
+.enlace:focus-visible {
+  outline: 2px solid var(--color-magenta);
+  outline-offset: 3px;
 }

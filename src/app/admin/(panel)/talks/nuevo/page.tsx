@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { FormularioTalk } from "@/components/admin/FormularioTalk";
 import { fechaISOLima } from "@/lib/formato";
@@ -16,6 +17,7 @@ export default function PaginaNuevoTalk() {
 }
 
 async function Nuevo() {
+  await connection();
   const invitados = await listarInvitadosAsignables();
 
   return (

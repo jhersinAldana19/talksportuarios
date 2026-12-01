@@ -97,7 +97,7 @@ async function Inicio() {
           .fichas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
         }
       `}</style>
-      <h1 className="text-3xl font-medium tracking-tight text-titulo sm:text-4xl">Panel</h1>
+      <h1 className="text-[2rem] leading-[2.5rem] font-light text-titulo sm:text-[3rem] sm:leading-[3.5rem]">Panel</h1>
       <p className="mt-3 max-w-prose leading-relaxed text-texto/80">
         Lo que publiques se ve en el sitio. Un registro nuevo queda en borrador hasta que lo pases a publicado.
       </p>

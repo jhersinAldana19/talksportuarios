@@ -31,7 +31,7 @@ export default async function TalksPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
       <header className="mb-8 max-w-3xl">
-        <h1 className="text-2xl font-medium tracking-tight text-titulo sm:text-3xl">Talks</h1>
+        <h1 className="text-[2rem] leading-[2.5rem] font-light text-titulo sm:text-[3rem] sm:leading-[3.5rem]">Talks</h1>
         <p className="mt-3 max-w-prose leading-relaxed text-texto/80">
           Tres series del archivo: Talks, Next Generation y Edición especial.
         </p>

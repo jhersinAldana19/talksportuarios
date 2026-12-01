@@ -49,10 +49,11 @@ export function MenuPanelMovil({ logoUrl }: { logoUrl?: string | null }) {
           background: rgb(254 253 253 / 0.06);
           color: var(--color-claro);
           padding: 0.55rem 0.85rem;
-          font-size: 0.75rem;
-          font-weight: 600;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
+          font-size: 1.125rem;
+          line-height: 1.555;
+          font-weight: 700;
+          letter-spacing: 0;
+          text-transform: none;
           cursor: pointer;
         }
         .menu-panel-boton:hover { background: rgb(254 253 253 / 0.12); }
@@ -66,7 +67,7 @@ export function MenuPanelMovil({ logoUrl }: { logoUrl?: string | null }) {
           z-index: 60;
           border: 0;
           padding: 0;
-          background: rgb(8 12 40 / 0.55);
+          background: rgb(8 9 29 / 0.55);
           opacity: 0;
           pointer-events: none;
           transition: opacity 0.22s ease;

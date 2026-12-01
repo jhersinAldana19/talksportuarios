@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { FormularioTalk, type ValoresTalk } from "@/components/admin/FormularioTalk";
 import { fechaISOLima } from "@/lib/formato";
@@ -18,6 +19,7 @@ export default function PaginaEditarTalk({ params }: { params: Promise<{ id: str
 }
 
 async function Editar({ params }: { params: Promise<{ id: string }> }) {
+  await connection();
   const { id } = await params;
   const [talk, invitados] = await Promise.all([obtenerTalkAdmin(id), listarInvitadosAsignables()]);
   if (!talk) notFound();

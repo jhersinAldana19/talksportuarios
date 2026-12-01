@@ -48,8 +48,8 @@ export default async function AliadosPage() {
         }
         .pagina-aliados > header h1 {
           font-size: 2rem;
-          line-height: 1.15;
-          letter-spacing: -0.02em;
+          line-height: 2.5rem;
+          letter-spacing: 0;
         }
         .pagina-aliados > header p {
           margin-top: 1rem;
@@ -85,10 +85,10 @@ export default async function AliadosPage() {
           display: block;
           margin-top: 0.75rem;
           max-width: 34rem;
-          font-size: 1.35rem;
-          font-weight: 500;
-          line-height: 1.45;
-          letter-spacing: -0.02em;
+          font-size: 1.5rem;
+          font-weight: 300;
+          line-height: 2.25rem;
+          letter-spacing: 0;
           color: var(--titulo);
         }
         .aliado-destacado:hover .frase,
@@ -97,10 +97,10 @@ export default async function AliadosPage() {
         }
         .aliado-destacado .titulo {
           display: block;
-          font-size: 1.35rem;
-          font-weight: 500;
-          line-height: 1.45;
-          letter-spacing: -0.02em;
+          font-size: 1.5rem;
+          font-weight: 300;
+          line-height: 2.25rem;
+          letter-spacing: 0;
           color: var(--titulo);
         }
         .aliado-destacado .patrocinado {
@@ -135,7 +135,9 @@ export default async function AliadosPage() {
         }
         .aliado-fila .nombre {
           display: block;
-          font-weight: 500;
+          font-size: 1rem;
+          font-weight: 700;
+          line-height: 1.25rem;
           color: var(--titulo);
         }
         .aliado-fila:hover .nombre { color: var(--color-magenta); }
@@ -157,7 +159,7 @@ export default async function AliadosPage() {
             padding-top: 4rem;
             padding-bottom: 5.5rem;
           }
-          .pagina-aliados > header h1 { font-size: 2.35rem; }
+          .pagina-aliados > header h1 { font-size: 3rem; line-height: 3.5rem; }
           .aliado-destacado {
             flex-direction: row;
             align-items: center;
@@ -182,7 +184,7 @@ export default async function AliadosPage() {
       {aliados.length > 0 && <JsonLd datos={listado} />}
 
       <header>
-        <h1 className="font-medium tracking-tight text-titulo">Aliados</h1>
+        <h1 className="font-light text-titulo">Aliados</h1>
         <p className="text-texto/80">Cursos y becas para la comunidad.</p>
       </header>
 

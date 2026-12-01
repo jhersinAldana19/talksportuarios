@@ -23,7 +23,7 @@ async function Contenido() {
 
   return (
     <section>
-      <h2 className="text-xl font-medium tracking-tight text-titulo">{seccion.texto}</h2>
+      <h2 className="text-2xl leading-9 font-light text-titulo">{seccion.texto}</h2>
       <p className="mt-2 max-w-prose text-texto/80">{seccion.descripcion}</p>
 
       <h3 className="mt-10 text-base font-medium text-titulo">Nuevo administrador</h3>

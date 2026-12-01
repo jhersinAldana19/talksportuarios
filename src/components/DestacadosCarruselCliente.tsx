@@ -91,16 +91,16 @@ export function DestacadosCarruselCliente({ slides }: { slides: DestacadoSlide[]
           align-items: flex-start;
           gap: 0.85rem;
           padding: 1.15rem 1.15rem 1.25rem;
-          background: rgb(17 25 102 / 0.82);
+          background: rgb(8 9 29 / 0.72);
           color: var(--color-claro);
         }
         .destacados-titulo {
           margin: 0;
           max-width: 36rem;
-          font-size: 1.15rem;
-          font-weight: 500;
-          line-height: 1.3;
-          letter-spacing: -0.02em;
+          font-size: 1.5rem;
+          font-weight: 300;
+          line-height: 2.25rem;
+          letter-spacing: 0;
         }
         .destacados-etiqueta {
           font-size: 0.8rem;

@@ -413,7 +413,7 @@ export function FormularioDestacado({
       </div>
 
       <aside className="lg:sticky lg:top-24 lg:self-start">
-        <p className="text-xs font-semibold tracking-[0.14em] text-titulo uppercase">Vista previa</p>
+        <p className="text-sm font-medium text-titulo">Vista previa</p>
         <div className="mt-3 overflow-hidden border border-borde bg-marino">
           <div className="relative aspect-video bg-marino">
             {preview.imagen ? (

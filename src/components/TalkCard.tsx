@@ -47,13 +47,13 @@ export function TalkCard({ talk, prioridad = false }: { talk: TalkResumen; prior
         </div>
         <div className="grid flex-1 grid-cols-[4.5rem_1fr] gap-3 bg-panel px-4 py-5">
           <p className="text-titulo">
-            <span className="block text-4xl font-medium leading-none tracking-tight whitespace-nowrap">{dato.grande}</span>
+            <span className="block text-4xl font-light leading-none whitespace-nowrap">{dato.grande}</span>
             <span className="mt-1 block text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
               {dato.chico}
             </span>
           </p>
           <div className="flex min-w-0 flex-col">
-            <h3 className="font-medium leading-snug text-titulo">{talk.titulo}</h3>
+            <h3 className="text-base leading-5 font-bold text-titulo">{talk.titulo}</h3>
             <p className="mt-2 text-sm leading-relaxed text-texto/70">
               {ETIQUETA_SERIE[talk.serie]}
               {talk.edicion ? `, ${formatearDuracion(talk.duracionMin)}` : ""}

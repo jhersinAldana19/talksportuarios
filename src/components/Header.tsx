@@ -72,12 +72,13 @@ export function Header({ logoUrl = null }: { logoUrl?: string | null }) {
           padding: 0 0.85rem 1.05rem;
           border-bottom: 3px solid transparent;
           color: #ffffff;
-          font-family: var(--font-roboto), Roboto, sans-serif;
+          font-family: var(--font-inter), Inter, sans-serif;
           font-style: normal;
-          font-weight: 400;
-          font-size: 13px;
-          line-height: 16.25px;
-          text-transform: uppercase;
+          font-weight: 700;
+          font-size: 16px;
+          line-height: 20px;
+          letter-spacing: 0;
+          text-transform: none;
           white-space: nowrap;
           transition: color 0.15s ease, border-color 0.15s ease;
         }
@@ -99,7 +100,7 @@ export function Header({ logoUrl = null }: { logoUrl?: string | null }) {
           box-shadow: inset 3px 0 0 var(--color-claro);
           background: rgb(254 253 253 / 0.08);
         }
-        @media (min-width: 768px) {
+        @media (min-width: 1024px) {
           .cabecera-barra { min-height: 5.75rem; }
           .cabecera-acciones {
             align-items: flex-end;
@@ -133,7 +134,7 @@ export function Header({ logoUrl = null }: { logoUrl?: string | null }) {
           </nav>
 
           <div className="cabecera-util">
-            <ul className="hidden items-center gap-1 md:flex">
+            <ul className="hidden items-center gap-1 lg:flex">
               {redes.map((red) => (
                 <li key={red.texto}>
                   <EnlaceRed {...red} />
@@ -192,7 +193,7 @@ export function Header({ logoUrl = null }: { logoUrl?: string | null }) {
                       <Link
                         href={e.href}
                         aria-current={activa ? "page" : undefined}
-                        className="cabecera-movil-enlace block px-3 py-3 hover:bg-white/10"
+                        className="cabecera-movil-enlace block px-3 py-3 font-bold hover:bg-white/10"
                       >
                         {e.texto}
                       </Link>

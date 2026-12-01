@@ -1,4 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
+import { connection } from "next/server";
 import { Prisma } from "@/generated/prisma/client";
 import { Estado, Serie, type Estado as TipoEstado, type Serie as TipoSerie } from "@/generated/prisma/enums";
 import { fechaMediodiaLima } from "@/lib/formato";
@@ -159,6 +160,9 @@ export async function talksPublicadosPorMesAdmin(mesesAtras = 12): Promise<{
   provisionales: number;
 }> {
   const n = Math.min(36, Math.max(3, Math.floor(mesesAtras)));
+  // Next 16 prerenderiza el panel. new Date() cambia en cada render y lo rechaza
+  // si no se espera la petición real. El gráfico es del administrador, no es página estática.
+  await connection();
   const [fechas, borradores, provisionales] = await Promise.all([
     prisma.talk.findMany({
       where: { estado: "PUBLICADO" },

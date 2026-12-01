@@ -17,6 +17,9 @@ export type EntradaMarca = {
 
 type Resultado<T> = { ok: true; datos: T } | { ok: false; error: string };
 
+/** Hex de la marca anterior a la identidad 2026. Si la BD sigue con estos, se lee la paleta nueva. */
+const MARCA_ANTERIOR = { colorPrimario: "#111966", colorSecundario: "#e60d55" };
+
 function aMarca(fila: {
   colorPrimario: string;
   colorSecundario: string;
@@ -24,12 +27,22 @@ function aMarca(fila: {
   logoUrl: string | null;
   heroUrl: string;
 }): MarcaSitio {
-  return {
+  const marca: MarcaSitio = {
     colorPrimario: fila.colorPrimario,
     colorSecundario: fila.colorSecundario,
     colorTerciario: fila.colorTerciario,
     logoUrl: fila.logoUrl,
     heroUrl: fila.heroUrl,
+  };
+  const esAnterior =
+    marca.colorPrimario.toLowerCase() === MARCA_ANTERIOR.colorPrimario &&
+    marca.colorSecundario.toLowerCase() === MARCA_ANTERIOR.colorSecundario;
+  if (!esAnterior) return marca;
+  return {
+    ...marca,
+    colorPrimario: MARCA_OFICIAL.colorPrimario,
+    colorSecundario: MARCA_OFICIAL.colorSecundario,
+    colorTerciario: MARCA_OFICIAL.colorTerciario,
   };
 }
 

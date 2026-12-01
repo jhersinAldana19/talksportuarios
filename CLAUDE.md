@@ -83,10 +83,10 @@ docs/
 
 ## Identidad visual (oficial)
 
-- Principal: `#111966` (`marino`) · Secundario: `#e60d55` (`magenta`) · Terciario: `#fefdfd` (`claro`)
-- Logo: `docs/marca/logo-talks-portuarios.webp` (bandera de 3 olas, la inferior magenta en forma de globo de diálogo). Trazado SVG en `src/components/Logo.tsx`; favicon/iconos en `src/app/` (favicon.ico, icon.png, apple-icon.png).
+- Identidad 2026. Principal: `#252875` (Blue 500, `marino`) · Secundario: `#DB165A` (Magenta 500) · Terciario: `#FFFFFF`. Fondo `#F1F1F8` (Blue 50), texto `#1A1A1A`.
+- Logo: `public/marca/logo-positivo.png` (fondo claro) y `logo-contraste.png` (barra y pie). Componente `src/components/Logo.tsx`. Favicon e iconos en `src/app/` (favicon.ico, icon.png, apple-icon.png), a partir del icono de olas.
 - **Tema claro/oscuro**: clase `dark` en `<html>` (botón `BotonTema` + script anti-parpadeo `lib/tema.ts`). En componentes usar los colores semánticos de `globals.css` (`bg-fondo`, `bg-superficie`, `text-texto`, `text-titulo`, `ring-borde`, `bg-suave`), no `bg-white`/`text-marino` fijos.
-- Tipografía script en "Talks Portuarios" (Dancing Script) y Montserrat. Mobile-first.
+- Tipografía: Inter, según la lámina del manual 2026. Headline 1 Light 64/72 (−1 px) solo en el título del inicio desde escritorio; en el celular ese título baja a 32/40. Títulos de sección en Light 32/40. Texto en Regular 16/20. Menú en Bold 16/20. Botones y enlaces de texto en Bold 18/28. Mobile-first.
 - Botón flotante de WhatsApp visible en todas las páginas públicas.
 
 ## Comandos

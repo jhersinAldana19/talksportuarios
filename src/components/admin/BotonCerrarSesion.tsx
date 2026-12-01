@@ -30,10 +30,11 @@ export function BotonCerrarSesion() {
           background: rgb(254 253 253 / 0.06);
           color: var(--color-claro);
           padding: 0.7rem 1rem;
-          font-size: 0.75rem;
-          font-weight: 600;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
+          font-size: 1.125rem;
+          line-height: 1.555;
+          font-weight: 700;
+          letter-spacing: 0;
+          text-transform: none;
           cursor: pointer;
           transition: background 0.15s ease, border-color 0.15s ease;
         }

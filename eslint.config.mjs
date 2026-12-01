@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Cliente generado por Prisma
     "src/generated/**",
+    // Perfil de navegador de pruebas locales (archivos bloqueados).
+    "tmp-verificacion/**",
   ]),
 ]);
 

@@ -51,8 +51,8 @@ export function FormularioMarca({
           <fieldset className="flex flex-col gap-4">
             <legend className={etiqueta}>Colores de marca</legend>
             <p className={ayuda}>
-              Primario = marino (títulos, barra). Secundario = magenta (botones, acentos). Terciario = claro
-              (texto sobre magenta). Se aplican como variables CSS en todo el sitio.
+              Azul de la identidad 2026 (títulos y barra). Magenta (botones y acentos). Blanco
+              (texto sobre el magenta). Se aplican como variables CSS en todo el sitio.
             </p>
             <div className="grid gap-4 sm:grid-cols-3">
               <label className={etiqueta}>
@@ -215,14 +215,15 @@ export function FormularioMarca({
       </div>
 
       <aside className="lg:sticky lg:top-24 lg:self-start">
-        <p className="text-xs font-semibold tracking-[0.14em] text-titulo uppercase">Vista previa</p>
+        <p className="text-sm font-medium text-titulo">Vista previa</p>
         <div className="mt-3 overflow-hidden border border-borde" style={{ background: preview.primario }}>
           <div className="flex items-center gap-2 px-3 py-3" style={{ color: preview.terciario }}>
             {preview.logo ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={preview.logo} alt="" className="h-8 w-auto max-w-[8rem] object-contain" />
             ) : (
-              <span className="text-sm font-medium">Logo SVG oficial</span>
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src="/marca/logo-contraste.png" alt="" width={1134} height={346} className="h-8 w-auto" />
             )}
           </div>
           <div className="relative aspect-[16/9] bg-black/20">

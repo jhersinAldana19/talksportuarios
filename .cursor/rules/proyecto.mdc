@@ -16,7 +16,7 @@ Este proyecto se empezó con Claude Code y continúa en Cursor. Toda la document
 # Estado actual (25/11/2026)
 
 - Fase 0 y Fase 1 completas. Fase 1b en curso: panel `/admin` con login, CRUD y Configuración (cuenta, marca, acceso).
-- Siguiente dentro de 1b: subida de imágenes a Cloudinary. El sitio público ya tiene la línea visual editorial (títulos en peso medio, enlaces en mayúsculas, bloques `bg-panel`). El panel sigue esa misma línea.
+- Siguiente dentro de 1b: subida de imágenes a Cloudinary. Identidad 2026 aplicada: Inter, azul `#252875`, magenta `#DB165A`, logo oficial en `public/marca/`. Tipografía según la lámina: títulos en Light, menú en Bold 16 px, botones y enlaces en Bold 18 px. El panel usa la misma marca.
 - Repo en GitHub: `tecportglobal2026-bit/talksportuarios`.
 
 # Reglas críticas (resumen; el detalle está en CLAUDE.md)

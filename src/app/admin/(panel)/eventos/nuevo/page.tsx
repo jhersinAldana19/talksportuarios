@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { FormularioEvento } from "@/components/admin/FormularioEvento";
 import { fechaISOLima } from "@/lib/formato";
@@ -17,6 +18,7 @@ export default function PaginaNuevoEvento() {
 }
 
 async function Nuevo() {
+  await connection();
   const [invitados, partners] = await Promise.all([listarInvitadosAsignables(), listarPartnersAsignables()]);
 
   return (

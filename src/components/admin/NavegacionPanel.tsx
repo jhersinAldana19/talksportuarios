@@ -49,8 +49,9 @@ export function NavegacionPanel() {
           padding: 0.7rem 0.85rem;
           border-radius: 0.6rem;
           color: rgb(254 253 253 / 0.88);
-          font-size: 0.875rem;
-          font-weight: 500;
+          font-size: 1rem;
+          font-weight: 700;
+          line-height: 1.25;
           text-decoration: none;
           transition: background 0.15s ease, color 0.15s ease;
         }

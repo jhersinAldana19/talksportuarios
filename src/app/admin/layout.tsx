@@ -15,10 +15,11 @@ export default function LayoutAdmin({ children }: { children: React.ReactNode })
       <style>{`
         .etiqueta-admin {
           display: block;
-          font-size: 0.7rem;
-          font-weight: 600;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
+          font-size: 0.8125rem;
+          font-weight: 500;
+          line-height: 1.25;
+          letter-spacing: 0;
+          text-transform: none;
           color: var(--titulo);
         }
         .campo-admin {
@@ -26,9 +27,9 @@ export default function LayoutAdmin({ children }: { children: React.ReactNode })
           margin-top: 0.5rem;
           width: 100%;
           box-sizing: border-box;
-          border: 1px solid rgb(17 25 102 / 0.18);
+          border: 1px solid color-mix(in srgb, var(--brand-primario) 22%, transparent);
           border-radius: 0.65rem;
-          background-color: #eef0f8;
+          background-color: #f1f1f8;
           color: var(--texto);
           padding: 0.75rem 0.9rem;
           font-size: 0.875rem;
@@ -49,8 +50,8 @@ export default function LayoutAdmin({ children }: { children: React.ReactNode })
           color: color-mix(in srgb, var(--texto) 42%, transparent);
         }
         .campo-admin:hover {
-          border-color: rgb(17 25 102 / 0.35);
-          background-color: #e8ebf6;
+          border-color: color-mix(in srgb, var(--brand-primario) 40%, transparent);
+          background-color: #DDDDF0;
         }
         .dark .campo-admin:hover {
           border-color: rgb(254 253 253 / 0.4);
@@ -150,14 +151,14 @@ export default function LayoutAdmin({ children }: { children: React.ReactNode })
         }
         select.campo-admin {
           appearance: none;
-          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23111966' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23252875' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
           background-repeat: no-repeat;
           background-position: right 0.85rem center;
           background-size: 0.75rem;
           padding-right: 2.35rem;
         }
         .dark select.campo-admin {
-          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23fefdfd' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
         }
         .ayuda-admin {
           display: block;

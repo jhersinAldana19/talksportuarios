@@ -6,11 +6,16 @@ export type MarcaSitio = {
   heroUrl: string;
 };
 
-/** Valores oficiales de marca (respaldo si la BD no tiene fila o se restaura). */
+/**
+ * Identidad 2026. El logo usa Blue 500 y Magenta 500 de la paleta.
+ * Azul: 50 #F1F1F8 · 100 #DDDDF0 · 500 #252875 · 600 #202367 · 700 #1A1C56 · 1000 #08091D
+ * Magenta: 500 #DB165A · 600 #C0124E
+ * Gris texto: #1A1A1A
+ */
 export const MARCA_OFICIAL: MarcaSitio = {
-  colorPrimario: "#111966",
-  colorSecundario: "#e60d55",
-  colorTerciario: "#fefdfd",
+  colorPrimario: "#252875",
+  colorSecundario: "#DB165A",
+  colorTerciario: "#FFFFFF",
   logoUrl: null,
   heroUrl: "/hero-puerto-2880.webp",
 };

@@ -7,7 +7,7 @@ export function DestacadosCarrusel({ slides }: { slides: DestacadoSlide[] }) {
 
   return (
     <section className="mt-10" aria-labelledby="destacados-titulo">
-      <h2 id="destacados-titulo" className="text-2xl font-medium text-titulo">
+      <h2 id="destacados-titulo" className="text-[2rem] leading-[2.5rem] font-light text-titulo">
         Destacados
       </h2>
       <div className="mt-4">
