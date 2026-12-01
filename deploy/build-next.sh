@@ -10,5 +10,8 @@ rm -rf /out/standalone
 cp -r .next/standalone /out/standalone
 cp -r .next/static /out/standalone/.next/static
 cp -r public /out/standalone/public
+# Next.js copia los .env al standalone: nunca deben acabar dentro de la imagen
+# (en ejecución las variables llegan por env_file de compose.yaml).
+rm -f /out/standalone/.env /out/standalone/.env.*
 
 echo "Build listo en .build/standalone"

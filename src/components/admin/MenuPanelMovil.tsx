@@ -24,9 +24,12 @@ export function MenuPanelMovil({
   const ruta = usePathname();
   const panelId = useId();
 
-  useEffect(() => {
+  // Cerrar el menú al navegar: se ajusta durante el render (patrón recomendado por React).
+  const [rutaPrevia, setRutaPrevia] = useState(ruta);
+  if (ruta !== rutaPrevia) {
+    setRutaPrevia(ruta);
     setAbierto(false);
-  }, [ruta]);
+  }
 
   useEffect(() => {
     if (!abierto) return;

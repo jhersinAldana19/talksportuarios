@@ -56,9 +56,14 @@ export function ListaTalksFiltrable({ talks }: { talks: TalkResumen[] }) {
     return () => window.removeEventListener("hashchange", leerHash);
   }, []);
 
-  useEffect(() => {
+  // Al cambiar un filtro se vuelve a la primera página. Se ajusta durante el render
+  // (patrón recomendado por React) en lugar de un useEffect que provoca un render extra.
+  const claveFiltros = `${serie}|${busquedaDiferida}|${orden}`;
+  const [clavePrevia, setClavePrevia] = useState(claveFiltros);
+  if (claveFiltros !== clavePrevia) {
+    setClavePrevia(claveFiltros);
     setLimite(POR_PAGINA);
-  }, [serie, busquedaDiferida, orden]);
+  }
 
   const seriesPresentes = (Object.keys(ETIQUETA_SERIE) as Serie[]).filter((s) =>
     talks.some((t) => t.serie === s),
