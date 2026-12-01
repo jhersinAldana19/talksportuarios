@@ -11,7 +11,11 @@ export const metadata: Metadata = { title: "Editar destacado" };
 export default function PaginaEditarDestacado({ params }: { params: Promise<{ id: string }> }) {
   return (
     <div>
-      <EncabezadoAdmin titulo="Editar destacado" descripcion="Los cambios se ven en el inicio al guardar." />
+      <EncabezadoAdmin
+        titulo="Editar destacado"
+        volver={{ href: "/admin/destacados", texto: "Destacados" }}
+        descripcion="Los cambios se ven en el inicio al guardar."
+      />
       <Suspense fallback={<p className="mt-8 text-texto">Cargando formulario…</p>}>
         <FormularioEditar params={params} />
       </Suspense>

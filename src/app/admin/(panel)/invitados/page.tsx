@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { eliminarInvitado } from "@/app/admin/acciones/invitados";
 import { AccionEditar, AccionEliminar } from "@/components/admin/AccionTabla";
+import { CeldaPrincipal } from "@/components/admin/CeldaLista";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { TablaPaginada } from "@/components/admin/TablaPaginada";
 import { alerta } from "@/components/admin/clases";
@@ -46,17 +47,18 @@ async function Listado({ searchParams }: { searchParams: Promise<{ error?: strin
           encabezado={
             <tr>
               <th>Nombre</th>
-              <th>Cargo</th>
-              <th>Empresa</th>
               <th className="num">Talks</th>
-              <th className="num">Acciones</th>
+              <th className="num">
+                <span className="sr-only">Acciones</span>
+              </th>
             </tr>
           }
           filas={invitados.map((invitado) => (
             <tr key={invitado.id}>
-              <td className="font-medium text-titulo">{invitado.nombre}</td>
-              <td>{invitado.cargo || "—"}</td>
-              <td>{invitado.empresa || "—"}</td>
+              <CeldaPrincipal
+                titulo={invitado.nombre}
+                detalle={[invitado.cargo, invitado.empresa].filter(Boolean).join(" · ") || undefined}
+              />
               <td className="num">{invitado.talks}</td>
               <td className="num">
                 <div className="tabla-acciones">

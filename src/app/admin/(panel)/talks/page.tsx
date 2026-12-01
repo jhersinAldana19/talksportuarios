@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { cambiarEstadoTalk, eliminarTalk } from "@/app/admin/actions";
 import { AccionEditar, AccionEliminar, AccionPublicar } from "@/components/admin/AccionTabla";
+import { CeldaPrincipal, EstadoLista } from "@/components/admin/CeldaLista";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { TablaPaginada } from "@/components/admin/TablaPaginada";
 import { alerta } from "@/components/admin/clases";
@@ -47,23 +48,34 @@ async function Listado({ searchParams }: { searchParams: Promise<{ error?: strin
           encabezado={
             <tr>
               <th>Título</th>
-              <th>Serie</th>
               <th>Fecha</th>
               <th>Estado</th>
-              <th className="num">Acciones</th>
+              <th className="num">Visitas</th>
+              <th className="num">
+                <span className="sr-only">Acciones</span>
+              </th>
             </tr>
           }
           filas={talks.map((talk) => {
             const publicado = talk.estado === "PUBLICADO";
             return (
               <tr key={talk.id}>
-                <td className="font-medium text-titulo">{talk.titulo}</td>
-                <td>{etiquetaSerieEdicion(talk.serie, talk.edicion)}</td>
+                <CeldaPrincipal
+                  titulo={talk.titulo}
+                  detalle={etiquetaSerieEdicion(talk.serie, talk.edicion)}
+                  imagen={`https://i.ytimg.com/vi/${talk.youtubeId}/hqdefault.jpg`}
+                  imagenAncha
+                />
                 <td>{formatearFecha(talk.fechaPublicacion)}</td>
-                <td className={publicado ? "" : "text-magenta"}>
-                  {publicado ? "Publicado" : "Borrador"}
-                  {talk.patrocinado ? ", patrocinado" : ""}
+                <td>
+                  <div className="tabla-estados">
+                    <EstadoLista tono={publicado ? "activo" : "neutro"}>
+                      {publicado ? "Publicado" : "Borrador"}
+                    </EstadoLista>
+                    {talk.patrocinado ? <EstadoLista tono="atencion">Patrocinado</EstadoLista> : null}
+                  </div>
                 </td>
+                <td className="num">{talk.visitas.toLocaleString("es-PE")}</td>
                 <td className="num">
                   <div className="tabla-acciones">
                     <AccionEditar href={`/admin/talks/${talk.id}`} />

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { GraficoBarrasTalks } from "@/components/admin/GraficoBarrasTalks";
+import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
+import { GraficoVisitasTalks } from "@/components/admin/GraficoVisitasTalks";
 import { contarInvitadosAdmin } from "@/services/invitados";
 import { contarEventosAdmin } from "@/services/eventos";
 import { contarPartnersAdmin } from "@/services/partners";
-import { contarTalksAdmin, talksPublicadosPorMesAdmin } from "@/services/talks";
+import { contarTalksAdmin, visitasPorAnioAdmin } from "@/services/talks";
 
 export const metadata: Metadata = { title: "Panel" };
 
@@ -18,12 +19,12 @@ export default function PaginaInicio() {
 }
 
 async function Inicio() {
-  const [talks, eventos, invitados, partners, ritmo] = await Promise.all([
+  const [talks, eventos, invitados, partners, visitas] = await Promise.all([
     contarTalksAdmin(),
     contarEventosAdmin(),
     contarInvitadosAdmin(),
     contarPartnersAdmin(),
-    talksPublicadosPorMesAdmin(12),
+    visitasPorAnioAdmin(),
   ]);
 
   const fichas = [
@@ -63,18 +64,23 @@ async function Inicio() {
         .fichas {
           display: grid;
           gap: 1rem;
-          margin-top: 2.25rem;
+          margin-top: 1.35rem;
           grid-template-columns: 1fr;
         }
         .ficha {
           display: flex;
           flex-direction: column;
           align-items: flex-start;
-          background: var(--fondo);
-          border: 1px solid var(--borde);
+          background: #ffffff;
+          border: 1px solid #ddddef;
+          border-radius: 8px;
           padding: 1.35rem 1.4rem 1.45rem;
           color: inherit;
           text-decoration: none;
+        }
+        .dark .ficha {
+          background: var(--superficie);
+          border-color: rgb(254 253 253 / 0.12);
         }
         .ficha:hover { border-color: var(--color-marino); }
         .ficha:focus-visible { outline: 2px solid var(--color-magenta); outline-offset: 3px; }
@@ -97,10 +103,14 @@ async function Inicio() {
           .fichas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
         }
       `}</style>
-      <h1 className="text-[2rem] leading-[2.5rem] font-light text-titulo sm:text-[3rem] sm:leading-[3.5rem]">Panel</h1>
-      <p className="mt-3 max-w-prose leading-relaxed text-texto/80">
-        Lo que publiques se ve en el sitio. Un registro nuevo queda en borrador hasta que lo pases a publicado.
-      </p>
+      <EncabezadoAdmin
+        titulo="Panel"
+        accion={
+          <Link href="/admin/talks/nuevo" className="boton">
+            Nuevo Talk
+          </Link>
+        }
+      />
       <div className="fichas">
         {fichas.map((ficha) => (
           <Link key={ficha.href} href={ficha.href} className="ficha">
@@ -114,15 +124,7 @@ async function Inicio() {
         ))}
       </div>
 
-      <GraficoBarrasTalks
-        serie={ritmo.serie}
-        borradores={ritmo.borradores}
-        provisionales={ritmo.provisionales}
-      />
-
-      <Link href="/admin/talks/nuevo" className="boton mt-8">
-        Nuevo Talk
-      </Link>
+      <GraficoVisitasTalks anios={visitas.anios} />
     </div>
   );
 }

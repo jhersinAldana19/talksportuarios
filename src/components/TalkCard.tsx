@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ETIQUETA_SERIE, formatearDuracion, formatearFecha, miniaturaYoutube } from "@/lib/formato";
+import { etiquetaSerieEdicion, formatearDuracion, miniaturaYoutube, partesFecha } from "@/lib/formato";
 import type { Serie } from "@/generated/prisma/enums";
 
 // Datos mínimos que necesita la tarjeta (objetos planos: también se usa desde un Client Component).
@@ -11,23 +11,15 @@ export type TalkResumen = {
   edicion: number | null;
   youtubeId: string;
   duracionMin: number;
-  fechaPublicacion: string; // AAAA-MM-DD (Lima): orden, años y "Publicado el …"
+  fechaPublicacion: string; // AAAA-MM-DD (Lima): orden, años y la fecha de la tarjeta
   patrocinado: boolean;
   invitados: { nombre: string }[];
 };
 
-function figura(edicion: number | null, duracionMin: number): { grande: string; chico: string } {
-  if (edicion) return { grande: String(edicion), chico: "edición" };
-  const horas = Math.floor(duracionMin / 60);
-  const minutos = duracionMin % 60;
-  if (horas === 0) return { grande: String(minutos), chico: "min" };
-  return { grande: `${horas}h`, chico: `${String(minutos).padStart(2, "0")} min` };
-}
-
 export function TalkCard({ talk, prioridad = false }: { talk: TalkResumen; prioridad?: boolean }) {
-  const dato = figura(talk.edicion, talk.duracionMin);
   // Mediodía Lima: misma fecha civil que fechaPublicacion (YouTube), sin new Date() "ahora".
-  const publicadoEl = formatearFecha(new Date(`${talk.fechaPublicacion}T12:00:00-05:00`));
+  const fecha = new Date(`${talk.fechaPublicacion}T12:00:00-05:00`);
+  const { dia, mes } = partesFecha(fecha);
 
   return (
     <article className="flex w-full">
@@ -47,19 +39,15 @@ export function TalkCard({ talk, prioridad = false }: { talk: TalkResumen; prior
         </div>
         <div className="grid flex-1 grid-cols-[4.5rem_1fr] gap-3 bg-panel px-4 py-5">
           <p className="text-titulo">
-            <span className="block text-4xl font-light leading-none whitespace-nowrap">{dato.grande}</span>
-            <span className="mt-1 block text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
-              {dato.chico}
-            </span>
+            <time dateTime={talk.fechaPublicacion}>
+              <span className="block text-4xl font-light leading-none">{dia}</span>
+              <span className="mt-1 block text-sm">{mes.toLocaleLowerCase("es-PE")}</span>
+            </time>
           </p>
           <div className="flex min-w-0 flex-col">
-            <h3 className="text-base leading-5 font-bold text-titulo">{talk.titulo}</h3>
+            <h3 className="font-medium leading-snug text-titulo">{talk.titulo}</h3>
             <p className="mt-2 text-sm leading-relaxed text-texto/70">
-              {ETIQUETA_SERIE[talk.serie]}
-              {talk.edicion ? `, ${formatearDuracion(talk.duracionMin)}` : ""}
-            </p>
-            <p className="mt-1 text-sm text-texto/70">
-              <time dateTime={talk.fechaPublicacion}>Publicado el {publicadoEl}</time>
+              {etiquetaSerieEdicion(talk.serie, talk.edicion)}, {formatearDuracion(talk.duracionMin)}
             </p>
             {talk.invitados.length > 0 && (
               <p className="mt-1 text-sm text-texto/80">

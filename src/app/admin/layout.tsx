@@ -28,15 +28,16 @@ export default function LayoutAdmin({ children }: { children: React.ReactNode })
           width: 100%;
           box-sizing: border-box;
           border: 1px solid color-mix(in srgb, var(--brand-primario) 22%, transparent);
-          border-radius: 0.65rem;
+          border-radius: 0.4rem;
           background-color: #f1f1f8;
           color: var(--texto);
-          padding: 0.75rem 0.9rem;
+          padding: 0.4rem 0.65rem;
           font-size: 0.875rem;
           font-weight: 400;
           letter-spacing: 0;
           text-transform: none;
-          line-height: 1.4;
+          line-height: 1.35;
+          min-height: 2.15rem;
           outline: none;
           box-shadow: none;
           transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
@@ -51,7 +52,7 @@ export default function LayoutAdmin({ children }: { children: React.ReactNode })
         }
         .campo-admin:hover {
           border-color: color-mix(in srgb, var(--brand-primario) 40%, transparent);
-          background-color: #DDDDF0;
+          background-color: #ddddef;
         }
         .dark .campo-admin:hover {
           border-color: rgb(254 253 253 / 0.4);
@@ -60,7 +61,7 @@ export default function LayoutAdmin({ children }: { children: React.ReactNode })
         .campo-admin:focus-visible {
           border-color: var(--color-marino);
           background-color: #ffffff;
-          box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-magenta) 28%, transparent);
+          box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-magenta) 28%, transparent);
         }
         .dark .campo-admin:focus-visible {
           background-color: color-mix(in srgb, var(--brand-terciario) 10%, transparent);
@@ -68,6 +69,28 @@ export default function LayoutAdmin({ children }: { children: React.ReactNode })
         .campo-admin:disabled {
           opacity: 0.55;
           cursor: not-allowed;
+        }
+        .campo-admin:disabled:hover {
+          border-color: color-mix(in srgb, var(--brand-primario) 22%, transparent);
+          background-color: #f1f1f8;
+        }
+        .campo-corto { max-width: 7.5rem; }
+        .campo-fecha { max-width: 11.25rem; }
+        .campo-medio { max-width: 16rem; }
+        .campo-comodo { max-width: 22rem; }
+        .campo-admin:user-invalid,
+        .campo-admin[aria-invalid="true"] {
+          border-color: var(--color-magenta);
+          background-color: #fff0f5;
+          box-shadow: none;
+        }
+        .campo-admin:user-invalid:focus-visible,
+        .campo-admin[aria-invalid="true"]:focus-visible {
+          box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-magenta) 35%, transparent);
+        }
+        .dark .campo-admin:user-invalid,
+        .dark .campo-admin[aria-invalid="true"] {
+          background-color: color-mix(in srgb, var(--color-magenta) 16%, transparent);
         }
         .formulario-corto {
           width: 100%;
@@ -83,7 +106,7 @@ export default function LayoutAdmin({ children }: { children: React.ReactNode })
         }
         .formulario-login {
           width: 100%;
-          max-width: none;
+          max-width: 20rem;
           display: flex;
           flex-direction: column;
           align-items: stretch;

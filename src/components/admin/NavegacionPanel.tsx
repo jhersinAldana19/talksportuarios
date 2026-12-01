@@ -5,13 +5,13 @@ import { usePathname } from "next/navigation";
 import { ENLACES_PANEL } from "@/components/admin/enlaces-panel";
 import {
   IconoConfiguracion,
+  IconoConsultas,
   IconoDestacados,
   IconoEventos,
   IconoInicio,
   IconoInvitados,
   IconoPartners,
   IconoTalks,
-  IconoVerSitio,
 } from "@/components/admin/iconos-panel";
 
 const ICONOS = {
@@ -21,11 +21,11 @@ const ICONOS = {
   eventos: IconoEventos,
   partners: IconoPartners,
   destacados: IconoDestacados,
+  consultas: IconoConsultas,
   configuracion: IconoConfiguracion,
-  sitio: IconoVerSitio,
 } as const;
 
-export function NavegacionPanel() {
+export function NavegacionPanel({ pendientes = 0 }: { pendientes?: number }) {
   const ruta = usePathname();
 
   return (
@@ -49,8 +49,8 @@ export function NavegacionPanel() {
           padding: 0.7rem 0.85rem;
           border-radius: 0.6rem;
           color: rgb(254 253 253 / 0.88);
-          font-size: 1rem;
-          font-weight: 700;
+          font-size: 0.875rem;
+          font-weight: 500;
           line-height: 1.25;
           text-decoration: none;
           transition: background 0.15s ease, color 0.15s ease;
@@ -75,34 +75,34 @@ export function NavegacionPanel() {
           flex: none;
           opacity: 0.9;
         }
-        .nav-panel-sep {
-          height: 1px;
-          margin: 0.45rem 0.35rem;
-          background: rgb(254 253 253 / 0.14);
+        .nav-panel-badge {
+          margin-left: auto;
+          min-width: 1.25rem;
+          height: 1.25rem;
+          padding: 0 0.35rem;
+          border-radius: 999px;
+          background: var(--color-magenta);
+          color: #ffffff;
+          font-size: 0.75rem;
+          font-weight: 600;
+          line-height: 1.25rem;
+          text-align: center;
         }
       `}</style>
       <ul>
         {ENLACES_PANEL.map((enlace) => {
-          const activo =
-            enlace.href === "/"
-              ? false
-              : enlace.href === "/admin"
-                ? ruta === "/admin"
-                : ruta.startsWith(enlace.href);
+          const activo = enlace.href === "/admin" ? ruta === "/admin" : ruta.startsWith(enlace.href);
           const Icono = ICONOS[enlace.id];
-          const esSitio = enlace.id === "sitio";
           return (
             <li key={enlace.href}>
-              {esSitio ? <div className="nav-panel-sep" role="separator" /> : null}
-              <Link
-                href={enlace.href}
-                aria-current={activo ? "page" : undefined}
-                {...(esSitio ? { target: "_blank", rel: "noopener" } : {})}
-              >
+              <Link href={enlace.href} aria-current={activo ? "page" : undefined}>
                 <span className="nav-panel-icono">
                   <Icono />
                 </span>
                 {enlace.texto}
+                {enlace.id === "consultas" && pendientes > 0 ? (
+                  <span className="nav-panel-badge">{pendientes > 99 ? "99+" : pendientes}</span>
+                ) : null}
               </Link>
             </li>
           );

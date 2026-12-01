@@ -46,10 +46,10 @@ export default async function InicioPage() {
           className="absolute inset-0 bg-[linear-gradient(90deg,rgb(8_9_29/0.72)_0%,rgb(8_9_29/0.4)_42%,transparent_68%)] md:bg-[linear-gradient(90deg,rgb(8_9_29/0.45)_0%,transparent_42%)]"
         />
         <div className="relative mx-auto flex w-full min-w-0 max-w-6xl flex-col px-4">
-          <h1 className="max-w-3xl text-[2rem] leading-[2.5rem] font-light text-claro lg:text-[4rem] lg:leading-[4.5rem] lg:tracking-[-1px]">
+          <h1 className="max-w-xl text-3xl font-light leading-[1.17] text-claro sm:text-5xl">
             Charlas para la comunidad marítimo-portuaria del Callao
           </h1>
-          <p className="mt-4 max-w-md text-base leading-5 text-claro/85 sm:mt-5">{SITIO.lema}</p>
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-claro/85 sm:mt-5 sm:text-base">{SITIO.lema}</p>
           <Link href="/talks" className="boton mt-6 self-start sm:mt-8">
             Ver últimos talks
           </Link>
@@ -61,8 +61,8 @@ export default async function InicioPage() {
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-8 sm:py-12 lg:grid-cols-[minmax(0,1.45fr)_minmax(16rem,0.8fr)] lg:items-start">
         <div>
           <div className="flex items-baseline justify-between gap-4">
-            <h2 className="text-[2rem] leading-[2.5rem] font-light text-titulo">Últimos Talks</h2>
-            <Link href="/talks" className="enlace">
+            <h2 className="text-2xl font-light text-titulo">Últimos Talks</h2>
+            <Link href="/talks" className="text-sm font-semibold text-magenta hover:text-magenta-oscuro">
               Ver todos
             </Link>
           </div>
@@ -80,7 +80,7 @@ export default async function InicioPage() {
                     />
                     <span className="min-w-0">
                       <span className="block text-sm text-texto/60">{etiquetaSerieEdicion(talk.serie, talk.edicion)}</span>
-                      <span className="mt-1 block text-base leading-5 font-bold text-titulo">{talk.titulo}</span>
+                      <span className="mt-1 block font-medium leading-snug text-titulo">{talk.titulo}</span>
                       <span className="mt-1 block text-sm text-texto/70">
                         {talk.invitados.length > 0
                           ? talk.invitados.map((invitado) => invitado.nombre).join(", ")
@@ -100,7 +100,7 @@ export default async function InicioPage() {
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2" aria-label="Series">
             {(Object.keys(ETIQUETA_SERIE) as Serie[]).map((serie) => (
               <li key={serie}>
-                <Link href={`/talks#${serie}`} className="text-2xl leading-7 font-light tracking-normal text-titulo uppercase hover:text-magenta">
+                <Link href={`/talks#${serie}`} className="text-sm font-medium text-titulo hover:text-magenta">
                   {ETIQUETA_SERIE[serie]}
                 </Link>
               </li>
@@ -111,7 +111,7 @@ export default async function InicioPage() {
         </div>
 
         <div>
-          <h2 className="text-[2rem] leading-[2.5rem] font-light text-titulo">Próximos eventos</h2>
+          <h2 className="text-2xl font-light text-titulo">Próximos eventos</h2>
           {eventos.length > 0 ? (
             <div className="mt-4 space-y-4">
               {eventos.map((evento) => (

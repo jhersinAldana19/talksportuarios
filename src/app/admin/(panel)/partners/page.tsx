@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { cambiarActivoPartner, eliminarPartner } from "@/app/admin/acciones/partners";
 import { AccionEditar, AccionEliminar, AccionVisibilidad } from "@/components/admin/AccionTabla";
+import { CeldaPrincipal, EstadoLista } from "@/components/admin/CeldaLista";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { TablaPaginada } from "@/components/admin/TablaPaginada";
 import { alerta } from "@/components/admin/clases";
@@ -47,18 +48,22 @@ async function Listado({ searchParams }: { searchParams: Promise<{ error?: strin
           encabezado={
             <tr>
               <th>Nombre</th>
-              <th>Nivel</th>
               <th className="num">Orden</th>
               <th>Estado</th>
-              <th className="num">Acciones</th>
+              <th className="num">
+                <span className="sr-only">Acciones</span>
+              </th>
             </tr>
           }
           filas={partners.map((partner) => (
             <tr key={partner.id}>
-              <td className="font-medium text-titulo">{partner.nombre}</td>
-              <td>{ETIQUETA_NIVEL[partner.nivel]}</td>
+              <CeldaPrincipal titulo={partner.nombre} detalle={ETIQUETA_NIVEL[partner.nivel]} />
               <td className="num">{partner.orden}</td>
-              <td className={partner.activo ? "" : "text-magenta"}>{partner.activo ? "Visible" : "Oculto"}</td>
+              <td>
+                <EstadoLista tono={partner.activo ? "activo" : "neutro"}>
+                  {partner.activo ? "Visible" : "Oculto"}
+                </EstadoLista>
+              </td>
               <td className="num">
                 <div className="tabla-acciones">
                   <AccionEditar href={`/admin/partners/${partner.id}`} />

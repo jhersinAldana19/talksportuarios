@@ -102,18 +102,10 @@ export function ListaTalksFiltrable({ talks }: { talks: TalkResumen[] }) {
           margin: 0 0 1rem;
           padding-bottom: 0.55rem;
           border-bottom: 1px solid var(--borde);
-          font-size: 2rem;
-          line-height: 2.5rem;
+          font-size: 1.35rem;
           font-weight: 300;
           letter-spacing: 0;
           color: var(--titulo);
-        }
-        .filtro-serie {
-          font-size: 1.5rem;
-          line-height: 1.75rem;
-          font-weight: 300;
-          letter-spacing: 0;
-          text-transform: uppercase;
         }
         .lista-talks-bloque + .lista-talks-bloque { margin-top: 2.25rem; }
         .lista-talks-mas { align-self: center; margin-top: 0.5rem; }
@@ -156,11 +148,11 @@ export function ListaTalksFiltrable({ talks }: { talks: TalkResumen[] }) {
               type="button"
               onClick={() => setSerie(o.valor)}
               aria-pressed={activa}
-              className={`filtro-serie -mb-px border-b-2 pb-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-magenta ${
+              className={`-mb-px border-b-2 pb-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-magenta ${
                 activa
                   ? excepcion
-                    ? "border-magenta text-magenta"
-                    : "border-magenta text-titulo"
+                    ? "border-magenta font-semibold text-magenta"
+                    : "border-magenta font-semibold text-titulo"
                   : "border-transparent text-texto/70 hover:text-titulo"
               }`}
             >

@@ -52,7 +52,7 @@ function CursoPrincipal({ curso, campana }: { curso: CursoRecomendado; campana: 
   const rel = curso.relacionComercial ? "sponsored noopener" : "noopener";
   return (
     <article>
-      <h3 className="text-2xl leading-9 font-light text-titulo">{curso.titulo}</h3>
+      <h3 className="text-2xl font-light leading-snug text-titulo">{curso.titulo}</h3>
       {curso.resumen && <p className="mt-3 max-w-prose leading-relaxed text-texto/75">{curso.resumen}</p>}
       <Aliado curso={curso} />
       {curso.relacionComercial && <p className="mt-2 text-sm text-magenta">Contenido patrocinado</p>}

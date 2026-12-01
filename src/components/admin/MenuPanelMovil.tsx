@@ -3,15 +3,23 @@
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { usePathname } from "next/navigation";
-import { BotonCerrarSesion } from "@/components/admin/BotonCerrarSesion";
 import { NavegacionPanel } from "@/components/admin/NavegacionPanel";
+import { PiePanel } from "@/components/admin/PiePanel";
 import { Logo } from "@/components/Logo";
 
 /**
  * Menú del panel en móvil: botón + barra lateral a pantalla completa
  * (el <details> anterior expandía la lista sobre el contenido y se veía mal).
  */
-export function MenuPanelMovil({ logoUrl }: { logoUrl?: string | null }) {
+export function MenuPanelMovil({
+  logoUrl,
+  nombre,
+  pendientes = 0,
+}: {
+  logoUrl?: string | null;
+  nombre: string;
+  pendientes?: number;
+}) {
   const [abierto, setAbierto] = useState(false);
   const ruta = usePathname();
   const panelId = useId();
@@ -49,9 +57,8 @@ export function MenuPanelMovil({ logoUrl }: { logoUrl?: string | null }) {
           background: rgb(254 253 253 / 0.06);
           color: var(--color-claro);
           padding: 0.55rem 0.85rem;
-          font-size: 1.125rem;
-          line-height: 1.555;
-          font-weight: 700;
+          font-size: 0.875rem;
+          font-weight: 500;
           letter-spacing: 0;
           text-transform: none;
           cursor: pointer;
@@ -132,7 +139,7 @@ export function MenuPanelMovil({ logoUrl }: { logoUrl?: string | null }) {
           -webkit-overflow-scrolling: touch;
         }
         .menu-panel-drawer-pie {
-          padding: 0.85rem 0.75rem 1.15rem;
+          padding: 0.7rem 0.45rem 0.95rem;
           border-top: 1px solid rgb(254 253 253 / 0.12);
         }
         @media (min-width: 768px) {
@@ -183,10 +190,10 @@ export function MenuPanelMovil({ logoUrl }: { logoUrl?: string | null }) {
           </button>
         </div>
         <div className="menu-panel-drawer-cuerpo">
-          <NavegacionPanel />
+          <NavegacionPanel pendientes={pendientes} />
         </div>
         <div className="menu-panel-drawer-pie">
-          <BotonCerrarSesion />
+          <PiePanel nombre={nombre} />
         </div>
       </div>
     </>

@@ -2,7 +2,7 @@
 
 import { useActionState, useMemo, useState } from "react";
 import { guardarDestacado, type EstadoFormularioDestacado } from "@/app/admin/acciones/destacados";
-import { ayuda, campo, etiqueta } from "@/components/admin/clases";
+import { ayuda, campo, campoFecha, campoMedio, etiqueta } from "@/components/admin/clases";
 import { FormularioPasos } from "@/components/admin/FormularioPasos";
 import { TipoDestacado } from "@/generated/prisma/enums";
 import { ETIQUETA_TIPO_DESTACADO, miniaturaYoutube } from "@/lib/formato";
@@ -268,6 +268,7 @@ export function FormularioDestacado({
             onChange={(e) => setHrefLibre(e.target.value)}
             placeholder="https://… o /formacion"
             className={campo}
+            aria-invalid={errorCampo(estado, "hrefLibre") ? true : undefined}
           />
           <span className={ayuda}>Puede ser una URL completa o una ruta del sitio (/formacion).</span>
           {errorCampo(estado, "hrefLibre") && (
@@ -302,6 +303,7 @@ export function FormularioDestacado({
                       value={tituloCustom}
                       onChange={(e) => setTituloCustom(e.target.value)}
                       className={campo}
+                      aria-invalid={errorCampo(estado, "tituloCustom") ? true : undefined}
                     />
                     <span className={ayuda}>Si lo dejas vacío, se usa el título del Talk, evento o aliado.</span>
                     {errorCampo(estado, "tituloCustom") && (
@@ -317,7 +319,8 @@ export function FormularioDestacado({
                       value={ctaCustom}
                       onChange={(e) => setCtaCustom(e.target.value)}
                       placeholder="Ver Talk"
-                      className={campo}
+                      className={campoMedio}
+                      aria-invalid={errorCampo(estado, "ctaCustom") ? true : undefined}
                     />
                     {errorCampo(estado, "ctaCustom") && (
                       <span className="mt-2 block text-sm text-magenta" role="alert">
@@ -333,6 +336,7 @@ export function FormularioDestacado({
                       onChange={(e) => setImagenUrl(e.target.value)}
                       placeholder="/partners/sarmiento.webp"
                       className={campo}
+                      aria-invalid={errorCampo(estado, "imagenUrl") ? true : undefined}
                     />
                     <span className={ayuda}>
                       Ruta del sitio (<code className="font-normal normal-case tracking-normal">/partners/tecport.webp</code>
@@ -364,7 +368,8 @@ export function FormularioDestacado({
                         name="fechaDesde"
                         type="date"
                         defaultValue={destacado?.fechaDesde ?? ""}
-                        className={campo}
+                        className={campoFecha}
+                        aria-invalid={errorCampo(estado, "fechaDesde") ? true : undefined}
                       />
                       {errorCampo(estado, "fechaDesde") && (
                         <span className="mt-2 block text-sm text-magenta" role="alert">
@@ -378,7 +383,8 @@ export function FormularioDestacado({
                         name="fechaHasta"
                         type="date"
                         defaultValue={destacado?.fechaHasta ?? ""}
-                        className={campo}
+                        className={campoFecha}
+                        aria-invalid={errorCampo(estado, "fechaHasta") ? true : undefined}
                       />
                       {errorCampo(estado, "fechaHasta") && (
                         <span className="mt-2 block text-sm text-magenta" role="alert">

@@ -45,15 +45,15 @@ export default async function FormacionPage() {
       {datosCursos.length > 0 && <JsonLd datos={datosCursos} />}
 
       <header className="max-w-2xl">
-        <h1 className="text-[2rem] leading-[2.5rem] font-light text-titulo sm:text-[3rem] sm:leading-[3.5rem]">Formación y talento</h1>
-        <p className="mt-4 max-w-prose text-2xl leading-9 font-light text-texto/80">
+        <h1 className="text-3xl font-light text-titulo sm:text-4xl">Formación y talento</h1>
+        <p className="mt-4 max-w-prose text-lg leading-relaxed text-texto/80">
           Cursos de los aliados, becas para la comunidad y Talks en vivo con certificado.
         </p>
       </header>
 
       <section className="mt-12 bg-marino px-6 py-12 text-claro sm:px-10" aria-labelledby="talks">
         <div className="max-w-2xl">
-          <h2 id="talks" className="text-[2rem] leading-[2.5rem] font-light">
+          <h2 id="talks" className="text-2xl font-light sm:text-3xl">
             Talks en vivo con certificado
           </h2>
           <p className="mt-4 text-base leading-relaxed text-claro/85">
@@ -62,7 +62,7 @@ export default async function FormacionPage() {
           {proximo ? (
             <>
               <p className="mt-8 text-sm text-claro/70">{formatearFecha(proximo.fecha)}</p>
-              <p className="mt-2 text-2xl leading-9 font-light">{proximo.titulo}</p>
+              <p className="mt-2 text-xl font-light leading-snug sm:text-2xl">{proximo.titulo}</p>
               <a href={enlaceWhatsapp()} target="_blank" rel="noopener" className="boton mt-8">
                 Pedir el enlace
               </a>
@@ -81,7 +81,7 @@ export default async function FormacionPage() {
       </section>
 
       <section className="max-w-3xl py-12" aria-labelledby="cursos">
-        <h2 id="cursos" className="text-[2rem] leading-[2.5rem] font-light text-titulo">
+        <h2 id="cursos" className="text-2xl font-light text-titulo">
           Cursos recomendados
         </h2>
         {cursos.length > 0 ? (
@@ -111,7 +111,7 @@ export default async function FormacionPage() {
       </section>
 
       <section className="max-w-2xl py-12" aria-labelledby="becas">
-        <h2 id="becas" className="text-[2rem] leading-[2.5rem] font-light text-titulo">
+        <h2 id="becas" className="text-2xl font-light text-titulo">
           Becas y sorteos
         </h2>
         <ListaBecas becas={becas} />
@@ -119,7 +119,7 @@ export default async function FormacionPage() {
 
       <section className="border-t border-borde py-12" aria-labelledby="revive">
         <div className="flex items-baseline justify-between gap-6">
-          <h2 id="revive" className="text-[2rem] leading-[2.5rem] font-light text-titulo">
+          <h2 id="revive" className="text-2xl font-light text-titulo">
             Revive los últimos Talks
           </h2>
           <Link href="/talks" className="enlace shrink-0">
@@ -169,7 +169,7 @@ function ListaBecas({
     <>
       <article className="mt-8">
         <p className="text-sm text-texto/70">{lineaBeca(destacada)}</p>
-        <h3 className="mt-2 text-2xl leading-9 font-light text-titulo">{destacada.titulo}</h3>
+        <h3 className="mt-2 text-xl font-light leading-snug text-titulo">{destacada.titulo}</h3>
         <p className="mt-4 max-w-prose leading-relaxed text-texto/80">{destacada.descripcion}</p>
       </article>
       {resto.length > 0 && (
@@ -177,7 +177,7 @@ function ListaBecas({
           {resto.map((beca) => (
             <li key={beca.id} className="border-b border-borde py-3">
               <p className="text-sm text-texto/70">{lineaBeca(beca)}</p>
-              <p className="mt-1 text-base leading-5 font-bold text-titulo">{beca.titulo}</p>
+              <p className="mt-1 text-sm font-medium text-titulo">{beca.titulo}</p>
             </li>
           ))}
         </ul>

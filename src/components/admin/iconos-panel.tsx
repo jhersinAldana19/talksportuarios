@@ -85,6 +85,15 @@ export function IconoConfiguracion(props: Props) {
   );
 }
 
+export function IconoConsultas(props: Props) {
+  return (
+    <svg {...svg(props)}>
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+      <path d="m4.2 7.2 7.8 5.4 7.8-5.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function IconoVerSitio(props: Props) {
   return (
     <svg {...svg(props)}>

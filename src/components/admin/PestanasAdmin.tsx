@@ -82,10 +82,10 @@ export function PestanasAdmin({
           min-width: 0;
         }
         .menu-secciones-titulo {
-          font-size: 1rem;
-          font-weight: 700;
-          letter-spacing: 0;
-          line-height: 1.25rem;
+          font-size: 0.875rem;
+          font-weight: 600;
+          letter-spacing: 0.01em;
+          line-height: 1.25;
         }
         .menu-secciones-desc {
           font-size: 0.75rem;

@@ -69,6 +69,8 @@ model Talk {
   patrocinado      Boolean    @default(false)
   /// Resumen/puntos clave de ejemplo, pendientes de revisar con la transcripción real.
   contenidoProvisional Boolean @default(false)
+  /// Aperturas de la ficha pública. Una por navegador y sesión; no cuenta borradores ni recargas.
+  visitas          Int        @default(0)
   /// Para el carrusel Destacados del inicio (admin futuro).
   destacado        Boolean    @default(false)
   ordenDestacado   Int?
@@ -215,6 +217,35 @@ model BecaAliado {
   orden       Int        @default(0)
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
+}
+
+enum EstadoConsulta {
+  PENDIENTE
+  ATENDIDA
+}
+
+enum MotivoConsulta {
+  COMUNIDAD
+  EVENTO
+  ALIANZA
+  OTRA
+}
+
+/// Mensaje enviado desde /contacto. Nace pendiente; un admin lo marca atendido.
+model Consulta {
+  id        String          @id @default(cuid())
+  nombre    String
+  email     String
+  telefono  String?
+  empresa   String?
+  pais      String?
+  motivo    MotivoConsulta
+  mensaje   String          @db.Text
+  estado    EstadoConsulta  @default(PENDIENTE)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  @@index([estado, createdAt])
 }
 
 /// Administrador del panel. No hay registro público: se crea desde Usuarios o con el seed.

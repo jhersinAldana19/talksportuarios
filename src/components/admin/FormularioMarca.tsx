@@ -6,7 +6,7 @@ import {
   guardarConfiguracionMarca,
   restaurarConfiguracionMarca,
 } from "@/app/admin/acciones/configuracion";
-import { ayuda, alerta, campo, etiqueta } from "@/components/clases-formulario";
+import { ayuda, alerta, campo, campoCorto, etiqueta } from "@/components/clases-formulario";
 import { MARCA_OFICIAL, type MarcaSitio } from "@/lib/marca";
 import type { EstadoFormulario } from "@/lib/formulario";
 
@@ -61,14 +61,14 @@ export function FormularioMarca({
                   type="color"
                   value={primario}
                   onChange={(e) => setPrimario(e.target.value)}
-                  className="mt-2 h-11 w-full cursor-pointer border border-borde bg-transparent p-1"
+                  className="mt-2 h-9 w-14 cursor-pointer border border-borde bg-transparent p-1"
                   aria-label="Color primario"
                 />
                 <input
                   name="colorPrimario"
                   value={primario}
                   onChange={(e) => setPrimario(e.target.value)}
-                  className={campo}
+                  className={campoCorto}
                   pattern="#[0-9A-Fa-f]{6}"
                   required
                 />
@@ -79,14 +79,14 @@ export function FormularioMarca({
                   type="color"
                   value={secundario}
                   onChange={(e) => setSecundario(e.target.value)}
-                  className="mt-2 h-11 w-full cursor-pointer border border-borde bg-transparent p-1"
+                  className="mt-2 h-9 w-14 cursor-pointer border border-borde bg-transparent p-1"
                   aria-label="Color secundario"
                 />
                 <input
                   name="colorSecundario"
                   value={secundario}
                   onChange={(e) => setSecundario(e.target.value)}
-                  className={campo}
+                  className={campoCorto}
                   pattern="#[0-9A-Fa-f]{6}"
                   required
                 />
@@ -97,14 +97,14 @@ export function FormularioMarca({
                   type="color"
                   value={terciario}
                   onChange={(e) => setTerciario(e.target.value)}
-                  className="mt-2 h-11 w-full cursor-pointer border border-borde bg-transparent p-1"
+                  className="mt-2 h-9 w-14 cursor-pointer border border-borde bg-transparent p-1"
                   aria-label="Color terciario"
                 />
                 <input
                   name="colorTerciario"
                   value={terciario}
                   onChange={(e) => setTerciario(e.target.value)}
-                  className={campo}
+                  className={campoCorto}
                   pattern="#[0-9A-Fa-f]{6}"
                   required
                 />

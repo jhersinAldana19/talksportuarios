@@ -4,6 +4,18 @@ export const etiqueta = "etiqueta-admin";
 
 export const campo = "campo-admin";
 
+/** Número corto: edición, orden, minutos. */
+export const campoCorto = "campo-admin campo-corto";
+
+/** Fecha. */
+export const campoFecha = "campo-admin campo-fecha";
+
+/** Dato mediano: serie, estado, id de YouTube, texto de botón. */
+export const campoMedio = "campo-admin campo-medio";
+
+/** Correo, slug, URL, cargo. */
+export const campoComodo = "campo-admin campo-comodo";
+
 export const ayuda = "ayuda-admin";
 
 export const alerta = "alerta-admin";

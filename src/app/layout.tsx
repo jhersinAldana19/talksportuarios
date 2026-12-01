@@ -69,10 +69,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
                 background: var(--color-magenta);
                 color: var(--color-claro);
                 border: 0;
-                padding: 0.65rem 1.35rem;
-                font-size: 1.125rem;
-                line-height: 1.555;
-                font-weight: 700;
+                padding: 0.7rem 1.15rem;
+                font-size: 0.875rem;
+                line-height: 1.25;
+                font-weight: 500;
                 letter-spacing: 0;
                 text-transform: none;
                 border-radius: 3px;

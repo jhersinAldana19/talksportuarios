@@ -48,8 +48,8 @@ export default async function AliadosPage() {
         }
         .pagina-aliados > header h1 {
           font-size: 2rem;
-          line-height: 2.5rem;
-          letter-spacing: 0;
+          line-height: 1.15;
+          letter-spacing: -0.02em;
         }
         .pagina-aliados > header p {
           margin-top: 1rem;
@@ -85,10 +85,10 @@ export default async function AliadosPage() {
           display: block;
           margin-top: 0.75rem;
           max-width: 34rem;
-          font-size: 1.5rem;
-          font-weight: 300;
-          line-height: 2.25rem;
-          letter-spacing: 0;
+          font-size: 1.35rem;
+          font-weight: 500;
+          line-height: 1.45;
+          letter-spacing: -0.02em;
           color: var(--titulo);
         }
         .aliado-destacado:hover .frase,
@@ -97,10 +97,10 @@ export default async function AliadosPage() {
         }
         .aliado-destacado .titulo {
           display: block;
-          font-size: 1.5rem;
-          font-weight: 300;
-          line-height: 2.25rem;
-          letter-spacing: 0;
+          font-size: 1.35rem;
+          font-weight: 500;
+          line-height: 1.45;
+          letter-spacing: -0.02em;
           color: var(--titulo);
         }
         .aliado-destacado .patrocinado {
@@ -135,9 +135,7 @@ export default async function AliadosPage() {
         }
         .aliado-fila .nombre {
           display: block;
-          font-size: 1rem;
-          font-weight: 700;
-          line-height: 1.25rem;
+          font-weight: 500;
           color: var(--titulo);
         }
         .aliado-fila:hover .nombre { color: var(--color-magenta); }
@@ -159,7 +157,7 @@ export default async function AliadosPage() {
             padding-top: 4rem;
             padding-bottom: 5.5rem;
           }
-          .pagina-aliados > header h1 { font-size: 3rem; line-height: 3.5rem; }
+          .pagina-aliados > header h1 { font-size: 2.35rem; }
           .aliado-destacado {
             flex-direction: row;
             align-items: center;

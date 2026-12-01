@@ -63,35 +63,37 @@ export function FormularioTalk({
             titulo: "Identidad",
             contenido: (
               <>
-                <label className={etiqueta}>
-                  Título
-                  <input
-                    name="titulo"
-                    required
-                    value={titulo}
-                    onChange={(evento) => {
-                      const valor = evento.target.value;
-                      setTitulo(valor);
-                      if (!slugManual) setSlug(slugify(valor));
-                    }}
-                    className={campo}
-                  />
-                </label>
-                <label className={etiqueta}>
-                  Slug
-                  <input
-                    name="slug"
-                    required
-                    value={slug}
-                    onChange={(evento) => {
-                      setSlugManual(true);
-                      setSlug(evento.target.value);
-                    }}
-                    className={campo}
-                  />
-                  <span className={ayuda}>Se propone a partir del título. Es la URL pública.</span>
-                </label>
-                <div className="grid gap-6 sm:grid-cols-2">
+                <div className="fila-campos cols-2">
+                  <label className={etiqueta}>
+                    Título
+                    <input
+                      name="titulo"
+                      required
+                      value={titulo}
+                      onChange={(evento) => {
+                        const valor = evento.target.value;
+                        setTitulo(valor);
+                        if (!slugManual) setSlug(slugify(valor));
+                      }}
+                      className={campo}
+                    />
+                  </label>
+                  <label className={etiqueta}>
+                    Slug
+                    <input
+                      name="slug"
+                      required
+                      value={slug}
+                      onChange={(evento) => {
+                        setSlugManual(true);
+                        setSlug(evento.target.value);
+                      }}
+                      className={campo}
+                    />
+                    <span className={ayuda}>Se propone a partir del título. Es la URL pública.</span>
+                  </label>
+                </div>
+                <div className="fila-campos cols-corto">
                   <label className={etiqueta}>
                     Serie
                     <select name="serie" defaultValue={talk?.serie ?? "TALKS"} className={campo}>
@@ -121,17 +123,17 @@ export function FormularioTalk({
             titulo: "Video",
             contenido: (
               <>
-                <label className={etiqueta}>
-                  Video de YouTube
-                  <input
-                    name="youtubeId"
-                    required
-                    defaultValue={talk?.youtubeId ?? ""}
-                    placeholder="id o URL"
-                    className={campo}
-                  />
-                </label>
-                <div className="grid gap-6 sm:grid-cols-2">
+                <div className="fila-campos cols-video">
+                  <label className={etiqueta}>
+                    Video de YouTube
+                    <input
+                      name="youtubeId"
+                      required
+                      defaultValue={talk?.youtubeId ?? ""}
+                      placeholder="id o URL"
+                      className={campo}
+                    />
+                  </label>
                   <label className={etiqueta}>
                     Duración (min)
                     <input
@@ -161,20 +163,22 @@ export function FormularioTalk({
             titulo: "Contenido",
             contenido: (
               <>
-                <label className={etiqueta}>
-                  Resumen
-                  <textarea name="resumen" required rows={5} defaultValue={talk?.resumen ?? ""} className={campo} />
-                </label>
-                <label className={etiqueta}>
-                  Puntos clave
-                  <textarea
-                    name="puntosClave"
-                    rows={4}
-                    defaultValue={talk?.puntosClave ?? ""}
-                    placeholder="Uno por línea"
-                    className={campo}
-                  />
-                </label>
+                <div className="fila-campos cols-2">
+                  <label className={etiqueta}>
+                    Resumen
+                    <textarea name="resumen" required rows={5} defaultValue={talk?.resumen ?? ""} className={campo} />
+                  </label>
+                  <label className={etiqueta}>
+                    Puntos clave
+                    <textarea
+                      name="puntosClave"
+                      rows={4}
+                      defaultValue={talk?.puntosClave ?? ""}
+                      placeholder="Uno por línea"
+                      className={campo}
+                    />
+                  </label>
+                </div>
                 <label className={etiqueta}>
                   Transcripción
                   <textarea
@@ -202,35 +206,37 @@ export function FormularioTalk({
             titulo: "Publicación",
             contenido: (
               <>
-                <label className={etiqueta}>
-                  Estado
-                  <select name="estado" defaultValue={talk?.estado ?? "BORRADOR"} className={campo}>
-                    {Object.values(Estado).map((valor) => (
-                      <option key={valor} value={valor}>
-                        {valor === "PUBLICADO" ? "Publicado" : "Borrador"}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <div className="flex flex-col gap-3 text-sm text-titulo">
-                  <label className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      name="patrocinado"
-                      defaultChecked={talk?.patrocinado ?? false}
-                      className="size-4 accent-magenta"
-                    />
-                    Contenido patrocinado
+                <div className="fila-campos cols-2">
+                  <label className={etiqueta}>
+                    Estado
+                    <select name="estado" defaultValue={talk?.estado ?? "BORRADOR"} className={campo}>
+                      {Object.values(Estado).map((valor) => (
+                        <option key={valor} value={valor}>
+                          {valor === "PUBLICADO" ? "Publicado" : "Borrador"}
+                        </option>
+                      ))}
+                    </select>
                   </label>
-                  <label className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      name="contenidoProvisional"
-                      defaultChecked={talk?.contenidoProvisional ?? false}
-                      className="size-4 accent-magenta"
-                    />
-                    Resumen provisional
-                  </label>
+                  <div className="flex flex-col gap-3 pt-6 text-sm text-titulo">
+                    <label className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        name="patrocinado"
+                        defaultChecked={talk?.patrocinado ?? false}
+                        className="size-4 accent-magenta"
+                      />
+                      Contenido patrocinado
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        name="contenidoProvisional"
+                        defaultChecked={talk?.contenidoProvisional ?? false}
+                        className="size-4 accent-magenta"
+                      />
+                      Resumen provisional
+                    </label>
+                  </div>
                 </div>
                 <fieldset>
                   <legend className={etiqueta}>Invitados</legend>

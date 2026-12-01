@@ -85,7 +85,7 @@ export default async function AliadoPage({ params }: { params: Promise<{ slug: s
             <img src={aliado.logoUrl} alt={aliado.nombre} className="h-12 w-auto max-w-48 object-contain sm:h-16" />
           )}
         </div>
-        <h1 className="mt-6 max-w-3xl text-[2rem] leading-[2.5rem] font-light text-titulo sm:text-[3rem] sm:leading-[3.5rem]">
+        <h1 className="mt-6 max-w-3xl text-3xl font-light text-titulo sm:text-4xl">
           {SITIO.nombre} × {aliado.nombre}
         </h1>
         {aliado.frase && <p className="mt-3 max-w-prose leading-relaxed text-texto/80">{aliado.frase}</p>}
@@ -102,7 +102,7 @@ export default async function AliadoPage({ params }: { params: Promise<{ slug: s
 
       {aliado.beneficios.length > 0 && (
         <section className="mt-10" aria-labelledby="beneficios">
-          <h2 id="beneficios" className="text-[2rem] leading-[2.5rem] font-light text-titulo">
+          <h2 id="beneficios" className="text-2xl font-light text-titulo">
             Para la comunidad
           </h2>
           <ul className="mt-4 border-t border-borde">
@@ -117,7 +117,7 @@ export default async function AliadoPage({ params }: { params: Promise<{ slug: s
 
       {aliado.cursos.length > 0 && (
         <section className="mt-10" aria-labelledby="cursos">
-          <h2 id="cursos" className="text-2xl leading-9 font-light text-titulo">
+          <h2 id="cursos" className="text-lg font-light text-titulo">
             Cursos recomendados
           </h2>
           <ListaCursos
@@ -135,7 +135,7 @@ export default async function AliadoPage({ params }: { params: Promise<{ slug: s
       )}
 
       <section className="mt-10" aria-labelledby="becas">
-        <h2 id="becas" className="text-2xl leading-9 font-light text-titulo">
+        <h2 id="becas" className="text-lg font-light text-titulo">
           Becas y sorteos
         </h2>
         {aliado.becas.length > 0 ? (

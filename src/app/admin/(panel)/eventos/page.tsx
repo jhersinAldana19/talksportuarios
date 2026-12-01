@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { cambiarEstadoEvento, eliminarEvento } from "@/app/admin/acciones/eventos";
 import { AccionEditar, AccionEliminar, AccionPublicar } from "@/components/admin/AccionTabla";
+import { CeldaPrincipal, EstadoLista } from "@/components/admin/CeldaLista";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { TablaPaginada } from "@/components/admin/TablaPaginada";
 import { alerta } from "@/components/admin/clases";
@@ -48,19 +49,23 @@ async function Listado({ searchParams }: { searchParams: Promise<{ error?: strin
             <tr>
               <th>Título</th>
               <th>Fecha</th>
-              <th>Modalidad</th>
               <th>Estado</th>
-              <th className="num">Acciones</th>
+              <th className="num">
+                <span className="sr-only">Acciones</span>
+              </th>
             </tr>
           }
           filas={eventos.map((evento) => {
             const publicado = evento.estado === "PUBLICADO";
             return (
               <tr key={evento.id}>
-                <td className="font-medium text-titulo">{evento.titulo}</td>
+                <CeldaPrincipal titulo={evento.titulo} detalle={ETIQUETA_MODALIDAD[evento.modalidad]} />
                 <td>{formatearFecha(evento.fecha)}</td>
-                <td>{ETIQUETA_MODALIDAD[evento.modalidad]}</td>
-                <td className={publicado ? "" : "text-magenta"}>{publicado ? "Publicado" : "Borrador"}</td>
+                <td>
+                  <EstadoLista tono={publicado ? "activo" : "neutro"}>
+                    {publicado ? "Publicado" : "Borrador"}
+                  </EstadoLista>
+                </td>
                 <td className="num">
                   <div className="tabla-acciones">
                     <AccionEditar href={`/admin/eventos/${evento.id}`} />

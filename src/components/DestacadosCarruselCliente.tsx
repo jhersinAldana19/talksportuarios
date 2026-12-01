@@ -97,10 +97,10 @@ export function DestacadosCarruselCliente({ slides }: { slides: DestacadoSlide[]
         .destacados-titulo {
           margin: 0;
           max-width: 36rem;
-          font-size: 1.5rem;
-          font-weight: 300;
-          line-height: 2.25rem;
-          letter-spacing: 0;
+          font-size: 1.15rem;
+          font-weight: 500;
+          line-height: 1.3;
+          letter-spacing: -0.02em;
         }
         .destacados-etiqueta {
           font-size: 0.8rem;

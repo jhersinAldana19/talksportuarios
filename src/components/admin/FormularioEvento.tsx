@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { guardarEvento } from "@/app/admin/acciones/eventos";
-import { ayuda, campo, etiqueta } from "@/components/admin/clases";
+import { ayuda, campo, campoMedio, etiqueta } from "@/components/admin/clases";
 import { FormularioPasos } from "@/components/admin/FormularioPasos";
 import { Estado, Modalidad } from "@/generated/prisma/enums";
 import { ETIQUETA_MODALIDAD, ETIQUETA_NIVEL } from "@/lib/formato";
@@ -56,34 +56,36 @@ export function FormularioEvento({
             titulo: "Qué es",
             contenido: (
               <>
-                <label className={etiqueta}>
-                  Título
-                  <input
-                    name="titulo"
-                    required
-                    value={titulo}
-                    onChange={(cambio) => {
-                      const valor = cambio.target.value;
-                      setTitulo(valor);
-                      if (!slugManual) setSlug(slugify(valor));
-                    }}
-                    className={campo}
-                  />
-                </label>
-                <label className={etiqueta}>
-                  Slug
-                  <input
-                    name="slug"
-                    required
-                    value={slug}
-                    onChange={(cambio) => {
-                      setSlugManual(true);
-                      setSlug(cambio.target.value);
-                    }}
-                    className={campo}
-                  />
-                  <span className={ayuda}>Se propone a partir del título.</span>
-                </label>
+                <div className="fila-campos cols-2">
+                  <label className={etiqueta}>
+                    Título
+                    <input
+                      name="titulo"
+                      required
+                      value={titulo}
+                      onChange={(cambio) => {
+                        const valor = cambio.target.value;
+                        setTitulo(valor);
+                        if (!slugManual) setSlug(slugify(valor));
+                      }}
+                      className={campo}
+                    />
+                  </label>
+                  <label className={etiqueta}>
+                    Slug
+                    <input
+                      name="slug"
+                      required
+                      value={slug}
+                      onChange={(cambio) => {
+                        setSlugManual(true);
+                        setSlug(cambio.target.value);
+                      }}
+                      className={campo}
+                    />
+                    <span className={ayuda}>Se propone a partir del título.</span>
+                  </label>
+                </div>
                 <label className={etiqueta}>
                   Descripción
                   <textarea
@@ -102,7 +104,7 @@ export function FormularioEvento({
             titulo: "Cuándo y dónde",
             contenido: (
               <>
-                <div className="grid gap-6 sm:grid-cols-2">
+                <div className="fila-campos cols-cuando">
                   <label className={etiqueta}>
                     Fecha
                     <input
@@ -114,39 +116,41 @@ export function FormularioEvento({
                     />
                   </label>
                   <label className={etiqueta}>
+                    Modalidad
+                    <select name="modalidad" defaultValue={evento?.modalidad ?? "PRESENCIAL"} className={campo}>
+                      {Object.values(Modalidad).map((valor) => (
+                        <option key={valor} value={valor}>
+                          {ETIQUETA_MODALIDAD[valor]}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="flex h-[2.15rem] items-center gap-2 text-sm text-titulo">
+                    <input
+                      type="checkbox"
+                      name="cupoLimitado"
+                      defaultChecked={evento?.cupoLimitado ?? false}
+                      className="size-4 accent-magenta"
+                    />
+                    Cupo limitado
+                  </label>
+                </div>
+                <div className="fila-campos cols-2">
+                  <label className={etiqueta}>
                     Lugar
                     <input name="lugar" defaultValue={evento?.lugar ?? ""} className={campo} />
                   </label>
+                  <label className={etiqueta}>
+                    Enlace de inscripción
+                    <input
+                      name="linkInscripcion"
+                      type="url"
+                      defaultValue={evento?.linkInscripcion ?? ""}
+                      placeholder="https://"
+                      className={campo}
+                    />
+                  </label>
                 </div>
-                <label className={etiqueta}>
-                  Modalidad
-                  <select name="modalidad" defaultValue={evento?.modalidad ?? "PRESENCIAL"} className={campo}>
-                    {Object.values(Modalidad).map((valor) => (
-                      <option key={valor} value={valor}>
-                        {ETIQUETA_MODALIDAD[valor]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="flex items-center gap-2 text-sm text-titulo">
-                  <input
-                    type="checkbox"
-                    name="cupoLimitado"
-                    defaultChecked={evento?.cupoLimitado ?? false}
-                    className="size-4 accent-magenta"
-                  />
-                  Cupo limitado
-                </label>
-                <label className={etiqueta}>
-                  Enlace de inscripción
-                  <input
-                    name="linkInscripcion"
-                    type="url"
-                    defaultValue={evento?.linkInscripcion ?? ""}
-                    placeholder="https://"
-                    className={campo}
-                  />
-                </label>
               </>
             ),
           },
@@ -155,27 +159,29 @@ export function FormularioEvento({
             titulo: "Personas y publicación",
             contenido: (
               <>
-                <label className={etiqueta}>
-                  Estado
-                  <select name="estado" defaultValue={evento?.estado ?? "BORRADOR"} className={campo}>
-                    {Object.values(Estado).map((valor) => (
-                      <option key={valor} value={valor}>
-                        {valor === "PUBLICADO" ? "Publicado" : "Borrador"}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className={etiqueta}>
-                  Aliado
-                  <select name="aliadoId" defaultValue={evento?.aliadoId ?? ""} className={campo}>
-                    <option value="">Sin aliado</option>
-                    {partners.map((partner) => (
-                      <option key={partner.id} value={partner.id}>
-                        {partner.nombre} · {ETIQUETA_NIVEL[partner.nivel]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <div className="grid items-end gap-6 sm:grid-cols-[16rem_1fr]">
+                  <label className={etiqueta}>
+                    Estado
+                    <select name="estado" defaultValue={evento?.estado ?? "BORRADOR"} className={campoMedio}>
+                      {Object.values(Estado).map((valor) => (
+                        <option key={valor} value={valor}>
+                          {valor === "PUBLICADO" ? "Publicado" : "Borrador"}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className={etiqueta}>
+                    Aliado
+                    <select name="aliadoId" defaultValue={evento?.aliadoId ?? ""} className={campo}>
+                      <option value="">Sin aliado</option>
+                      {partners.map((partner) => (
+                        <option key={partner.id} value={partner.id}>
+                          {partner.nombre} · {ETIQUETA_NIVEL[partner.nivel]}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
                 <fieldset>
                   <legend className={etiqueta}>Ponentes</legend>
                   {invitados.length === 0 ? (

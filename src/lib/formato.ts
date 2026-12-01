@@ -13,6 +13,18 @@ export function formatearFecha(fecha: Date): string {
   }).format(fecha);
 }
 
+/** "30 nov 2026, 5:17 p. m." en Lima. */
+export function formatearFechaHora(fecha: Date): string {
+  return new Intl.DateTimeFormat("es-PE", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: ZONA,
+  }).format(fecha);
+}
+
 /** Partes de la fecha para tarjetas de evento: { dia: "29", mes: "nov" } */
 export function partesFecha(fecha: Date): { dia: string; mes: string; diaSemana: string } {
   const f = (o: Intl.DateTimeFormatOptions) =>

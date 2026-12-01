@@ -59,7 +59,7 @@ async function PanelLogin() {
         <Logo logoUrl={marca.logoUrl} />
         <BotonTema />
       </div>
-      <h1 className="mt-10 text-[2rem] leading-[2.5rem] font-light text-titulo sm:text-[3rem] sm:leading-[3.5rem]">Panel</h1>
+      <h1 className="mt-10 text-4xl font-light text-titulo">Panel</h1>
       <p className="mt-3 text-texto/80">Solo administradores. No hay registro público.</p>
       <FormularioLogin />
     </div>

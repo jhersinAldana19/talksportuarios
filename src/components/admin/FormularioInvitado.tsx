@@ -37,35 +37,37 @@ export function FormularioInvitado({ invitado }: { invitado: ValoresInvitado | n
             titulo: "Persona",
             contenido: (
               <>
-                <label className={etiqueta}>
-                  Nombre
-                  <input
-                    name="nombre"
-                    required
-                    value={nombre}
-                    onChange={(evento) => {
-                      const valor = evento.target.value;
-                      setNombre(valor);
-                      if (!slugManual) setSlug(slugify(valor));
-                    }}
-                    className={campo}
-                  />
-                </label>
-                <label className={etiqueta}>
-                  Slug
-                  <input
-                    name="slug"
-                    required
-                    value={slug}
-                    onChange={(evento) => {
-                      setSlugManual(true);
-                      setSlug(evento.target.value);
-                    }}
-                    className={campo}
-                  />
-                  <span className={ayuda}>Se propone a partir del nombre. Será la URL pública.</span>
-                </label>
-                <div className="grid gap-6 sm:grid-cols-2">
+                <div className="fila-campos cols-2">
+                  <label className={etiqueta}>
+                    Nombre
+                    <input
+                      name="nombre"
+                      required
+                      value={nombre}
+                      onChange={(evento) => {
+                        const valor = evento.target.value;
+                        setNombre(valor);
+                        if (!slugManual) setSlug(slugify(valor));
+                      }}
+                      className={campo}
+                    />
+                  </label>
+                  <label className={etiqueta}>
+                    Slug
+                    <input
+                      name="slug"
+                      required
+                      value={slug}
+                      onChange={(evento) => {
+                        setSlugManual(true);
+                        setSlug(evento.target.value);
+                      }}
+                      className={campo}
+                    />
+                    <span className={ayuda}>Se propone a partir del nombre. Será la URL pública.</span>
+                  </label>
+                </div>
+                <div className="fila-campos cols-2">
                   <label className={etiqueta}>
                     Cargo
                     <input name="cargo" defaultValue={invitado?.cargo ?? ""} className={campo} />
@@ -87,27 +89,29 @@ export function FormularioInvitado({ invitado }: { invitado: ValoresInvitado | n
                   Biografía
                   <textarea name="bio" rows={5} defaultValue={invitado?.bio ?? ""} className={campo} />
                 </label>
-                <label className={etiqueta}>
-                  Foto
-                  <input
-                    name="fotoUrl"
-                    type="url"
-                    defaultValue={invitado?.fotoUrl ?? ""}
-                    placeholder="https://"
-                    className={campo}
-                  />
-                  <span className={ayuda}>Pega un enlace. La subida de archivos llega con Cloudinary.</span>
-                </label>
-                <label className={etiqueta}>
-                  LinkedIn
-                  <input
-                    name="linkedinUrl"
-                    type="url"
-                    defaultValue={invitado?.linkedinUrl ?? ""}
-                    placeholder="https://"
-                    className={campo}
-                  />
-                </label>
+                <div className="fila-campos cols-2">
+                  <label className={etiqueta}>
+                    Foto
+                    <input
+                      name="fotoUrl"
+                      type="url"
+                      defaultValue={invitado?.fotoUrl ?? ""}
+                      placeholder="https://"
+                      className={campo}
+                    />
+                    <span className={ayuda}>Pega un enlace. La subida de archivos llega con Cloudinary.</span>
+                  </label>
+                  <label className={etiqueta}>
+                    LinkedIn
+                    <input
+                      name="linkedinUrl"
+                      type="url"
+                      defaultValue={invitado?.linkedinUrl ?? ""}
+                      placeholder="https://"
+                      className={campo}
+                    />
+                  </label>
+                </div>
               </>
             ),
           },

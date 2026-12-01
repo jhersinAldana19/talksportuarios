@@ -22,24 +22,25 @@ export function Footer({ logoUrl = null }: { logoUrl?: string | null }) {
       <div className="pie mx-auto max-w-6xl">
         <div>
           <Logo claro logoUrl={logoUrl} />
-          <p className="pie-nota text-base leading-5">{SITIO.lema}.</p>
-          <p className="pie-nota text-base leading-5 text-white/60">
+          <p className="pie-nota text-sm">{SITIO.lema}.</p>
+          <p className="pie-nota text-sm text-white/60">
             Comunidad del sector marítimo-portuario peruano desde {SITIO.fundacion}. {SITIO.ciudad}, Perú.
           </p>
         </div>
 
         <nav aria-label="Secciones">
-          <h2 className="text-base leading-5 font-bold text-white">Secciones</h2>
-          <ul className="text-base leading-5">
+          <h2 className="text-sm font-medium text-white">Secciones</h2>
+          <ul className="text-sm">
             <li><Link href="/talks" className="hover:text-white">Talks</Link></li>
             <li><Link href="/eventos" className="hover:text-white">Eventos</Link></li>
             <li><Link href="/aliados" className="hover:text-white">Aliados</Link></li>
+            <li><Link href="/contacto" className="hover:text-white">Contacto</Link></li>
           </ul>
         </nav>
 
         <div>
-          <h2 className="text-base leading-5 font-bold text-white">Síguenos y conversemos</h2>
-          <ul className="text-base leading-5">
+          <h2 className="text-sm font-medium text-white">Síguenos y conversemos</h2>
+          <ul className="text-sm">
             <li><a href={SITIO.youtube} target="_blank" rel="noopener" className="hover:text-white">YouTube</a></li>
             <li><a href={SITIO.linkedin} target="_blank" rel="noopener" className="hover:text-white">LinkedIn</a></li>
             <li><a href={enlaceWhatsapp()} target="_blank" rel="noopener" className="hover:text-white">WhatsApp</a></li>

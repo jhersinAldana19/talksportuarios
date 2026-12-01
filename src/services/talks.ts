@@ -1,8 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
-import { connection } from "next/server";
 import { Prisma } from "@/generated/prisma/client";
 import { Estado, Serie, type Estado as TipoEstado, type Serie as TipoSerie } from "@/generated/prisma/enums";
-import { fechaMediodiaLima } from "@/lib/formato";
+import { etiquetaSerieEdicion, fechaMediodiaLima } from "@/lib/formato";
 import { slugify, slugValido } from "@/lib/slug";
 import { prisma } from "@/lib/prisma";
 
@@ -131,6 +130,15 @@ export async function listarTalksAdmin(): Promise<TalkAdmin[]> {
   });
 }
 
+/** Suma una visita a un Talk publicado. Un slug desconocido o en borrador no cambia nada. */
+export async function registrarVisitaTalk(slug: string): Promise<void> {
+  if (!slugValido(slug)) return;
+  await prisma.talk.updateMany({
+    where: { slug, estado: "PUBLICADO" },
+    data: { visitas: { increment: 1 } },
+  });
+}
+
 export async function obtenerTalkAdmin(id: string): Promise<TalkAdmin | null> {
   return prisma.talk.findUnique({ where: { id }, include: incluirInvitadosAdmin });
 }
@@ -143,75 +151,56 @@ export async function contarTalksAdmin(): Promise<{ publicados: number; borrador
   return { publicados, borradores };
 }
 
-export type MesTalksPublicados = {
-  /** YYYY-MM (zona America/Lima). */
-  clave: string;
-  etiqueta: string;
-  cantidad: number;
+export type TalkVisitas = {
+  id: string;
+  titulo: string;
+  detalle: string;
+  visitas: number;
 };
 
-/**
- * Ritmo de publicación: Talks PUBLICADOS agrupados por mes (Lima).
- * Incluye meses en cero para ver huecos. Por defecto últimos 12 meses.
- */
-export async function talksPublicadosPorMesAdmin(mesesAtras = 12): Promise<{
-  serie: MesTalksPublicados[];
-  borradores: number;
-  provisionales: number;
-}> {
-  const n = Math.min(36, Math.max(3, Math.floor(mesesAtras)));
-  // Next 16 prerenderiza el panel. new Date() cambia en cada render y lo rechaza
-  // si no se espera la petición real. El gráfico es del administrador, no es página estática.
-  await connection();
-  const [fechas, borradores, provisionales] = await Promise.all([
-    prisma.talk.findMany({
-      where: { estado: "PUBLICADO" },
-      select: { fechaPublicacion: true },
-    }),
-    prisma.talk.count({ where: { estado: "BORRADOR" } }),
-    prisma.talk.count({ where: { estado: "PUBLICADO", contenidoProvisional: true } }),
-  ]);
+export type AnioVisitas = {
+  anio: number;
+  total: number;
+  talks: TalkVisitas[];
+};
 
-  const zona = "America/Lima";
-  const ahora = new Date();
-  const partesAhora = new Intl.DateTimeFormat("en-CA", {
-    timeZone: zona,
-    year: "numeric",
-    month: "2-digit",
-  }).formatToParts(ahora);
-  const anioAhora = Number(partesAhora.find((p) => p.type === "year")?.value);
-  const mesAhora = Number(partesAhora.find((p) => p.type === "month")?.value);
-
-  const claves: string[] = [];
-  for (let i = n - 1; i >= 0; i--) {
-    const mesAbs = anioAhora * 12 + (mesAhora - 1) - i;
-    const anio = Math.floor(mesAbs / 12);
-    const mes = (mesAbs % 12) + 1;
-    claves.push(`${anio}-${String(mes).padStart(2, "0")}`);
-  }
-
-  const conteo = new Map<string, number>(claves.map((c) => [c, 0]));
-  const fmtClave = new Intl.DateTimeFormat("en-CA", {
-    timeZone: zona,
-    year: "numeric",
-    month: "2-digit",
-  });
-  for (const fila of fechas) {
-    const [anio, mes] = fmtClave.format(fila.fechaPublicacion).split("-");
-    const clave = `${anio}-${mes}`;
-    if (conteo.has(clave)) conteo.set(clave, (conteo.get(clave) ?? 0) + 1);
-  }
-
-  // Fijas (no Intl): Node y el navegador formatean "es-PE" distinto y rompen la hidratación.
-  const MESES_CORTO = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"] as const;
-
-  const serie = claves.map((clave) => {
-    const [anio, mes] = clave.split("-").map(Number);
-    const etiqueta = `${MESES_CORTO[mes - 1]} ${anio}`;
-    return { clave, etiqueta, cantidad: conteo.get(clave) ?? 0 };
+/** Visitas de los Talks publicados, agrupadas por el año de publicación (Lima). */
+export async function visitasPorAnioAdmin(): Promise<{ total: number; anios: AnioVisitas[] }> {
+  const filas = await prisma.talk.findMany({
+    where: { estado: "PUBLICADO" },
+    select: {
+      id: true,
+      titulo: true,
+      serie: true,
+      edicion: true,
+      visitas: true,
+      fechaPublicacion: true,
+    },
   });
 
-  return { serie, borradores, provisionales };
+  const anioDe = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Lima", year: "numeric" });
+  const grupos = new Map<number, AnioVisitas>();
+  let total = 0;
+
+  for (const fila of filas) {
+    total += fila.visitas;
+    const anio = Number(anioDe.format(fila.fechaPublicacion));
+    const grupo = grupos.get(anio) ?? { anio, total: 0, talks: [] };
+    grupo.total += fila.visitas;
+    grupo.talks.push({
+      id: fila.id,
+      titulo: fila.titulo,
+      detalle: etiquetaSerieEdicion(fila.serie, fila.edicion),
+      visitas: fila.visitas,
+    });
+    grupos.set(anio, grupo);
+  }
+
+  for (const grupo of grupos.values()) {
+    grupo.talks.sort((a, b) => b.visitas - a.visitas || a.titulo.localeCompare(b.titulo, "es"));
+  }
+
+  return { total, anios: [...grupos.values()].sort((a, b) => b.anio - a.anio) };
 }
 
 export async function crearTalk(entrada: EntradaTalk): Promise<Resultado<TalkGuardado>> {

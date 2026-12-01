@@ -42,17 +42,16 @@ Grises: 100 `#1A1A1A` · 80 `#656565` · 60 `#A1A1A1` · 40 `#C7C7C7` · 20 `#E4
 
 Una sola familia: **Inter**. No Montserrat, no Roboto, no una script para el nombre.
 
-Escala del manual. En el sitio se usa tal cual:
+Escala del manual: es la jerarquía (qué es título, qué es texto, qué es botón). No se copian los tamaños grandes en la interfaz, porque en pantalla se ven toscos.
 
-- Headline 1: Inter Light 300, 64 px / 72 px, tracking −1 px. Solo el título del inicio en pantallas desde 1024 px. En el celular, Headline 3 (32 px / 40 px).
-- Headline 2: Inter Light 300, 48 px / 56 px. Título de una página interior, desde 640 px. En el celular, 32 px / 40 px.
-- Headline 3: Inter Light 300, 32 px / 40 px. Título de sección.
-- Paragraph 1: Inter Light 300, 24 px / 36 px.
-- Paragraph 2: Inter Regular 400, 16 px / 20 px. El título de un ítem en una lista puede ir en Bold 700, mismo tamaño.
-- Filters: Inter Light 300, 24 px / 28 px, mayúsculas.
-- CTA y Text link: Inter Bold 700, 18 px / 28 px. El botón no lleva flecha, ni subrayado, ni palabras en mayúsculas. Fondo `#DB165A`, texto blanco, hover `#C0124E`.
-- Nav.Switch: Inter Bold 700, 16 px / 20 px, mayúscula y minúscula.
-- Eyebrow: Inter Bold 700, 12 px / 20 px, mayúsculas, letter-spacing 20 px. Una por sección como máximo, y solo si la etiqueta es cortísima. No va en cada campo de un formulario ni en la frase «Contenido patrocinado».
+- Título de página: Inter Light 300. En el inicio, 30 px en el celular y 48 px desde 640 px. En el resto, cerca de 24 px y 36 px en pantallas anchas. Nunca bold y nunca 64 px.
+- Título de un grupo dentro de un formulario del panel (Identidad, Video): Inter 600, 22 px. Más grueso que la etiqueta del campo. No va en mayúsculas.
+- Texto: Inter Regular 400, 16 px, interlineado 1.25.
+- Menú del header: Inter Medium 500, **13 px**, alto de línea 16 px, mayúscula y minúscula. No bold. No todo en mayúsculas.
+- Botones y enlaces: Inter Medium 500, **14 px** (`0.875rem`), alto de línea 1.25, padding del botón `0.7rem 1.15rem`. Fondo magenta `#DB165A`, texto blanco. No 18 px. No bold. Sin flecha, sin subrayado, sin palabras en mayúsculas.
+- Filtros de serie: 14 px, peso 500, mayúscula y minúscula. No 24 px en mayúsculas.
+- Énfasis de párrafo: Inter Bold 700, solo en un enlace de texto o un nombre que deba destacarse.
+- Etiqueta pequeña (eyebrow): Inter Bold 700, 12 px, tracking amplio, mayúsculas. Una por sección como máximo, no encima de cada título ni en «Contenido patrocinado».
 
 ## Qué no hacer (se nota que lo hizo una IA)
 

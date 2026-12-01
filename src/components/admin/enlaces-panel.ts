@@ -6,8 +6,8 @@ export const ENLACES_PANEL = [
   { id: "eventos", href: "/admin/eventos", texto: "Eventos" },
   { id: "partners", href: "/admin/partners", texto: "Partners" },
   { id: "destacados", href: "/admin/destacados", texto: "Destacados" },
+  { id: "consultas", href: "/admin/consultas", texto: "Consultas" },
   { id: "configuracion", href: "/admin/configuracion", texto: "Configuración" },
-  { id: "sitio", href: "/", texto: "Ver sitio", externo: true },
 ] as const;
 
 export type IdEnlacePanel = (typeof ENLACES_PANEL)[number]["id"];

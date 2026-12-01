@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { BotonTema } from "@/components/BotonTema";
-import { BotonCerrarSesion } from "@/components/admin/BotonCerrarSesion";
 import { MenuPanelMovil } from "@/components/admin/MenuPanelMovil";
+import { PiePanel } from "@/components/admin/PiePanel";
 import { NavegacionPanel } from "@/components/admin/NavegacionPanel";
 import { Logo } from "@/components/Logo";
 import { exigirAdmin } from "@/lib/sesion";
 import { obtenerAdminPorId } from "@/services/admins";
+import { contarConsultasPendientes } from "@/services/consultas";
 import { obtenerMarca } from "@/services/configuracion";
 
 export default function LayoutPanel({ children }: { children: React.ReactNode }) {
@@ -18,7 +19,11 @@ export default function LayoutPanel({ children }: { children: React.ReactNode })
 }
 
 async function MarcoPanel({ children }: { children: React.ReactNode }) {
-  const [sesion, marca] = await Promise.all([exigirAdmin(), obtenerMarca()]);
+  const [sesion, marca, pendientes] = await Promise.all([
+    exigirAdmin(),
+    obtenerMarca(),
+    contarConsultasPendientes(),
+  ]);
   const admin = sesion.user.id ? await obtenerAdminPorId(sesion.user.id) : null;
   const nombreVisible = admin?.nombre ?? sesion.user.name ?? "administrador";
 
@@ -37,7 +42,7 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
         }
         .barra-panel-pie {
           margin-top: auto;
-          padding: 0.85rem 0.75rem 1.15rem;
+          padding: 0.7rem 0.45rem 0.95rem;
           border-top: 1px solid rgb(254 253 253 / 0.12);
         }
         .zona-panel { display: flex; min-height: 100dvh; flex-direction: column; }
@@ -61,71 +66,141 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
           font-size: 0.875rem;
         }
         .tabla-marco {
-          margin-top: 2rem;
-          overflow-x: auto;
+          margin-top: 1.5rem;
+          overflow: auto;
           -webkit-overflow-scrolling: touch;
+          background: #ffffff;
+          border: 1px solid #e4e4e4;
+          border-radius: 8px;
+          padding: 0;
+        }
+        .dark .tabla-marco {
+          background: var(--superficie);
+          border-color: rgb(254 253 253 / 0.12);
         }
         .tabla-panel {
           width: 100%;
           min-width: 0;
           border-collapse: collapse;
-          background: var(--superficie);
-          border: 1px solid var(--borde);
+          background: transparent;
+          border: 0;
         }
         .tabla-panel th {
           text-align: left;
-          font-size: 0.75rem;
-          font-weight: 600;
-          color: var(--titulo);
-          background: var(--suave);
-          padding: 0.7rem 0.9rem;
-          border-bottom: 1px solid var(--borde);
+          font-size: 0.6875rem;
+          font-weight: 500;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #656565;
+          background: transparent;
+          padding: 0.85rem 1rem 0.7rem;
+          border-bottom: 1px solid #e4e4e4;
         }
         .tabla-panel td {
-          padding: 0.8rem 0.9rem;
-          border-bottom: 1px solid var(--borde);
+          padding: 0.85rem 1rem;
+          border-bottom: 1px solid #e4e4e4;
           vertical-align: middle;
           color: var(--texto);
+          font-size: 0.875rem;
         }
+        .tabla-panel tbody tr:hover td { background: #f7f7fb; }
+        .dark .tabla-panel th,
+        .dark .tabla-panel td { border-bottom-color: rgb(254 253 253 / 0.1); }
+        .dark .tabla-panel th { color: rgb(254 253 253 / 0.55); }
+        .dark .tabla-panel tbody tr:hover td { background: rgb(254 253 253 / 0.04); }
         .tabla-panel tr:last-child td { border-bottom: 0; }
-        .tabla-panel th.num, .tabla-panel td.num { text-align: right; white-space: nowrap; }
-        .tabla-acciones { display: flex; justify-content: flex-end; align-items: center; gap: 0.35rem; }
+        .tabla-panel th.num, .tabla-panel td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .celda-principal { display: flex; align-items: center; gap: 0.75rem; min-width: 12rem; }
+        .celda-principal-img {
+          width: 2.5rem;
+          height: 2.5rem;
+          object-fit: cover;
+          border-radius: 4px;
+          flex: none;
+          background: #f1f1f8;
+        }
+        .celda-principal-img.es-ancha { width: 4.5rem; height: 2.5rem; }
+        .celda-lista-titulo {
+          display: block;
+          font-size: 0.875rem;
+          font-weight: 600;
+          line-height: 1.3;
+          color: var(--titulo);
+        }
+        .celda-lista-detalle {
+          display: block;
+          margin-top: 0.12rem;
+          font-size: 0.8125rem;
+          font-weight: 400;
+          line-height: 1.3;
+          color: #656565;
+        }
+        .dark .celda-lista-detalle { color: rgb(254 253 253 / 0.62); }
+        .tabla-estados { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+        .estado-lista {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          padding: 0.18rem 0.55rem 0.18rem 0.45rem;
+          border-radius: 999px;
+          background: #f1f1f8;
+          color: #656565;
+          font-size: 0.75rem;
+          font-weight: 500;
+          line-height: 1.2;
+          white-space: nowrap;
+        }
+        .estado-lista::before {
+          content: "";
+          width: 0.38rem;
+          height: 0.38rem;
+          border-radius: 999px;
+          background: currentColor;
+          flex: none;
+        }
+        .estado-lista.es-activo {
+          background: color-mix(in srgb, var(--brand-primario) 9%, #ffffff);
+          color: var(--titulo);
+        }
+        .estado-lista.es-atencion {
+          background: #fff0f5;
+          color: var(--color-magenta);
+        }
+        .dark .estado-lista { background: rgb(254 253 253 / 0.06); }
+        .dark .estado-lista.es-atencion { background: color-mix(in srgb, var(--color-magenta) 16%, transparent); }
+        .tabla-acciones { display: flex; justify-content: flex-end; align-items: center; gap: 0.1rem; }
+        .tabla-acciones form { display: flex; }
         .accion-tabla {
           display: inline-flex;
           align-items: center;
           justify-content: center;
           gap: 0.35rem;
-          min-width: 2.25rem;
-          height: 2.25rem;
-          padding: 0 0.55rem;
-          border: 1px solid rgb(17 25 102 / 0.16);
-          border-radius: 3px;
-          background: #ffffff;
-          color: var(--titulo);
+          min-width: 2rem;
+          height: 2rem;
+          padding: 0;
+          border: 0;
+          border-radius: 999px;
+          background: transparent;
+          color: #656565;
           font: inherit;
           font-size: 0.75rem;
           font-weight: 500;
           text-decoration: none;
           cursor: pointer;
-          transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+          transition: background 0.15s ease, color 0.15s ease;
         }
-        .dark .accion-tabla {
-          background: var(--superficie);
-          border-color: rgb(254 253 253 / 0.18);
-        }
+        .dark .accion-tabla { color: rgb(254 253 253 / 0.7); }
         .accion-tabla:hover {
-          border-color: var(--color-marino);
-          background: var(--fondo);
+          background: #f1f1f8;
+          color: var(--titulo);
         }
+        .dark .accion-tabla:hover { background: rgb(254 253 253 / 0.08); color: var(--claro, #fff); }
         .accion-tabla:focus-visible {
           outline: 2px solid var(--color-magenta);
           outline-offset: 2px;
         }
         .accion-tabla.es-peligro { color: var(--color-magenta); }
-        .accion-tabla.es-peligro:hover {
-          border-color: var(--color-magenta);
-          background: color-mix(in srgb, var(--color-magenta) 8%, #ffffff);
-        }
+        .accion-tabla.es-peligro:hover { background: #fff0f5; }
         .accion-tabla.es-exito { color: var(--color-marino); }
         .icono-accion-svg { width: 1.05rem; height: 1.05rem; flex: none; }
         .accion-tabla-texto { display: none; }
@@ -134,15 +209,13 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
           overflow-x: clip;
         }
         .marco-modulo {
-          background: #ffffff;
-          border: 1px solid rgb(17 25 102 / 0.12);
-          border-radius: 0.65rem;
-          padding: 1.1rem 0.95rem 1.5rem;
-          box-shadow: 0 1px 3px rgb(17 25 102 / 0.05);
+          background: transparent;
+          border: 0;
+          padding: 0;
         }
         .dark .marco-modulo {
-          background: var(--superficie);
-          border-color: rgb(254 253 253 / 0.12);
+          background: transparent;
+          border: 0;
           box-shadow: none;
         }
         .marco-modulo .tabla-panel {
@@ -151,12 +224,15 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
         }
         .marco-modulo .tabla-marco {
           margin-top: 1.5rem;
-          border: 1px solid var(--borde);
-          border-radius: 3px;
           overflow-x: auto;
         }
         .marco-modulo .ficha {
-          background: var(--fondo);
+          background: #ffffff;
+          border-color: #ddddef;
+        }
+        .dark .marco-modulo .ficha {
+          background: var(--superficie);
+          border-color: rgb(254 253 253 / 0.12);
         }
         @media (min-width: 768px) {
           .marco-panel { display: flex; }
@@ -175,7 +251,7 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
           .barra-bienvenida { padding: 1rem 2rem; }
           .barra-bienvenida p { font-size: 1rem; }
           .zona-contenido { padding: 1.75rem 2rem 2.75rem; }
-          .marco-modulo { padding: 1.75rem 1.85rem 2.1rem; border-radius: 3px; }
+          .marco-modulo { padding: 0; }
           .tabla-panel { min-width: 32rem; }
         }
       `}</style>
@@ -184,7 +260,7 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
           <Link href="/admin" aria-label="Inicio del panel" className="min-w-0">
             <Logo claro logoUrl={marca.logoUrl} />
           </Link>
-          <MenuPanelMovil logoUrl={marca.logoUrl} />
+          <MenuPanelMovil logoUrl={marca.logoUrl} nombre={nombreVisible} pendientes={pendientes} />
         </div>
         <div className="barra-escritorio">
           <div className="barra-panel-cabecera">
@@ -192,9 +268,9 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
               <Logo claro logoUrl={marca.logoUrl} />
             </Link>
           </div>
-          <NavegacionPanel />
+          <NavegacionPanel pendientes={pendientes} />
           <div className="barra-panel-pie">
-            <BotonCerrarSesion />
+            <PiePanel nombre={nombreVisible} />
           </div>
         </div>
       </aside>

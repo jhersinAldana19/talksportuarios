@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { guardarPartner } from "@/app/admin/acciones/partners";
-import { ayuda, campo, etiqueta } from "@/components/admin/clases";
+import { ayuda, campo, campoMedio, etiqueta } from "@/components/admin/clases";
 import { FormularioPasos } from "@/components/admin/FormularioPasos";
 import { Estado, NivelPartner } from "@/generated/prisma/enums";
 import { ETIQUETA_NIVEL } from "@/lib/formato";
@@ -40,21 +40,23 @@ export function FormularioPartner({ partner }: { partner: ValoresPartner | null 
             titulo: "Identidad",
             contenido: (
               <>
-                <label className={etiqueta}>
-                  Nombre
-                  <input name="nombre" required defaultValue={partner?.nombre ?? ""} className={campo} />
-                </label>
-                <label className={etiqueta}>
-                  Slug de la ficha
-                  <input
-                    name="slug"
-                    defaultValue={partner?.slug ?? ""}
-                    placeholder="sarmiento-academia"
-                    className={campo}
-                  />
-                  <span className={ayuda}>Dirección pública: /aliados/slug. Solo se publica con nivel Aliado.</span>
-                </label>
-                <div className="grid gap-6 sm:grid-cols-2">
+                <div className="fila-campos cols-2">
+                  <label className={etiqueta}>
+                    Nombre
+                    <input name="nombre" required defaultValue={partner?.nombre ?? ""} className={campo} />
+                  </label>
+                  <label className={etiqueta}>
+                    Slug de la ficha
+                    <input
+                      name="slug"
+                      defaultValue={partner?.slug ?? ""}
+                      placeholder="sarmiento-academia"
+                      className={campo}
+                    />
+                    <span className={ayuda}>Dirección pública: /aliados/slug. Solo se publica con nivel Aliado.</span>
+                  </label>
+                </div>
+                <div className="fila-campos cols-corto">
                   <label className={etiqueta}>
                     Nivel
                     <select name="nivel" defaultValue={partner?.nivel ?? "ALIADO"} className={campo}>
@@ -88,25 +90,27 @@ export function FormularioPartner({ partner }: { partner: ValoresPartner | null 
                   Frase de la alianza
                   <input name="frase" defaultValue={partner?.frase ?? ""} className={campo} />
                 </label>
-                <label className={etiqueta}>
-                  Quiénes son
-                  <textarea
-                    name="descripcion"
-                    rows={4}
-                    defaultValue={partner?.descripcion ?? ""}
-                    className={campo}
-                  />
-                </label>
-                <label className={etiqueta}>
-                  Beneficios para la comunidad
-                  <textarea
-                    name="beneficios"
-                    rows={4}
-                    defaultValue={partner?.beneficios ?? ""}
-                    className={campo}
-                  />
-                  <span className={ayuda}>Uno por línea. Sin precios.</span>
-                </label>
+                <div className="fila-campos cols-2">
+                  <label className={etiqueta}>
+                    Quiénes son
+                    <textarea
+                      name="descripcion"
+                      rows={4}
+                      defaultValue={partner?.descripcion ?? ""}
+                      className={campo}
+                    />
+                  </label>
+                  <label className={etiqueta}>
+                    Beneficios para la comunidad
+                    <textarea
+                      name="beneficios"
+                      rows={4}
+                      defaultValue={partner?.beneficios ?? ""}
+                      className={campo}
+                    />
+                    <span className={ayuda}>Uno por línea. Sin precios.</span>
+                  </label>
+                </div>
               </>
             ),
           },
@@ -115,27 +119,29 @@ export function FormularioPartner({ partner }: { partner: ValoresPartner | null 
             titulo: "Enlaces y publicación",
             contenido: (
               <>
-                <label className={etiqueta}>
-                  Web
-                  <input
-                    name="web"
-                    type="url"
-                    defaultValue={partner?.web ?? ""}
-                    placeholder="https://"
-                    className={campo}
-                  />
-                </label>
-                <label className={etiqueta}>
-                  Logo
-                  <input
-                    name="logoUrl"
-                    type="url"
-                    defaultValue={partner?.logoUrl ?? ""}
-                    placeholder="https:// o /partners/…"
-                    className={campo}
-                  />
-                  <span className={ayuda}>Pega un enlace. La subida de archivos llega con Cloudinary.</span>
-                </label>
+                <div className="fila-campos cols-2">
+                  <label className={etiqueta}>
+                    Web
+                    <input
+                      name="web"
+                      type="url"
+                      defaultValue={partner?.web ?? ""}
+                      placeholder="https://"
+                      className={campo}
+                    />
+                  </label>
+                  <label className={etiqueta}>
+                    Logo
+                    <input
+                      name="logoUrl"
+                      type="url"
+                      defaultValue={partner?.logoUrl ?? ""}
+                      placeholder="https:// o /partners/…"
+                      className={campo}
+                    />
+                    <span className={ayuda}>Pega un enlace. La subida de archivos llega con Cloudinary.</span>
+                  </label>
+                </div>
                 <label className="flex items-center gap-2 text-sm text-titulo">
                   <input
                     type="checkbox"
@@ -148,7 +154,7 @@ export function FormularioPartner({ partner }: { partner: ValoresPartner | null 
                 <div className="grid gap-6 sm:grid-cols-2">
                   <label className={etiqueta}>
                     Ficha pública
-                    <select name="estado" defaultValue={partner?.estado ?? "BORRADOR"} className={campo}>
+                    <select name="estado" defaultValue={partner?.estado ?? "BORRADOR"} className={campoMedio}>
                       {Object.values(Estado).map((valor) => (
                         <option key={valor} value={valor}>
                           {valor === "PUBLICADO" ? "Publicada" : "Borrador"}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { FormularioUsuario } from "@/components/admin/FormularioUsuario";
+import { CeldaPrincipal } from "@/components/admin/CeldaLista";
 import { TablaPaginada } from "@/components/admin/TablaPaginada";
 import { SECCIONES_CONFIGURACION } from "@/components/admin/secciones-configuracion";
 import { exigirAdmin } from "@/lib/sesion";
@@ -23,7 +24,7 @@ async function Contenido() {
 
   return (
     <section>
-      <h2 className="text-2xl leading-9 font-light text-titulo">{seccion.texto}</h2>
+      <h2 className="text-lg font-semibold text-titulo">{seccion.texto}</h2>
       <p className="mt-2 max-w-prose text-texto/80">{seccion.descripcion}</p>
 
       <h3 className="mt-10 text-base font-medium text-titulo">Nuevo administrador</h3>
@@ -42,12 +43,7 @@ async function Contenido() {
           }
           filas={admins.map((admin) => (
             <tr key={admin.id}>
-              <td className="font-medium text-titulo">
-                {admin.nombre}
-                {admin.id === sesion.user.id && (
-                  <span className="ml-2 text-sm font-normal text-texto/70">Tú</span>
-                )}
-              </td>
+              <CeldaPrincipal titulo={admin.nombre} detalle={admin.id === sesion.user.id ? "Tú" : undefined} />
               <td>{admin.email}</td>
             </tr>
           ))}

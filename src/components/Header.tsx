@@ -11,6 +11,7 @@ const enlaces = [
   { href: "/talks", texto: "Talks" },
   { href: "/eventos", texto: "Eventos" },
   { href: "/aliados", texto: "Aliados" },
+  { href: "/contacto", texto: "Contacto" },
 ];
 
 const redes = [
@@ -74,9 +75,9 @@ export function Header({ logoUrl = null }: { logoUrl?: string | null }) {
           color: #ffffff;
           font-family: var(--font-inter), Inter, sans-serif;
           font-style: normal;
-          font-weight: 700;
-          font-size: 16px;
-          line-height: 20px;
+          font-weight: 500;
+          font-size: 13px;
+          line-height: 16px;
           letter-spacing: 0;
           text-transform: none;
           white-space: nowrap;
@@ -185,7 +186,7 @@ export function Header({ logoUrl = null }: { logoUrl?: string | null }) {
                 background: "var(--color-marino)",
               }}
             >
-              <ul className="flex flex-col text-base">
+              <ul className="flex flex-col text-sm">
                 {enlaces.map((e) => {
                   const activa = rutaActiva(e.href, ruta);
                   return (
@@ -193,7 +194,7 @@ export function Header({ logoUrl = null }: { logoUrl?: string | null }) {
                       <Link
                         href={e.href}
                         aria-current={activa ? "page" : undefined}
-                        className="cabecera-movil-enlace block px-3 py-3 font-bold hover:bg-white/10"
+                        className="cabecera-movil-enlace block px-3 py-3 text-sm font-medium hover:bg-white/10"
                       >
                         {e.texto}
                       </Link>

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { activarDestacado, eliminarDestacado, reordenarDestacados } from "@/app/admin/acciones/destacados";
 import { AccionActivar, AccionEditar, AccionEliminar } from "@/components/admin/AccionTabla";
+import { CeldaPrincipal, EstadoLista } from "@/components/admin/CeldaLista";
 
 export type FilaDestacadoAdmin = {
   id: string;
@@ -80,12 +81,12 @@ export function ListaDestacados({ iniciales }: { iniciales: FilaDestacadoAdmin[]
         <thead>
           <tr>
             <th aria-label="Arrastrar" />
-            <th>Miniatura</th>
             <th>Título</th>
-            <th>Tipo</th>
             <th>Vigencia</th>
             <th>Estado</th>
-            <th className="num">Acciones</th>
+            <th className="num">
+              <span className="sr-only">Acciones</span>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -102,14 +103,13 @@ export function ListaDestacados({ iniciales }: { iniciales: FilaDestacadoAdmin[]
               <td className="cursor-grab text-texto/50" title="Arrastra para reordenar">
                 ⋮⋮
               </td>
-              <td>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={fila.miniatura} alt="" className="h-12 w-20 object-cover" />
-              </td>
-              <td className="font-medium text-titulo">{fila.titulo}</td>
-              <td>{fila.tipoEtiqueta}</td>
+              <CeldaPrincipal titulo={fila.titulo} detalle={fila.tipoEtiqueta} imagen={fila.miniatura} imagenAncha />
               <td>{fila.vigencia}</td>
-              <td className={fila.estadoAlerta ? "text-magenta" : undefined}>{fila.estado}</td>
+              <td>
+                <EstadoLista tono={fila.estadoAlerta ? "atencion" : fila.activo ? "activo" : "neutro"}>
+                  {fila.estado}
+                </EstadoLista>
+              </td>
               <td className="num">
                 <div className="tabla-acciones">
                   <AccionEditar href={`/admin/destacados/${fila.id}`} />

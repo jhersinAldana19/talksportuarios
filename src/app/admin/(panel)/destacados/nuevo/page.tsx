@@ -11,6 +11,7 @@ export default function PaginaNuevoDestacado() {
     <div>
       <EncabezadoAdmin
         titulo="Nuevo destacado"
+        volver={{ href: "/admin/destacados", texto: "Destacados" }}
         descripcion="Se mostrará en el carrusel del inicio si está activo y dentro de la vigencia."
       />
       <Suspense fallback={<p className="mt-8 text-texto">Cargando formulario…</p>}>
