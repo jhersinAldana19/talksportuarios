@@ -1,0 +1,14 @@
+.git
+.gitignore
+node_modules
+.next
+.build
+.env
+.env.*
+!.env.example
+src/generated
+.agents
+.claude
+.cursor
+npm-debug.log*
+tmp-verificacion

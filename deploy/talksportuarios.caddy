@@ -1,0 +1,20 @@
+www.talksportuarios.com {
+	redir https://talksportuarios.com{uri} permanent
+}
+
+talksportuarios.com {
+	encode zstd gzip
+	request_body {
+		max_size 20MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	# Next.js 16 con renderizado parcial en streaming: enviar sin buffer.
+	reverse_proxy talksportuarios-web:3000 {
+		flush_interval -1
+	}
+}

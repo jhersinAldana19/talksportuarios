@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Servidor autónomo para la imagen Docker de la VPS (ver deploy/README-VPS.md).
+  output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
   images: {
