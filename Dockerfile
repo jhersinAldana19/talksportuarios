@@ -19,7 +19,11 @@ RUN npm ci --no-audit --no-fund
 # ─── tools: migraciones, seed y build de Next.js (corre con la BD disponible) ───
 FROM deps AS tools
 COPY . .
-RUN npx prisma generate --config prisma7.config.ts
+# prisma7.config.ts usa env("DATABASE_URL"), que exige la variable aunque `generate` no se
+# conecte. Valor de relleno solo para este paso (no queda en la imagen); la URL real llega
+# en ejecución por env_file (.env).
+RUN DATABASE_URL="postgresql://build:build@localhost:5432/build" \
+    npx prisma generate --config prisma7.config.ts
 CMD ["npx", "prisma", "migrate", "deploy", "--config", "prisma7.config.ts"]
 
 # ─── runtime: solo el servidor autónomo de Next.js, con usuario sin privilegios ───
