@@ -1,7 +1,8 @@
 "use server";
 
 import { texto, type EstadoFormulario } from "@/lib/formulario";
-import { crearConsulta } from "@/services/consultas";
+import { after } from "next/server";
+import { avisarConsultaNueva, crearConsulta } from "@/services/consultas";
 
 export type EstadoContacto = EstadoFormulario & { enviado?: boolean };
 
@@ -17,5 +18,9 @@ export async function enviarConsulta(_previo: EstadoContacto, formData: FormData
     mensaje: texto(formData, "mensaje"),
   });
   if (!resultado.ok) return { error: resultado.error };
+  // after(): el aviso por correo se envía cuando la respuesta ya salió hacia el visitante,
+  // así el formulario no espera al servidor de correo (y si este falla, al visitante no le afecta).
+  const { consulta } = resultado;
+  after(() => avisarConsultaNueva(consulta));
   return { enviado: true };
 }

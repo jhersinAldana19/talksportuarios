@@ -40,6 +40,20 @@ git pull
 bash deploy/vps.sh actualizar    # respaldo de la BD, migraciones, build y reinicio
 ```
 
+## Aviso por correo de las consultas
+
+Cada consulta del formulario de contacto se guarda en `/admin/consultas` y, si el SMTP está configurado, también se avisa por correo a `AVISO_CONSULTAS_A` (uno o varios, separados por coma). Se envía con una cuenta Gmail (gratis, con contraseña de aplicación). Variables en el `.env` de la VPS:
+
+```
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_USER=<cuenta>@gmail.com
+SMTP_PASS=<contraseña de aplicación de 16 letras>
+AVISO_CONSULTAS_A=<correo que recibe los avisos>
+```
+
+Después de editar el `.env`: `sudo docker compose up -d web` (recrea el contenedor con las variables nuevas; no hace falta compilar). Si no llega, mirar `sudo docker compose logs web | grep correo`.
+
 ## Otros
 
 - Estado: `bash deploy/vps.sh estado`
