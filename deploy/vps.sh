@@ -77,6 +77,9 @@ compilar_y_levantar() {
   paso "Aplicando migraciones (crea o actualiza las tablas)"
   "${DC[@]}" --profile tools run --rm tools
 
+  paso "Cargando la nota de la visita al BAP Aguirre, si todavía no está"
+  "${DC[@]}" --profile tools run --rm tools npx tsx prisma/cargar-noticia-aguirre.ts
+
   if [ "${1:-}" = "con-seed" ]; then
     paso "Cargando datos reales y creando el administrador (seed)"
     "${DC[@]}" --profile tools run --rm tools npx prisma db seed --config prisma7.config.ts

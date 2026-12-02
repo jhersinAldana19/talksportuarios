@@ -10,6 +10,9 @@ import { extractoDe, listarNoticiasPublicadas, listarSlugsNoticias, obtenerNotic
 
 export async function generateStaticParams() {
   const slugs = await listarSlugsNoticias();
+  // Cache Components exige al menos un resultado. Si la base aún no tiene notas,
+  // se prerenderiza una ruta de reserva; las notas nuevas se generan en la primera visita.
+  if (slugs.length === 0) return [{ slug: "sin-noticias" }];
   return slugs.map((slug) => ({ slug }));
 }
 
@@ -44,7 +47,16 @@ function parrafos(texto: string) {
 export default async function PaginaNoticia({ params }: PageProps<"/noticias/[slug]">) {
   const { slug } = await params;
   const [noticia, todas] = await Promise.all([obtenerNoticiaPorSlug(slug), listarNoticiasPublicadas()]);
-  if (!noticia) notFound();
+  if (!noticia) {
+    if (slug === "sin-noticias") {
+      return (
+        <article className="mx-auto max-w-3xl px-4 py-16">
+          <h1 className="text-3xl font-light text-titulo">Sin notas publicadas</h1>
+        </article>
+      );
+    }
+    notFound();
+  }
 
   const portada = portadaDe(noticia.imagenes);
   const fotos = await medidasDeUrls(noticia.imagenes.filter((img) => img.url !== portada).map((img) => img.url));
