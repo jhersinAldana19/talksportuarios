@@ -11,6 +11,7 @@ import {
   type RespaldoMarca,
 } from "@/lib/marca";
 import { prisma } from "@/lib/prisma";
+import { CONTACTO_OFICIAL, type ContactoSitio } from "@/lib/sitio";
 import { borrarImagenes, guardarImagenSubida, idImagenDeUrl } from "@/services/imagenes";
 
 export type EntradaColores = {
@@ -209,6 +210,84 @@ export async function restaurarImagenMarca(campo: CampoImagenMarca): Promise<Res
 /** Restaura la paleta y las imágenes oficiales de Talks Portuarios. */
 export async function restaurarMarcaOficial(): Promise<Resultado<{ id: string }>> {
   return escribir({ ...MARCA_OFICIAL });
+}
+
+function urlHttps(valor: string, nombre: string): string | null {
+  const limpio = valor.trim();
+  if (!limpio) return `Falta el enlace de ${nombre}.`;
+  if (limpio.length > 300) return `El enlace de ${nombre} es demasiado largo.`;
+  let url: URL;
+  try {
+    url = new URL(limpio);
+  } catch {
+    return `El enlace de ${nombre} no es válido.`;
+  }
+  if (url.protocol !== "https:") return `El enlace de ${nombre} debe empezar por https.`;
+  return null;
+}
+
+function aContacto(fila: Partial<ContactoSitio> | null): ContactoSitio {
+  return {
+    youtubeUrl: fila?.youtubeUrl?.trim() || CONTACTO_OFICIAL.youtubeUrl,
+    linkedinUrl: fila?.linkedinUrl?.trim() || CONTACTO_OFICIAL.linkedinUrl,
+    whatsappNumero: fila?.whatsappNumero?.trim() || CONTACTO_OFICIAL.whatsappNumero,
+    whatsappUrl: fila?.whatsappUrl?.trim() || CONTACTO_OFICIAL.whatsappUrl,
+  };
+}
+
+/** YouTube, LinkedIn y WhatsApp del sitio público. */
+export async function obtenerContacto(): Promise<ContactoSitio> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("configuracion");
+
+  if (!prisma.configuracionSitio) return CONTACTO_OFICIAL;
+  const fila = await prisma.configuracionSitio.findUnique({
+    where: { id: "sitio" },
+    select: { youtubeUrl: true, linkedinUrl: true, whatsappNumero: true, whatsappUrl: true },
+  });
+  return aContacto(fila);
+}
+
+export async function obtenerContactoAdmin(): Promise<ContactoSitio> {
+  const fila = await asegurarFila();
+  return aContacto(fila);
+}
+
+export async function guardarContacto(entrada: ContactoSitio): Promise<Resultado<ContactoSitio>> {
+  const contacto: ContactoSitio = {
+    youtubeUrl: entrada.youtubeUrl.trim(),
+    linkedinUrl: entrada.linkedinUrl.trim(),
+    whatsappNumero: entrada.whatsappNumero.trim(),
+    whatsappUrl: entrada.whatsappUrl.trim(),
+  };
+  const errorYoutube = urlHttps(contacto.youtubeUrl, "YouTube");
+  if (errorYoutube) return { ok: false, error: errorYoutube };
+  if (!contacto.youtubeUrl.includes("youtube.com") && !contacto.youtubeUrl.includes("youtu.be")) {
+    return { ok: false, error: "El enlace de YouTube tiene que ser de youtube.com." };
+  }
+  const errorLinkedin = urlHttps(contacto.linkedinUrl, "LinkedIn");
+  if (errorLinkedin) return { ok: false, error: errorLinkedin };
+  if (!contacto.linkedinUrl.includes("linkedin.com")) {
+    return { ok: false, error: "El enlace de LinkedIn tiene que ser de linkedin.com." };
+  }
+  const digitos = contacto.whatsappNumero.replace(/\D/g, "");
+  if (digitos.length < 8 || digitos.length > 15) {
+    return { ok: false, error: "El número de WhatsApp no es válido." };
+  }
+  const errorWhatsapp = urlHttps(contacto.whatsappUrl, "WhatsApp");
+  if (errorWhatsapp) return { ok: false, error: errorWhatsapp };
+  if (!contacto.whatsappUrl.includes("wa.me") && !contacto.whatsappUrl.includes("whatsapp.com")) {
+    return { ok: false, error: "El enlace de WhatsApp tiene que ser de wa.me o whatsapp.com." };
+  }
+
+  await asegurarFila();
+  await prisma.configuracionSitio.update({
+    where: { id: "sitio" },
+    data: contacto,
+  });
+  updateTag("configuracion");
+  return { ok: true, datos: contacto };
 }
 
 /** Vuelve al estado guardado en respaldoJson (un paso atrás). */

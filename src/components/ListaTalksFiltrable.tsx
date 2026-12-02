@@ -116,9 +116,13 @@ export function ListaTalksFiltrable({ talks }: { talks: TalkResumen[] }) {
         .lista-talks-mas { align-self: center; margin-top: 0.5rem; }
         @media (min-width: 640px) {
           .lista-talks-controles {
-            grid-template-columns: minmax(0, 1.4fr) minmax(12rem, 0.7fr);
-            align-items: end;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 1rem;
           }
+          .lista-talks-controles label:first-child { width: 22rem; max-width: 100%; }
+          .lista-talks-controles label:last-child { width: 12.5rem; }
         }
       `}</style>
 

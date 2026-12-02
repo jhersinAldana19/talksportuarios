@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { SITIO, enlaceWhatsapp } from "@/lib/sitio";
 import { BotonTema } from "./BotonTema";
 import { Logo } from "./Logo";
 
@@ -14,19 +13,28 @@ const enlaces = [
   { href: "/contacto", texto: "Contacto" },
 ];
 
-const redes = [
-  { href: SITIO.youtube, texto: "YouTube", icono: IconoYoutube },
-  { href: SITIO.linkedin, texto: "LinkedIn", icono: IconoLinkedin },
-];
-
 function rutaActiva(href: string, ruta: string) {
   if (href === "/") return ruta === "/";
   return ruta === href || ruta.startsWith(`${href}/`);
 }
 
 // Menú móvil con <details>: funciona sin JavaScript.
-export function Header({ logoContrasteUrl = null }: { logoContrasteUrl?: string | null }) {
+export function Header({
+  logoContrasteUrl = null,
+  youtubeUrl,
+  linkedinUrl,
+  whatsappUrl,
+}: {
+  logoContrasteUrl?: string | null;
+  youtubeUrl: string;
+  linkedinUrl: string;
+  whatsappUrl: string;
+}) {
   const ruta = usePathname();
+  const redes = [
+    { href: youtubeUrl, texto: "YouTube", icono: IconoYoutube },
+    { href: linkedinUrl, texto: "LinkedIn", icono: IconoLinkedin },
+  ];
 
   return (
     <header className="cabecera sticky top-0 z-40 bg-marino text-claro">
@@ -158,7 +166,7 @@ export function Header({ logoContrasteUrl = null }: { logoContrasteUrl?: string 
             <BotonTema sobreOscuro />
           </div>
 
-          <a href={enlaceWhatsapp()} target="_blank" rel="noopener" className="boton cabecera-cta">
+          <a href={whatsappUrl} target="_blank" rel="noopener" className="boton cabecera-cta">
             Únete a la comunidad
           </a>
 
@@ -209,7 +217,7 @@ export function Header({ logoContrasteUrl = null }: { logoContrasteUrl?: string 
                   </li>
                 ))}
                 <li className="px-1 py-3">
-                  <a href={enlaceWhatsapp()} target="_blank" rel="noopener" className="boton w-full">
+                  <a href={whatsappUrl} target="_blank" rel="noopener" className="boton w-full">
                     Únete a la comunidad
                   </a>
                 </li>

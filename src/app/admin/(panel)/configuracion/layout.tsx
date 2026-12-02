@@ -6,7 +6,7 @@ export default function LayoutConfiguracion({ children }: { children: React.Reac
     <div>
       <EncabezadoAdmin
         titulo="Configuración"
-        descripcion="Tu cuenta, la marca del sitio público y quién tiene acceso al panel."
+        descripcion="Tu cuenta, la marca, el contacto del sitio público y quién tiene acceso al panel."
       />
 
       {/* Columna izquierda = menú vertical; derecha = contenido. En móvil el menú va arriba, también en columna. */}

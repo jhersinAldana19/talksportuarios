@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { variablesCssMarca } from "@/lib/marca";
 import { SITIO } from "@/lib/sitio";
 import { SCRIPT_TEMA } from "@/lib/tema";
-import { obtenerMarca } from "@/services/configuracion";
+import { obtenerContacto, obtenerMarca } from "@/services/configuracion";
 import "./globals.css";
 
 const inter = Inter({
@@ -28,22 +28,21 @@ export const metadata: Metadata = {
   },
 };
 
-const organizacion = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: SITIO.nombre,
-  url: SITIO.url,
-  slogan: SITIO.lema,
-  description: SITIO.descripcion,
-  foundingDate: SITIO.fundacion,
-  founder: { "@type": "Person", name: SITIO.fundadora },
-  telephone: SITIO.telefono,
-  address: { "@type": "PostalAddress", addressLocality: SITIO.ciudad, addressCountry: SITIO.pais },
-  sameAs: [SITIO.youtube, SITIO.linkedin],
-};
-
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const marca = await obtenerMarca();
+  const [marca, contacto] = await Promise.all([obtenerMarca(), obtenerContacto()]);
+  const organizacion = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITIO.nombre,
+    url: SITIO.url,
+    slogan: SITIO.lema,
+    description: SITIO.descripcion,
+    foundingDate: SITIO.fundacion,
+    founder: { "@type": "Person", name: SITIO.fundadora },
+    telephone: contacto.whatsappNumero,
+    address: { "@type": "PostalAddress", addressLocality: SITIO.ciudad, addressCountry: SITIO.pais },
+    sameAs: [contacto.youtubeUrl, contacto.linkedinUrl],
+  };
   const vars = variablesCssMarca(marca);
   const cssMarca = Object.entries(vars)
     .map(([clave, valor]) => `${clave}:${valor}`)

@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { IconoAcceso, IconoCuenta, IconoMarca } from "@/components/admin/iconos-configuracion";
+import { IconoAcceso, IconoContacto, IconoCuenta, IconoMarca } from "@/components/admin/iconos-configuracion";
 import { SECCIONES_CONFIGURACION } from "@/components/admin/secciones-configuracion";
 
 const ICONOS = {
   cuenta: IconoCuenta,
   marca: IconoMarca,
+  contacto: IconoContacto,
   acceso: IconoAcceso,
 } as const;
 

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { ListaCursos } from "@/components/ListaCursos";
 import { formatearFecha } from "@/lib/formato";
-import { enlaceWhatsapp } from "@/lib/sitio";
+import { obtenerContacto } from "@/services/configuracion";
 import { listarBecasPublicas, listarCursosRecomendados } from "@/services/formacion";
 import { listarProximosEventos } from "@/services/eventos";
 import { listarTalksPublicados } from "@/services/talks";
@@ -17,11 +17,12 @@ export const metadata: Metadata = {
 };
 
 export default async function FormacionPage() {
-  const [cursos, becas, talks, proximos] = await Promise.all([
+  const [cursos, becas, talks, proximos, contacto] = await Promise.all([
     listarCursosRecomendados(),
     listarBecasPublicas(),
     listarTalksPublicados(),
     listarProximosEventos(),
+    obtenerContacto(),
   ]);
   const recientes = talks.slice(0, 6);
   const proximo = proximos.find((evento) => evento.modalidad === "VIRTUAL");
@@ -63,7 +64,7 @@ export default async function FormacionPage() {
             <>
               <p className="mt-8 text-sm text-claro/70">{formatearFecha(proximo.fecha)}</p>
               <p className="mt-2 text-xl font-light leading-snug sm:text-2xl">{proximo.titulo}</p>
-              <a href={enlaceWhatsapp()} target="_blank" rel="noopener" className="boton mt-8">
+              <a href={contacto.whatsappUrl} target="_blank" rel="noopener" className="boton mt-8">
                 Pedir el enlace
               </a>
             </>
@@ -72,7 +73,7 @@ export default async function FormacionPage() {
               <p className="mt-8 text-lg leading-relaxed">
                 Pronto anunciaremos el próximo Talk en vivo. Únete a nuestro WhatsApp para enterarte
               </p>
-              <a href={enlaceWhatsapp()} target="_blank" rel="noopener" className="boton mt-8">
+              <a href={contacto.whatsappUrl} target="_blank" rel="noopener" className="boton mt-8">
                 Unirme al WhatsApp
               </a>
             </>
@@ -114,7 +115,7 @@ export default async function FormacionPage() {
         <h2 id="becas" className="text-2xl font-light text-titulo">
           Becas y sorteos
         </h2>
-        <ListaBecas becas={becas} />
+        <ListaBecas becas={becas} whatsappUrl={contacto.whatsappUrl} />
       </section>
 
       <section className="border-t border-borde py-12" aria-labelledby="revive">
@@ -148,7 +149,9 @@ export default async function FormacionPage() {
 
 function ListaBecas({
   becas,
+  whatsappUrl,
 }: {
+  whatsappUrl: string;
   becas: {
     id: string;
     titulo: string;
@@ -182,7 +185,7 @@ function ListaBecas({
           ))}
         </ul>
       )}
-      <a href={enlaceWhatsapp()} target="_blank" rel="noopener" className="boton mt-8">
+      <a href={whatsappUrl} target="_blank" rel="noopener" className="boton mt-8">
         Enterarme de las becas
       </a>
     </>

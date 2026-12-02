@@ -281,6 +281,14 @@ model ConfiguracionSitio {
   heroSubtitulo   String?
   /// Copia JSON del estado anterior (deshacer un cambio).
   respaldoJson    String?  @db.Text
+  /// Canal de YouTube. Lo usan la barra, el pie y los datos estructurados.
+  youtubeUrl      String   @default("https://www.youtube.com/@TalksPortuarios")
+  /// Página de LinkedIn.
+  linkedinUrl     String   @default("https://www.linkedin.com/company/talks-portuarios/")
+  /// Número visible en Contacto.
+  whatsappNumero  String   @default("+51 997 000 170")
+  /// Enlace que abren los botones. WhatsApp Business usa un enlace propio, no el número.
+  whatsappUrl     String   @default("https://wa.me/message/CT2HK4NK3NHZE1")
   updatedAt       DateTime @updatedAt
 }
 

@@ -15,6 +15,13 @@ export const SECCIONES_CONFIGURACION = [
     descripcion: "Imagen principal del inicio, logos y colores del sitio público. Los cambios se ven al momento.",
   },
   {
+    id: "contacto",
+    href: "/admin/configuracion/contacto",
+    texto: "Contacto",
+    descripcionCorta: "YouTube, LinkedIn y WhatsApp",
+    descripcion: "Los enlaces del menú, el pie y el botón verde, y el número que se muestra en Contacto.",
+  },
+  {
     id: "acceso",
     href: "/admin/configuracion/acceso",
     texto: "Acceso",

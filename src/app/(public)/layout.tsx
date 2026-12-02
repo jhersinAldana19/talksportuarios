@@ -1,7 +1,7 @@
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { WhatsAppFlotante } from "@/components/WhatsAppFlotante";
-import { obtenerMarca } from "@/services/configuracion";
+import { obtenerContacto, obtenerMarca } from "@/services/configuracion";
 
 // Todo el sitio público debe salir completo en el HTML (los rastreadores de IA no
 // ejecutan JS). Con 'navigation', el build FALLA si alguna página pública depende de
@@ -9,14 +9,24 @@ import { obtenerMarca } from "@/services/configuracion";
 export const ensureStatic = "navigation";
 
 export default async function PublicLayout({ children }: LayoutProps<"/">) {
-  const marca = await obtenerMarca();
+  const [marca, contacto] = await Promise.all([obtenerMarca(), obtenerContacto()]);
 
   return (
     <>
-      <Header logoContrasteUrl={marca.logoContrasteUrl} />
+      <Header
+        logoContrasteUrl={marca.logoContrasteUrl}
+        youtubeUrl={contacto.youtubeUrl}
+        linkedinUrl={contacto.linkedinUrl}
+        whatsappUrl={contacto.whatsappUrl}
+      />
       <main className="flex-1 bg-superficie">{children}</main>
-      <Footer logoContrasteUrl={marca.logoContrasteUrl} />
-      <WhatsAppFlotante />
+      <Footer
+        logoContrasteUrl={marca.logoContrasteUrl}
+        youtubeUrl={contacto.youtubeUrl}
+        linkedinUrl={contacto.linkedinUrl}
+        whatsappUrl={contacto.whatsappUrl}
+      />
+      <WhatsAppFlotante href={contacto.whatsappUrl} />
     </>
   );
 }

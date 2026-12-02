@@ -12,6 +12,7 @@ import {
   guardarTextosHero,
   restaurarImagenMarca,
   restaurarMarcaOficial,
+  guardarContacto,
 } from "@/services/configuracion";
 
 const RUTA_MARCA = "/admin/configuracion/marca";
@@ -103,4 +104,20 @@ export async function deshacerConfiguracionMarca() {
   }
   invalidarSitio();
   redirect(`${RUTA_MARCA}?ok=deshecho`);
+}
+
+export async function guardarConfiguracionContacto(
+  _previo: EstadoFormulario,
+  formData: FormData,
+): Promise<EstadoFormulario> {
+  await exigirAdmin();
+  const resultado = await guardarContacto({
+    youtubeUrl: texto(formData, "youtubeUrl"),
+    linkedinUrl: texto(formData, "linkedinUrl"),
+    whatsappNumero: texto(formData, "whatsappNumero"),
+    whatsappUrl: texto(formData, "whatsappUrl"),
+  });
+  if (!resultado.ok) return { error: resultado.error };
+  invalidarSitio();
+  redirect("/admin/configuracion/contacto?ok=guardado");
 }

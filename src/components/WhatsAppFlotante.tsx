@@ -1,5 +1,3 @@
-import { enlaceWhatsapp } from "@/lib/sitio";
-
 export function IconoWhatsapp({ className = "h-6 w-6" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
@@ -10,10 +8,10 @@ export function IconoWhatsapp({ className = "h-6 w-6" }: { className?: string })
 }
 
 // Botón flotante visible en todas las páginas públicas.
-export function WhatsAppFlotante() {
+export function WhatsAppFlotante({ href }: { href: string }) {
   return (
     <a
-      href={enlaceWhatsapp()}
+      href={href}
       target="_blank"
       rel="noopener"
       aria-label="Escríbenos por WhatsApp"

@@ -4,21 +4,21 @@ import { DestacadosCarrusel } from "@/components/DestacadosCarrusel";
 import { FranjaSecciones } from "@/components/FranjaSecciones";
 import { ETIQUETA_MODALIDAD, ETIQUETA_NIVEL, ETIQUETA_SERIE, etiquetaSerieEdicion, formatearFecha, miniaturaYoutube, partesFecha } from "@/lib/formato";
 import { SUBTITULO_HERO_OFICIAL, TITULO_HERO_OFICIAL } from "@/lib/marca";
-import { enlaceWhatsapp } from "@/lib/sitio";
+import { obtenerContacto, obtenerMarca } from "@/services/configuracion";
 import { Serie } from "@/generated/prisma/enums";
-import { obtenerMarca } from "@/services/configuracion";
 import { listarDestacadosInicio } from "@/services/destacados";
 import { listarProximosEventos, type EventoConRelaciones } from "@/services/eventos";
 import { listarPartnersActivos } from "@/services/partners";
 import { listarTalksPublicados } from "@/services/talks";
 
 export default async function InicioPage() {
-  const [talks, eventos, partners, destacados, marca] = await Promise.all([
+  const [talks, eventos, partners, destacados, marca, contacto] = await Promise.all([
     listarTalksPublicados(),
     listarProximosEventos(),
     listarPartnersActivos(),
     listarDestacadosInicio(),
     obtenerMarca(),
+    obtenerContacto(),
   ]);
 
   const ultimos = talks.slice(0, 3);
@@ -130,34 +130,9 @@ export default async function InicioPage() {
         </div>
       </section>
 
-      {logos.length > 0 && (
-        <section aria-label="Partners y aliados" className="py-8">
-          <h2 className="sr-only">Partners y aliados</h2>
-          <ul className="mx-auto grid w-full min-w-0 max-w-3xl grid-cols-3 items-center gap-3 px-4 py-2 sm:max-w-4xl sm:gap-10">
-            {logos.map((partner) => {
-              const ficha = partner.estado === "PUBLICADO" && partner.slug ? `/aliados/${partner.slug}` : null;
-              const logo = <LogoPartner nombre={partner.nombre} src={partner.src} nivel={partner.nivel} />;
-              return (
-                <li key={partner.id} className="min-w-0">
-                  {ficha ? (
-                    <Link href={ficha} className="block min-w-0">
-                      {logo}
-                    </Link>
-                  ) : partner.web ? (
-                    <a href={partner.web} target="_blank" rel="noopener" className="block min-w-0">
-                      {logo}
-                    </a>
-                  ) : (
-                    logo
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
+      {logos.length > 0 && <CintaLogos logos={logos} />}
 
-      <BandaCierre evento={eventos[0]} />
+      <BandaCierre evento={eventos[0]} whatsappUrl={contacto.whatsappUrl} />
     </>
   );
 }
@@ -169,24 +144,145 @@ function logoLocal(nombre: string): string | null {
   return null;
 }
 
-function LogoPartner({ nombre, src, nivel }: { nombre: string; src: string; nivel: keyof typeof ETIQUETA_NIVEL }) {
-  // En el inicio no mostramos "Partner fundador"; solo Aliado / Partner.
+type LogoCinta = {
+  id: string;
+  nombre: string;
+  web: string | null;
+  slug: string | null;
+  estado: string;
+  nivel: keyof typeof ETIQUETA_NIVEL;
+  src: string;
+};
+
+function grupoCinta(logos: LogoCinta[]) {
+  const veces = Math.max(1, Math.ceil(14 / logos.length));
+  return Array.from({ length: veces }, () => logos).flat();
+}
+
+function CintaLogos({ logos }: { logos: LogoCinta[] }) {
+  const grupo = grupoCinta(logos);
+  const duracion = Math.max(36, grupo.length * 4);
+  return (
+    <section aria-label="Partners y aliados" className="cinta-aliados">
+      <style>{`
+        .cinta-aliados { padding: 1.75rem 0 2rem; }
+        .cinta-aliados-ventana {
+          overflow: hidden;
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        }
+        .cinta-aliados-pista {
+          display: flex;
+          width: max-content;
+          margin: 0;
+          padding: 0;
+          list-style: none;
+          animation: cinta-aliados ${duracion}s linear infinite;
+        }
+        .cinta-aliados-ventana:hover .cinta-aliados-pista { animation-play-state: paused; }
+        .cinta-aliados-pista li { flex: none; width: 11.5rem; padding: 0 1.25rem; }
+        .cinta-aliados-pista a, .cinta-aliados-pista span { display: block; text-decoration: none; }
+        .cinta-aliados-pista img {
+          display: block;
+          height: 3.25rem;
+          width: 100%;
+          margin: 0 auto;
+          object-fit: contain;
+          filter: grayscale(1);
+          opacity: 0.72;
+          transition: filter 0.2s ease, opacity 0.2s ease;
+        }
+        .cinta-aliados-pista a:hover img,
+        .cinta-aliados-pista a:focus-visible img {
+          filter: none;
+          opacity: 1;
+        }
+        .cinta-aliados-pista a:focus-visible { outline: 2px solid var(--color-magenta); outline-offset: 4px; }
+        @keyframes cinta-aliados {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .cinta-aliados-ventana { mask-image: none; }
+          .cinta-aliados-pista {
+            animation: none;
+            width: auto;
+            max-width: 56rem;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+          }
+          .cinta-aliados-pista li[aria-hidden="true"] { display: none; }
+        }
+      `}</style>
+      <h2 className="sr-only">Partners y aliados</h2>
+      <div className="cinta-aliados-ventana">
+        <ul className="cinta-aliados-pista">
+          {grupo.map((partner, indice) => {
+            const copia = indice >= logos.length;
+            return (
+              <li key={`${partner.id}-${indice}`} aria-hidden={copia || undefined}>
+                <PiezaLogo partner={partner} copia={copia} />
+              </li>
+            );
+          })}
+          {grupo.map((partner, indice) => (
+            <li key={`${partner.id}-copia-${indice}`} aria-hidden="true">
+              <PiezaLogo partner={partner} copia />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function PiezaLogo({ partner, copia = false }: { partner: LogoCinta; copia?: boolean }) {
+  const logo = <LogoPartner nombre={partner.nombre} src={partner.src} nivel={partner.nivel} copia={copia} />;
+  const ficha = partner.estado === "PUBLICADO" && partner.slug ? `/aliados/${partner.slug}` : null;
+  if (ficha) {
+    return (
+      <Link href={ficha} tabIndex={copia ? -1 : undefined}>
+        {logo}
+      </Link>
+    );
+  }
+  if (partner.web) {
+    return (
+      <a href={partner.web} target="_blank" rel="noopener" tabIndex={copia ? -1 : undefined}>
+        {logo}
+      </a>
+    );
+  }
+  return logo;
+}
+
+function LogoPartner({
+  nombre,
+  src,
+  nivel,
+  copia = false,
+}: {
+  nombre: string;
+  src: string;
+  nivel: keyof typeof ETIQUETA_NIVEL;
+  copia?: boolean;
+}) {
   const etiqueta = nivel === "PARTNER_FUNDADOR" ? null : ETIQUETA_NIVEL[nivel];
   return (
-    <span className="block min-w-0 text-center">
-      <img src={src} alt={nombre} className="mx-auto block h-12 w-full min-w-0 max-w-full object-contain sm:h-16" />
-      {etiqueta ? <span className="mt-2 block text-[0.68rem] text-texto/60">{etiqueta}</span> : null}
+    <span className="block text-center">
+      <img src={src} alt={copia ? "" : nombre} />
+      {etiqueta ? <span className="mt-2 block text-[0.68rem] text-texto/55">{etiqueta}</span> : null}
     </span>
   );
 }
 
-function BandaCierre({ evento }: { evento: EventoConRelaciones | undefined }) {
+function BandaCierre({ evento, whatsappUrl }: { evento: EventoConRelaciones | undefined; whatsappUrl: string }) {
   if (!evento) {
     return (
       <section className="border-t border-borde bg-suave">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-medium text-titulo">Únete a la comunidad</p>
-          <a href={enlaceWhatsapp()} target="_blank" rel="noopener" className="boton shrink-0">
+          <a href={whatsappUrl} target="_blank" rel="noopener" className="boton shrink-0">
             Unirme al WhatsApp
           </a>
         </div>

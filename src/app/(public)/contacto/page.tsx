@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { FormularioContacto } from "@/components/FormularioContacto";
 import { JsonLd } from "@/components/JsonLd";
-import { SITIO, enlaceWhatsapp } from "@/lib/sitio";
+import { SITIO } from "@/lib/sitio";
+import { obtenerContacto } from "@/services/configuracion";
 
 export const metadata: Metadata = {
   title: "Contacto",
@@ -11,7 +12,10 @@ export const metadata: Metadata = {
   openGraph: { url: "/contacto" },
 };
 
-export default function PaginaContacto() {
+export default async function PaginaContacto() {
+  const contacto = await obtenerContacto();
+  const telefono = contacto.whatsappNumero.replace(/\s/g, "");
+
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:py-14">
       <JsonLd
@@ -23,7 +27,7 @@ export default function PaginaContacto() {
           mainEntity: {
             "@type": "Organization",
             name: SITIO.nombre,
-            telephone: SITIO.telefono,
+            telephone: contacto.whatsappNumero,
             address: {
               "@type": "PostalAddress",
               addressLocality: SITIO.ciudad,
@@ -66,11 +70,11 @@ export default function PaginaContacto() {
         <aside className="contacto-datos">
           <div>
             <h2>Teléfono</h2>
-            <a href={`tel:${SITIO.telefono.replace(/\s/g, "")}`}>{SITIO.telefono}</a>
+            <a href={`tel:${telefono}`}>{contacto.whatsappNumero}</a>
           </div>
           <div>
             <h2>WhatsApp</h2>
-            <a href={enlaceWhatsapp()} target="_blank" rel="noopener">
+            <a href={contacto.whatsappUrl} target="_blank" rel="noopener">
               Escribir por WhatsApp
             </a>
           </div>

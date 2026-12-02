@@ -4,9 +4,9 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { ListaCursos } from "@/components/ListaCursos";
 import { Logo } from "@/components/Logo";
-import { obtenerMarca } from "@/services/configuracion";
+import { obtenerContacto, obtenerMarca } from "@/services/configuracion";
 import { formatearFecha } from "@/lib/formato";
-import { SITIO, enlaceWhatsapp } from "@/lib/sitio";
+import { SITIO } from "@/lib/sitio";
 import { enlaceConUtm } from "@/lib/utm";
 import { listarSlugsAliados, obtenerAliadoPorSlug } from "@/services/aliados";
 
@@ -32,7 +32,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function AliadoPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [aliado, marca] = await Promise.all([obtenerAliadoPorSlug(slug), obtenerMarca()]);
+  const [aliado, marca, contacto] = await Promise.all([
+    obtenerAliadoPorSlug(slug),
+    obtenerMarca(),
+    obtenerContacto(),
+  ]);
   if (!aliado?.slug) notFound();
   const slugAliado = aliado.slug;
 
@@ -156,7 +160,7 @@ export default async function AliadoPage({ params }: { params: Promise<{ slug: s
             Todavía no hay un sorteo anunciado. El aviso sale por el canal de WhatsApp.
           </p>
         )}
-        <a href={enlaceWhatsapp()} target="_blank" rel="noopener" className="boton mt-6">
+        <a href={contacto.whatsappUrl} target="_blank" rel="noopener" className="boton mt-6">
           Enterarme de las becas
         </a>
       </section>

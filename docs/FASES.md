@@ -38,7 +38,7 @@ Datos reales (fuente: `docs/datos-reales.json`, ver `docs/DATOS_REALES.md`):
 - [x] Fichas `/aliados` y `/aliados/[slug]` (Sarmiento Academia publicada; sin precios; UTM y JSON-LD)
 - [x] `/formacion` desde la tarjeta Formación y Talento (cursos, becas y Talks con certificado)
 - [x] Marca del sitio editable (colores CSS vars, logo, hero; deshacer / restaurar oficial)
-- [x] Módulo `/admin/configuracion`: Mi cuenta, Marca del sitio y Acceso (admins)
+- [x] Módulo `/admin/configuracion`: Mi cuenta, Marca del sitio, Contacto (YouTube, LinkedIn y WhatsApp) y Acceso (admins)
 - [x] Consultas: formulario público `/contacto` y listado en `/admin/consultas` (pendiente / atendida)
 - [ ] Subida de imágenes a Cloudinary
 - [ ] Blog: modelo Articulo + listado + detalle

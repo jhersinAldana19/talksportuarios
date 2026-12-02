@@ -18,6 +18,21 @@ export const SITIO = {
   linkedin: "https://www.linkedin.com/company/talks-portuarios/",
 } as const;
 
+export type ContactoSitio = {
+  youtubeUrl: string;
+  linkedinUrl: string;
+  whatsappNumero: string;
+  whatsappUrl: string;
+};
+
+/** Valores actuales. El panel puede reemplazarlos; si la BD no responde, el sitio usa estos. */
+export const CONTACTO_OFICIAL: ContactoSitio = {
+  youtubeUrl: SITIO.youtube,
+  linkedinUrl: SITIO.linkedin,
+  whatsappNumero: SITIO.telefono,
+  whatsappUrl: SITIO.whatsapp,
+};
+
 export function enlaceWhatsapp(): string {
   return SITIO.whatsapp;
 }

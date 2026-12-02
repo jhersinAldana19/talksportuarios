@@ -1,8 +1,18 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { SITIO, enlaceWhatsapp } from "@/lib/sitio";
+import { SITIO } from "@/lib/sitio";
 
-export function Footer({ logoContrasteUrl = null }: { logoContrasteUrl?: string | null }) {
+export function Footer({
+  logoContrasteUrl = null,
+  youtubeUrl,
+  linkedinUrl,
+  whatsappUrl,
+}: {
+  logoContrasteUrl?: string | null;
+  youtubeUrl: string;
+  linkedinUrl: string;
+  whatsappUrl: string;
+}) {
   return (
     <footer className="mt-auto bg-marino-oscuro text-white/80 dark:border-t dark:border-borde dark:bg-black/30">
       <style>{`
@@ -41,9 +51,9 @@ export function Footer({ logoContrasteUrl = null }: { logoContrasteUrl?: string 
         <div>
           <h2 className="text-sm font-medium text-white">Síguenos y conversemos</h2>
           <ul className="text-sm">
-            <li><a href={SITIO.youtube} target="_blank" rel="noopener" className="hover:text-white">YouTube</a></li>
-            <li><a href={SITIO.linkedin} target="_blank" rel="noopener" className="hover:text-white">LinkedIn</a></li>
-            <li><a href={enlaceWhatsapp()} target="_blank" rel="noopener" className="hover:text-white">WhatsApp</a></li>
+            <li><a href={youtubeUrl} target="_blank" rel="noopener" className="hover:text-white">YouTube</a></li>
+            <li><a href={linkedinUrl} target="_blank" rel="noopener" className="hover:text-white">LinkedIn</a></li>
+            <li><a href={whatsappUrl} target="_blank" rel="noopener" className="hover:text-white">WhatsApp</a></li>
           </ul>
         </div>
       </div>
