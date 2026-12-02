@@ -54,7 +54,7 @@ export default async function InicioPage() {
             {marca.heroSubtitulo ?? SUBTITULO_HERO_OFICIAL}
           </p>
           <Link href="/talks" className="boton mt-6 self-start sm:mt-8">
-            Ver últimos talks
+            Ver últimos Talks
           </Link>
         </div>
       </section>
