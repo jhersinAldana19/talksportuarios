@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const secciones = [
-  { texto: "Noticias y Análisis", icono: IconoNoticias, proximamente: true },
+  { texto: "Noticias y Análisis", href: "/noticias", icono: IconoNoticias },
   { texto: "Entrevistas y Talks", href: "/talks", icono: IconoTalks },
   { texto: "Eventos y Encuentros", href: "/eventos", icono: IconoEventos },
   { texto: "Comunidad Profesional", icono: IconoComunidad, proximamente: true },

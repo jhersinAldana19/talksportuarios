@@ -8,17 +8,19 @@ import { obtenerContacto, obtenerMarca } from "@/services/configuracion";
 import { Serie } from "@/generated/prisma/enums";
 import { listarDestacadosInicio } from "@/services/destacados";
 import { listarProximosEventos, type EventoConRelaciones } from "@/services/eventos";
+import { extractoDe, listarNoticiasRecientes, portadaDe } from "@/services/noticias";
 import { listarPartnersActivos } from "@/services/partners";
 import { listarTalksPublicados } from "@/services/talks";
 
 export default async function InicioPage() {
-  const [talks, eventos, partners, destacados, marca, contacto] = await Promise.all([
+  const [talks, eventos, partners, destacados, marca, contacto, noticias] = await Promise.all([
     listarTalksPublicados(),
     listarProximosEventos(),
     listarPartnersActivos(),
     listarDestacadosInicio(),
     obtenerMarca(),
     obtenerContacto(),
+    listarNoticiasRecientes(3),
   ]);
 
   const ultimos = talks.slice(0, 3);
@@ -60,6 +62,39 @@ export default async function InicioPage() {
       </section>
 
       <FranjaSecciones />
+
+      {noticias.length > 0 ? (
+        <section className="mx-auto max-w-6xl px-4 pt-8 sm:pt-12">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="text-2xl font-light text-titulo">Noticias</h2>
+            <Link href="/noticias" className="text-sm font-semibold text-magenta hover:text-magenta-oscuro">
+              Ver todas
+            </Link>
+          </div>
+          <ul className="mt-4 border-t border-borde">
+            {noticias.map((noticia) => {
+              const portada = portadaDe(noticia.imagenes);
+              return (
+                <li key={noticia.id} className="border-b border-borde">
+                  <Link href={`/noticias/${noticia.slug}`} className="flex gap-4 py-4">
+                    {portada ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={portada} alt="" className="h-20 w-28 shrink-0 rounded-[3px] object-cover sm:h-24 sm:w-36" />
+                    ) : null}
+                    <span className="min-w-0">
+                      <time dateTime={noticia.fechaPublicacion.toISOString()} className="text-sm text-texto/70">
+                        {formatearFecha(noticia.fechaPublicacion)}
+                      </time>
+                      <span className="mt-1 block font-medium text-titulo">{noticia.titulo}</span>
+                      <span className="mt-1 block text-sm text-texto/80">{extractoDe(noticia)}</span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
 
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-8 sm:py-12 lg:grid-cols-[minmax(0,1.45fr)_minmax(16rem,0.8fr)] lg:items-start">
         <div>

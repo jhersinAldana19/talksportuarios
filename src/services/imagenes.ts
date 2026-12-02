@@ -1,4 +1,5 @@
 import sharp from "sharp";
+import { cacheLife, cacheTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 
 // Imágenes subidas desde el panel. Se guardan en la propia base de datos (gratis, sin
@@ -72,6 +73,28 @@ export async function guardarImagenSubida(archivo: File | null, uso: UsoImagen):
 export function idImagenDeUrl(url: string | null | undefined): string | null {
   if (!url) return null;
   return RUTA.exec(url)?.[1] ?? null;
+}
+
+/** Ancho y alto reales de cada foto, para armar la galería sin recortar ni dejar huecos. */
+export async function medidasDeUrls(urls: string[]) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("noticias");
+
+  const ids = [...new Set(urls.map((url) => idImagenDeUrl(url)).filter((id): id is string => id !== null))];
+  const filas =
+    ids.length === 0
+      ? []
+      : await prisma.imagen.findMany({
+          where: { id: { in: ids } },
+          select: { id: true, ancho: true, alto: true },
+        });
+  const mapa = new Map(filas.map((fila) => [fila.id, fila]));
+
+  return urls.map((url) => {
+    const fila = mapa.get(idImagenDeUrl(url) ?? "");
+    return { url, ancho: fila?.ancho || 3, alto: fila?.alto || 2 };
+  });
 }
 
 export async function obtenerImagen(id: string) {

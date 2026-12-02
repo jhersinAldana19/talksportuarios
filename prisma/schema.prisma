@@ -124,6 +124,38 @@ model Evento {
   @@index([destacado, ordenDestacado])
 }
 
+/// Nota de la sección Noticias. El texto y las fotos se administran en el panel.
+model Noticia {
+  id               String          @id @default(cuid())
+  slug             String          @unique
+  titulo           String
+  /// Una o dos frases para el listado y el inicio. Vacío: se usa el comienzo del texto.
+  extracto         String?         @db.Text
+  /// Párrafos separados por una línea en blanco.
+  contenido        String          @db.Text
+  fechaPublicacion DateTime
+  autor            String          @default("Talks Portuarios")
+  estado           Estado          @default(BORRADOR)
+  patrocinado      Boolean         @default(false)
+  imagenes         NoticiaImagen[]
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  @@index([estado, fechaPublicacion])
+}
+
+model NoticiaImagen {
+  id        String  @id @default(cuid())
+  noticiaId String
+  noticia   Noticia @relation(fields: [noticiaId], references: [id], onDelete: Cascade)
+  /// Ruta servida por /imagenes/<id>.webp.
+  url       String
+  orden     Int     @default(0)
+  esPortada Boolean @default(false)
+
+  @@index([noticiaId, orden])
+}
+
 model Partner {
   id                String       @id @default(cuid())
   nombre            String       @unique

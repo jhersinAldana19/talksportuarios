@@ -41,7 +41,8 @@ Datos reales (fuente: `docs/datos-reales.json`, ver `docs/DATOS_REALES.md`):
 - [x] Módulo `/admin/configuracion`: Mi cuenta, Marca del sitio, Contacto (YouTube, LinkedIn y WhatsApp) y Acceso (admins)
 - [x] Consultas: formulario público `/contacto` y listado en `/admin/consultas` (pendiente / atendida)
 - [ ] Subida de imágenes a Cloudinary
-- [ ] Blog: modelo Articulo + listado + detalle
+- [x] Noticias: `/noticias`, ficha `/noticias/[slug]`, bloque en el inicio y CRUD en `/admin/noticias` (fotos en la base)
+- [ ] Blog: categorías (entrevista, opinión) además de la nota de actualidad
 - [ ] Páginas: /invitados/[slug], /partners, /nosotros
 - [ ] Etiqueta visible de contenido patrocinado
 - [ ] `sitemap.ts`, `robots.ts`, JSON-LD en todas las páginas públicas

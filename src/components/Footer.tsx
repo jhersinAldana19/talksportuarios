@@ -42,6 +42,7 @@ export function Footer({
           <h2 className="text-sm font-medium text-white">Secciones</h2>
           <ul className="text-sm">
             <li><Link href="/talks" className="hover:text-white">Talks</Link></li>
+            <li><Link href="/noticias" className="hover:text-white">Noticias</Link></li>
             <li><Link href="/eventos" className="hover:text-white">Eventos</Link></li>
             <li><Link href="/aliados" className="hover:text-white">Aliados</Link></li>
             <li><Link href="/contacto" className="hover:text-white">Contacto</Link></li>

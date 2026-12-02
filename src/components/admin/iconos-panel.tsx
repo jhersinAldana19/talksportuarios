@@ -72,6 +72,16 @@ export function IconoDestacados(props: Props) {
   );
 }
 
+export function IconoNoticias(props: Props) {
+  return (
+    <svg {...svg(props)}>
+      <path d="M7 4.5h8.2L19 8.2V19.5H7z" strokeLinejoin="round" />
+      <path d="M15.2 4.5V8.2H19" />
+      <path d="M9.5 12h5.5M9.5 15.2h5.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 /** Tuerca / engranaje. */
 export function IconoConfiguracion(props: Props) {
   return (

@@ -10,6 +10,7 @@ import {
   IconoEventos,
   IconoInicio,
   IconoInvitados,
+  IconoNoticias,
   IconoPartners,
   IconoTalks,
 } from "@/components/admin/iconos-panel";
@@ -19,6 +20,7 @@ const ICONOS = {
   talks: IconoTalks,
   invitados: IconoInvitados,
   eventos: IconoEventos,
+  noticias: IconoNoticias,
   partners: IconoPartners,
   destacados: IconoDestacados,
   consultas: IconoConsultas,

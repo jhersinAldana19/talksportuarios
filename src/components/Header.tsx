@@ -8,6 +8,7 @@ import { Logo } from "./Logo";
 const enlaces = [
   { href: "/", texto: "Inicio" },
   { href: "/talks", texto: "Talks" },
+  { href: "/noticias", texto: "Noticias" },
   { href: "/eventos", texto: "Eventos" },
   { href: "/aliados", texto: "Aliados" },
   { href: "/contacto", texto: "Contacto" },

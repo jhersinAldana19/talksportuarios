@@ -5,6 +5,7 @@ import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { GraficoVisitasTalks } from "@/components/admin/GraficoVisitasTalks";
 import { contarInvitadosAdmin } from "@/services/invitados";
 import { contarEventosAdmin } from "@/services/eventos";
+import { contarNoticiasAdmin } from "@/services/noticias";
 import { contarPartnersAdmin } from "@/services/partners";
 import { contarTalksAdmin, visitasPorAnioAdmin } from "@/services/talks";
 
@@ -19,12 +20,13 @@ export default function PaginaInicio() {
 }
 
 async function Inicio() {
-  const [talks, eventos, invitados, partners, visitas] = await Promise.all([
+  const [talks, eventos, invitados, partners, visitas, noticias] = await Promise.all([
     contarTalksAdmin(),
     contarEventosAdmin(),
     contarInvitadosAdmin(),
     contarPartnersAdmin(),
     visitasPorAnioAdmin(),
+    contarNoticiasAdmin(),
   ]);
 
   const fichas = [
@@ -41,6 +43,13 @@ async function Inicio() {
       numero: eventos.publicados,
       unidad: "publicados",
       detalle: `${eventos.borradores} en borrador`,
+    },
+    {
+      href: "/admin/noticias",
+      nombre: "Noticias",
+      numero: noticias.publicados,
+      unidad: noticias.publicados === 1 ? "publicada" : "publicadas",
+      detalle: `${noticias.borradores} en borrador`,
     },
     {
       href: "/admin/invitados",
@@ -100,7 +109,7 @@ async function Inicio() {
           .fichas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (min-width: 1100px) {
-          .fichas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+          .fichas { grid-template-columns: repeat(5, minmax(0, 1fr)); }
         }
       `}</style>
       <EncabezadoAdmin
