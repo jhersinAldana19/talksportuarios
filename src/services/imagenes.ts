@@ -1,0 +1,69 @@
+import sharp from "sharp";
+import { prisma } from "@/lib/prisma";
+
+// Imágenes subidas desde el panel. Se guardan en la propia base de datos (gratis, sin
+// servicios externos ni límites de cuota) y se sirven en /imagenes/<id>.webp.
+// Al subir, se convierten a WebP y se reducen a un tamaño razonable para la web.
+
+export type UsoImagen = "hero" | "logo";
+
+/** Peso máximo del archivo original (antes de convertirlo). */
+export const MAX_MB_IMAGEN = 10;
+const MAX_BYTES = MAX_MB_IMAGEN * 1024 * 1024;
+const FORMATOS = new Set(["jpeg", "png", "webp"]);
+const RUTA = /^\/imagenes\/([a-z0-9]{20,40})\.webp$/;
+
+type Resultado = { ok: true; url: string } | { ok: false; error: string };
+
+export async function guardarImagenSubida(archivo: File | null, uso: UsoImagen): Promise<Resultado> {
+  if (!archivo || archivo.size === 0) return { ok: false, error: "Elige una imagen." };
+  if (archivo.size > MAX_BYTES) {
+    return { ok: false, error: `La imagen pesa más de ${MAX_MB_IMAGEN} MB. Usa una versión más liviana.` };
+  }
+
+  const entrada = Buffer.from(await archivo.arrayBuffer());
+  let formato: string | undefined;
+  try {
+    formato = (await sharp(entrada).metadata()).format;
+  } catch {
+    return { ok: false, error: "El archivo no es una imagen válida." };
+  }
+  if (!formato || !FORMATOS.has(formato)) {
+    return { ok: false, error: "Formato no admitido. Usa JPG, PNG o WebP." };
+  }
+
+  // rotate() sin argumentos endereza las fotos según la orientación de la cámara.
+  const base = sharp(entrada).rotate();
+  const { data, info } =
+    uso === "hero"
+      ? await base.resize({ width: 2880, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer({ resolveWithObject: true })
+      : await base.resize({ height: 400, withoutEnlargement: true }).webp({ lossless: true }).toBuffer({ resolveWithObject: true });
+
+  if (uso === "hero" && info.width < 1280) {
+    return { ok: false, error: `La imagen mide ${info.width} px de ancho. Para el hero se necesitan al menos 1280 px (mejor 2880).` };
+  }
+  if (uso === "logo" && info.height < 60) {
+    return { ok: false, error: `El logo mide ${info.height} px de alto. Usa uno de al menos 120 px de alto.` };
+  }
+
+  const fila = await prisma.imagen.create({
+    data: { tipo: "image/webp", datos: new Uint8Array(data), ancho: info.width, alto: info.height, bytes: data.length },
+    select: { id: true },
+  });
+  return { ok: true, url: `/imagenes/${fila.id}.webp` };
+}
+
+/** Id de la imagen si la URL es de las subidas al panel (/imagenes/<id>.webp). */
+export function idImagenDeUrl(url: string | null | undefined): string | null {
+  if (!url) return null;
+  return RUTA.exec(url)?.[1] ?? null;
+}
+
+export async function obtenerImagen(id: string) {
+  return prisma.imagen.findUnique({ where: { id }, select: { tipo: true, datos: true } });
+}
+
+export async function borrarImagenes(ids: string[]) {
+  if (ids.length === 0) return;
+  await prisma.imagen.deleteMany({ where: { id: { in: ids } } });
+}

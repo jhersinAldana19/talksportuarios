@@ -267,11 +267,29 @@ model ConfiguracionSitio {
   colorSecundario String
   /// Terciario (claro).
   colorTerciario  String
-  /// Logo personalizado (ruta /… o URL). Null = logo oficial 2026.
+  /// Logo positivo (fondo claro). Null = logo oficial 2026.
   logoUrl         String?
+  /// Logo de contraste (barra, pie y modo oscuro). Null = logo oficial 2026.
+  logoContrasteUrl String?
   /// Imagen hero del inicio.
   heroUrl         String
+  /// Título grande (h1) del inicio. Null = texto oficial.
+  heroTitulo      String?
   /// Copia JSON del estado anterior (deshacer un cambio).
   respaldoJson    String?  @db.Text
   updatedAt       DateTime @updatedAt
+}
+
+/// Imagen subida desde el panel. Se guarda en la propia BD (sin servicios externos)
+/// y se sirve en /imagenes/<id>.<ext>. Cada subida crea una fila nueva: la URL nunca cambia
+/// de contenido, así que se puede cachear para siempre.
+model Imagen {
+  id        String   @id @default(cuid())
+  /// image/webp, image/png o image/jpeg.
+  tipo      String
+  datos     Bytes
+  ancho     Int
+  alto      Int
+  bytes     Int
+  createdAt DateTime @default(now())
 }

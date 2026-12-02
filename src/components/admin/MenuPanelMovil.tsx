@@ -12,11 +12,11 @@ import { Logo } from "@/components/Logo";
  * (el <details> anterior expandía la lista sobre el contenido y se veía mal).
  */
 export function MenuPanelMovil({
-  logoUrl,
+  logoContrasteUrl,
   nombre,
   pendientes = 0,
 }: {
-  logoUrl?: string | null;
+  logoContrasteUrl?: string | null;
   nombre: string;
   pendientes?: number;
 }) {
@@ -181,7 +181,7 @@ export function MenuPanelMovil({
       >
         <div className="menu-panel-drawer-cabecera">
           <Link href="/admin" aria-label="Inicio del panel" className="min-w-0" onClick={() => setAbierto(false)}>
-            <Logo claro logoUrl={logoUrl} />
+            <Logo claro logoContrasteUrl={logoContrasteUrl} />
           </Link>
           <button
             type="button"

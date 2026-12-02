@@ -6,8 +6,8 @@ import {
   guardarConfiguracionMarca,
   restaurarConfiguracionMarca,
 } from "@/app/admin/acciones/configuracion";
-import { ayuda, alerta, campo, campoCorto, etiqueta } from "@/components/clases-formulario";
-import { MARCA_OFICIAL, type MarcaSitio } from "@/lib/marca";
+import { ayuda, alerta, campoCorto, etiqueta } from "@/components/clases-formulario";
+import { ARCHIVO_OFICIAL, type MarcaSitio } from "@/lib/marca";
 import type { EstadoFormulario } from "@/lib/formulario";
 
 export function FormularioMarca({
@@ -23,8 +23,6 @@ export function FormularioMarca({
   const [primario, setPrimario] = useState(marca.colorPrimario);
   const [secundario, setSecundario] = useState(marca.colorSecundario);
   const [terciario, setTerciario] = useState(marca.colorTerciario);
-  const [logoUrl, setLogoUrl] = useState(marca.logoUrl ?? "");
-  const [heroUrl, setHeroUrl] = useState(marca.heroUrl);
   const [confirmar, setConfirmar] = useState(false);
 
   const preview = useMemo(
@@ -32,10 +30,10 @@ export function FormularioMarca({
       primario,
       secundario,
       terciario,
-      logo: logoUrl.trim() || null,
-      hero: heroUrl.trim() || MARCA_OFICIAL.heroUrl,
+      logo: marca.logoContrasteUrl ?? ARCHIVO_OFICIAL.logoContrasteUrl,
+      hero: marca.heroUrl,
     }),
-    [primario, secundario, terciario, logoUrl, heroUrl],
+    [primario, secundario, terciario, marca.logoContrasteUrl, marca.heroUrl],
   );
 
   return (
@@ -112,33 +110,6 @@ export function FormularioMarca({
             </div>
           </fieldset>
 
-          <label className={etiqueta}>
-            Logo (opcional)
-            <input
-              name="logoUrl"
-              value={logoUrl}
-              onChange={(e) => setLogoUrl(e.target.value)}
-              placeholder="Vacío = logo SVG oficial · /partners/… o https://"
-              className={campo}
-            />
-            <span className={ayuda}>
-              Cuando exista Cloudinary podrás subir el archivo aquí. Por ahora usa una ruta del proyecto o URL.
-            </span>
-          </label>
-
-          <label className={etiqueta}>
-            Imagen del hero (inicio)
-            <input
-              name="heroUrl"
-              value={heroUrl}
-              onChange={(e) => setHeroUrl(e.target.value)}
-              placeholder="/hero-puerto-2880.webp"
-              required
-              className={campo}
-            />
-            <span className={ayuda}>Por defecto: /hero-puerto-2880.webp</span>
-          </label>
-
           <label className="flex items-start gap-2 text-sm text-titulo">
             <input
               type="checkbox"
@@ -184,7 +155,7 @@ export function FormularioMarca({
           <form
             action={restaurarConfiguracionMarca}
             onSubmit={(e) => {
-              if (!confirm("¿Restaurar colores, logo y hero oficiales de Talks Portuarios?")) {
+              if (!confirm("¿Restaurar colores, logos y hero oficiales de Talks Portuarios?")) {
                 e.preventDefault();
                 return;
               }
@@ -218,13 +189,8 @@ export function FormularioMarca({
         <p className="text-sm font-medium text-titulo">Vista previa</p>
         <div className="mt-3 overflow-hidden border border-borde" style={{ background: preview.primario }}>
           <div className="flex items-center gap-2 px-3 py-3" style={{ color: preview.terciario }}>
-            {preview.logo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={preview.logo} alt="" className="h-8 w-auto max-w-[8rem] object-contain" />
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src="/marca/logo-contraste.png" alt="" width={1134} height={346} className="h-8 w-auto" />
-            )}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={preview.logo} alt="" className="h-8 w-auto max-w-[8rem] object-contain" />
           </div>
           <div className="relative aspect-[16/9] bg-black/20">
             {/* eslint-disable-next-line @next/next/no-img-element */}

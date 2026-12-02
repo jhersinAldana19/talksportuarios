@@ -1,21 +1,32 @@
 "use server";
 
-import { revalidatePath, updateTag } from "next/cache";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { texto, type EstadoFormulario } from "@/lib/formulario";
+import { CAMPOS_IMAGEN_MARCA, type CampoImagenMarca } from "@/lib/marca";
 import { exigirAdmin } from "@/lib/sesion";
 import {
+  cambiarImagenMarca,
   deshacerMarca,
-  guardarMarca,
+  guardarColores,
+  guardarTituloHero,
+  restaurarImagenMarca,
   restaurarMarcaOficial,
 } from "@/services/configuracion";
 
 const RUTA_MARCA = "/admin/configuracion/marca";
 
+/** Estado de los formularios de imagen: además del error, un aviso de éxito. */
+export type EstadoImagen = EstadoFormulario & { ok?: string };
+
 function invalidarSitio() {
-  updateTag("configuracion");
-  revalidatePath("/");
-  revalidatePath(RUTA_MARCA);
+  // El servicio ya hizo updateTag("configuracion"); aquí se refrescan las rutas.
+  revalidatePath("/", "layout");
+}
+
+function campoImagen(formData: FormData): CampoImagenMarca | null {
+  const campo = texto(formData, "campo");
+  return (CAMPOS_IMAGEN_MARCA as string[]).includes(campo) ? (campo as CampoImagenMarca) : null;
 }
 
 export async function guardarConfiguracionMarca(
@@ -28,16 +39,44 @@ export async function guardarConfiguracionMarca(
     return { error: "Debes confirmar que quieres aplicar los cambios en el sitio público." };
   }
 
-  const resultado = await guardarMarca({
+  const resultado = await guardarColores({
     colorPrimario: texto(formData, "colorPrimario"),
     colorSecundario: texto(formData, "colorSecundario"),
     colorTerciario: texto(formData, "colorTerciario"),
-    logoUrl: texto(formData, "logoUrl"),
-    heroUrl: texto(formData, "heroUrl"),
   });
   if (!resultado.ok) return { error: resultado.error };
   invalidarSitio();
   redirect(`${RUTA_MARCA}?ok=guardado`);
+}
+
+export async function subirImagenMarca(_previo: EstadoImagen, formData: FormData): Promise<EstadoImagen> {
+  await exigirAdmin();
+  const campo = campoImagen(formData);
+  if (!campo) return { error: "Imagen no válida." };
+  const archivo = formData.get("archivo");
+  const resultado = await cambiarImagenMarca(campo, archivo instanceof File ? archivo : null);
+  if (!resultado.ok) return { error: resultado.error };
+  invalidarSitio();
+  return { ok: "Imagen publicada. Ya se ve en el sitio." };
+}
+
+export async function guardarTituloInicio(_previo: EstadoImagen, formData: FormData): Promise<EstadoImagen> {
+  await exigirAdmin();
+  const restaurar = formData.get("restaurar") === "true";
+  const resultado = await guardarTituloHero(restaurar ? "" : texto(formData, "titulo"));
+  if (!resultado.ok) return { error: resultado.error };
+  invalidarSitio();
+  return { ok: restaurar ? "Se restauró el título original." : "Título publicado. Ya se ve en el inicio." };
+}
+
+export async function restaurarImagenOriginal(_previo: EstadoImagen, formData: FormData): Promise<EstadoImagen> {
+  await exigirAdmin();
+  const campo = campoImagen(formData);
+  if (!campo) return { error: "Imagen no válida." };
+  const resultado = await restaurarImagenMarca(campo);
+  if (!resultado.ok) return { error: resultado.error };
+  invalidarSitio();
+  return { ok: "Se restauró la imagen original." };
 }
 
 export async function restaurarConfiguracionMarca(formData: FormData) {

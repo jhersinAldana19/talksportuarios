@@ -13,9 +13,9 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
 
   return (
     <>
-      <Header logoUrl={marca.logoUrl} />
+      <Header logoContrasteUrl={marca.logoContrasteUrl} />
       <main className="flex-1 bg-superficie">{children}</main>
-      <Footer logoUrl={marca.logoUrl} />
+      <Footer logoContrasteUrl={marca.logoContrasteUrl} />
       <WhatsAppFlotante />
     </>
   );

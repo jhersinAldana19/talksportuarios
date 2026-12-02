@@ -77,7 +77,7 @@ export default async function AliadoPage({ params }: { params: Promise<{ slug: s
 
       <header>
         <div className="flex flex-wrap items-center gap-4">
-          <Logo logoUrl={marca.logoUrl} />
+          <Logo logoUrl={marca.logoUrl} logoContrasteUrl={marca.logoContrasteUrl} />
           <span aria-hidden="true" className="text-2xl text-texto/40">
             ×
           </span>

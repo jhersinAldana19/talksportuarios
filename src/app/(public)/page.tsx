@@ -3,6 +3,7 @@ import Link from "next/link";
 import { DestacadosCarrusel } from "@/components/DestacadosCarrusel";
 import { FranjaSecciones } from "@/components/FranjaSecciones";
 import { ETIQUETA_MODALIDAD, ETIQUETA_NIVEL, ETIQUETA_SERIE, etiquetaSerieEdicion, formatearFecha, miniaturaYoutube, partesFecha } from "@/lib/formato";
+import { TITULO_HERO_OFICIAL } from "@/lib/marca";
 import { SITIO, enlaceWhatsapp } from "@/lib/sitio";
 import { Serie } from "@/generated/prisma/enums";
 import { obtenerMarca } from "@/services/configuracion";
@@ -47,7 +48,7 @@ export default async function InicioPage() {
         />
         <div className="relative mx-auto flex w-full min-w-0 max-w-6xl flex-col px-4">
           <h1 className="max-w-xl text-3xl font-light leading-[1.17] text-claro sm:text-5xl">
-            Charlas para la comunidad marítimo-portuaria del Callao
+            {marca.heroTitulo ?? TITULO_HERO_OFICIAL}
           </h1>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-claro/85 sm:mt-5 sm:text-base">{SITIO.lema}</p>
           <Link href="/talks" className="boton mt-6 self-start sm:mt-8">

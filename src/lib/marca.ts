@@ -2,8 +2,28 @@ export type MarcaSitio = {
   colorPrimario: string;
   colorSecundario: string;
   colorTerciario: string;
+  /** Logo positivo (fondo claro). Null = oficial. */
   logoUrl: string | null;
+  /** Logo de contraste (barra, pie, modo oscuro). Null = oficial. */
+  logoContrasteUrl: string | null;
   heroUrl: string;
+  /** Título grande (h1) del inicio. Null = TITULO_HERO_OFICIAL. */
+  heroTitulo: string | null;
+};
+
+export const TITULO_HERO_OFICIAL = "Charlas para la comunidad marítimo-portuaria del Callao";
+export const MAX_TITULO_HERO = 120;
+
+/** Imágenes de la marca que se suben desde el panel. */
+export type CampoImagenMarca = "heroUrl" | "logoUrl" | "logoContrasteUrl";
+
+export const CAMPOS_IMAGEN_MARCA: CampoImagenMarca[] = ["heroUrl", "logoUrl", "logoContrasteUrl"];
+
+/** Archivos oficiales que se ven cuando el campo está en su valor original. */
+export const ARCHIVO_OFICIAL: Record<CampoImagenMarca, string> = {
+  heroUrl: "/hero-puerto-2880.webp",
+  logoUrl: "/marca/logo-positivo.png",
+  logoContrasteUrl: "/marca/logo-contraste.png",
 };
 
 /**
@@ -17,7 +37,9 @@ export const MARCA_OFICIAL: MarcaSitio = {
   colorSecundario: "#DB165A",
   colorTerciario: "#FFFFFF",
   logoUrl: null,
+  logoContrasteUrl: null,
   heroUrl: "/hero-puerto-2880.webp",
+  heroTitulo: null,
 };
 
 export type RespaldoMarca = MarcaSitio;

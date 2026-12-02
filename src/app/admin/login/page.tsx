@@ -56,7 +56,7 @@ async function PanelLogin() {
   return (
     <div className="login-panel">
       <div className="flex items-start justify-between gap-3">
-        <Logo logoUrl={marca.logoUrl} />
+        <Logo logoUrl={marca.logoUrl} logoContrasteUrl={marca.logoContrasteUrl} />
         <BotonTema />
       </div>
       <h1 className="mt-10 text-4xl font-light text-titulo">Panel</h1>

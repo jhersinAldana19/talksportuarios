@@ -2,17 +2,19 @@ import { cacheLife, cacheTag, updateTag } from "next/cache";
 import {
   esHexColor,
   MARCA_OFICIAL,
+  MAX_TITULO_HERO,
+  TITULO_HERO_OFICIAL,
+  type CampoImagenMarca,
   type MarcaSitio,
   type RespaldoMarca,
 } from "@/lib/marca";
 import { prisma } from "@/lib/prisma";
+import { borrarImagenes, guardarImagenSubida, idImagenDeUrl } from "@/services/imagenes";
 
-export type EntradaMarca = {
+export type EntradaColores = {
   colorPrimario: string;
   colorSecundario: string;
   colorTerciario: string;
-  logoUrl: string;
-  heroUrl: string;
 };
 
 type Resultado<T> = { ok: true; datos: T } | { ok: false; error: string };
@@ -25,14 +27,18 @@ function aMarca(fila: {
   colorSecundario: string;
   colorTerciario: string;
   logoUrl: string | null;
+  logoContrasteUrl?: string | null;
   heroUrl: string;
+  heroTitulo?: string | null;
 }): MarcaSitio {
   const marca: MarcaSitio = {
     colorPrimario: fila.colorPrimario,
     colorSecundario: fila.colorSecundario,
     colorTerciario: fila.colorTerciario,
     logoUrl: fila.logoUrl,
+    logoContrasteUrl: fila.logoContrasteUrl ?? null,
     heroUrl: fila.heroUrl,
+    heroTitulo: fila.heroTitulo ?? null,
   };
   const esAnterior =
     marca.colorPrimario.toLowerCase() === MARCA_ANTERIOR.colorPrimario &&
@@ -46,19 +52,19 @@ function aMarca(fila: {
   };
 }
 
+function leerRespaldo(json: string | null): RespaldoMarca | null {
+  if (!json) return null;
+  try {
+    return aMarca(JSON.parse(json) as RespaldoMarca);
+  } catch {
+    return null;
+  }
+}
+
 async function asegurarFila() {
   const existente = await prisma.configuracionSitio.findUnique({ where: { id: "sitio" } });
   if (existente) return existente;
-  return prisma.configuracionSitio.create({
-    data: {
-      id: "sitio",
-      colorPrimario: MARCA_OFICIAL.colorPrimario,
-      colorSecundario: MARCA_OFICIAL.colorSecundario,
-      colorTerciario: MARCA_OFICIAL.colorTerciario,
-      logoUrl: MARCA_OFICIAL.logoUrl,
-      heroUrl: MARCA_OFICIAL.heroUrl,
-    },
-  });
+  return prisma.configuracionSitio.create({ data: { id: "sitio", ...MARCA_OFICIAL } });
 }
 
 /** Marca pública (caché). Sin fila en BD → valores oficiales (sin escribir en la petición). */
@@ -69,12 +75,10 @@ export async function obtenerMarca(): Promise<MarcaSitio & { tieneRespaldo: bool
 
   // Defensa: si el proceso de Next sigue con un PrismaClient viejo (sin este modelo),
   // no tumbar el sitio; se usan los colores/logo/hero oficiales.
-  if (!prisma.configuracionSitio) {
-    return { ...MARCA_OFICIAL, logoUrl: MARCA_OFICIAL.logoUrl, tieneRespaldo: false };
-  }
+  if (!prisma.configuracionSitio) return { ...MARCA_OFICIAL, tieneRespaldo: false };
 
   const fila = await prisma.configuracionSitio.findUnique({ where: { id: "sitio" } });
-  if (!fila) return { ...MARCA_OFICIAL, logoUrl: MARCA_OFICIAL.logoUrl, tieneRespaldo: false };
+  if (!fila) return { ...MARCA_OFICIAL, tieneRespaldo: false };
   return { ...aMarca(fila), tieneRespaldo: Boolean(fila.respaldoJson) };
 }
 
@@ -83,100 +87,120 @@ export async function obtenerMarcaAdmin(): Promise<MarcaSitio & { tieneRespaldo:
   return { ...aMarca(fila), tieneRespaldo: Boolean(fila.respaldoJson), updatedAt: fila.updatedAt };
 }
 
-function validarEntrada(entrada: EntradaMarca): Resultado<MarcaSitio> {
-  const primario = entrada.colorPrimario.trim();
-  const secundario = entrada.colorSecundario.trim();
-  const terciario = entrada.colorTerciario.trim();
-  if (!esHexColor(primario)) return { ok: false, error: "El color primario debe ser un hex #RRGGBB." };
-  if (!esHexColor(secundario)) return { ok: false, error: "El color secundario debe ser un hex #RRGGBB." };
-  if (!esHexColor(terciario)) return { ok: false, error: "El color terciario debe ser un hex #RRGGBB." };
+/**
+ * Rutas del propio sitio (/…) o, por compatibilidad con lo guardado antes de la subida
+ * de archivos, URLs https. Null en los logos = oficial.
+ */
+function rutaValida(url: string | null): boolean {
+  if (url === null) return true;
+  if (url.length > 500) return false;
+  return (url.startsWith("/") && !url.startsWith("//")) || /^https:\/\//i.test(url);
+}
 
-  const logoUrl: string | null = entrada.logoUrl.trim() || null;
-  if (logoUrl) {
-    if (logoUrl.startsWith("/") && !logoUrl.startsWith("//")) {
-      if (logoUrl.length > 500) return { ok: false, error: "La ruta del logo es demasiado larga." };
-    } else if (!/^https?:\/\//i.test(logoUrl)) {
-      return { ok: false, error: "El logo debe ser una ruta /… o una URL https." };
+function validar(marca: MarcaSitio): string | null {
+  if (!esHexColor(marca.colorPrimario)) return "El color primario debe ser un hex #RRGGBB.";
+  if (!esHexColor(marca.colorSecundario)) return "El color secundario debe ser un hex #RRGGBB.";
+  if (!esHexColor(marca.colorTerciario)) return "El color terciario debe ser un hex #RRGGBB.";
+  if (!rutaValida(marca.logoUrl) || !rutaValida(marca.logoContrasteUrl) || !rutaValida(marca.heroUrl)) {
+    return "Imagen no válida.";
+  }
+  if (marca.heroTitulo !== null) {
+    if (marca.heroTitulo.length < 5) return "El título es demasiado corto.";
+    if (marca.heroTitulo.length > MAX_TITULO_HERO) {
+      return `El título no puede pasar de ${MAX_TITULO_HERO} caracteres.`;
     }
   }
+  return null;
+}
 
-  const heroUrl = entrada.heroUrl.trim() || MARCA_OFICIAL.heroUrl;
-  if (heroUrl.startsWith("/") && !heroUrl.startsWith("//")) {
-    if (heroUrl.length > 500) return { ok: false, error: "La ruta del hero es demasiado larga." };
-  } else if (!/^https?:\/\//i.test(heroUrl)) {
-    return { ok: false, error: "El hero debe ser una ruta /… o una URL https." };
+function idsImagenes(...marcas: (MarcaSitio | null)[]): Set<string> {
+  const ids = new Set<string>();
+  for (const marca of marcas) {
+    if (!marca) continue;
+    for (const url of [marca.logoUrl, marca.logoContrasteUrl, marca.heroUrl]) {
+      const id = idImagenDeUrl(url);
+      if (id) ids.add(id);
+    }
   }
-
-  return {
-    ok: true,
-    datos: { colorPrimario: primario, colorSecundario: secundario, colorTerciario: terciario, logoUrl, heroUrl },
-  };
+  return ids;
 }
 
-function invalidar() {
+/**
+ * Escribe la nueva marca y guarda la actual como respaldo (un paso para deshacer).
+ * Las imágenes subidas que ya no usa ni la marca nueva ni el respaldo se borran de la BD.
+ */
+async function escribir(nueva: MarcaSitio): Promise<Resultado<{ id: string }>> {
+  const error = validar(nueva);
+  if (error) return { ok: false, error };
+
+  const fila = await asegurarFila();
+  const actual = aMarca(fila);
+  const respaldoAnterior = leerRespaldo(fila.respaldoJson);
+
+  await prisma.configuracionSitio.update({
+    where: { id: "sitio" },
+    data: { ...nueva, respaldoJson: JSON.stringify(actual) },
+  });
+
+  const enUso = idsImagenes(nueva, actual);
+  await borrarImagenes([...idsImagenes(respaldoAnterior)].filter((id) => !enUso.has(id)));
+
   updateTag("configuracion");
-}
-
-/** Guarda marca y deja el estado actual en respaldoJson (para deshacer). */
-export async function guardarMarca(entrada: EntradaMarca): Promise<Resultado<{ id: string }>> {
-  const validado = validarEntrada(entrada);
-  if (!validado.ok) return validado;
-
-  const actual = await asegurarFila();
-  const respaldo: RespaldoMarca = aMarca(actual);
-
-  await prisma.configuracionSitio.update({
-    where: { id: "sitio" },
-    data: {
-      ...validado.datos,
-      respaldoJson: JSON.stringify(respaldo),
-    },
-  });
-  invalidar();
   return { ok: true, datos: { id: "sitio" } };
 }
 
-/** Restaura la paleta y assets oficiales de Talks Portuarios. */
+export async function guardarColores(entrada: EntradaColores): Promise<Resultado<{ id: string }>> {
+  const actual = aMarca(await asegurarFila());
+  return escribir({
+    ...actual,
+    colorPrimario: entrada.colorPrimario.trim(),
+    colorSecundario: entrada.colorSecundario.trim(),
+    colorTerciario: entrada.colorTerciario.trim(),
+  });
+}
+
+/**
+ * Cambia el título grande del inicio. Vacío o igual al oficial = texto oficial.
+ * Los saltos de línea y espacios repetidos se convierten en un solo espacio.
+ */
+export async function guardarTituloHero(texto: string): Promise<Resultado<{ id: string }>> {
+  const limpio = texto.replace(/\s+/g, " ").trim();
+  const heroTitulo = !limpio || limpio === TITULO_HERO_OFICIAL ? null : limpio;
+  const actual = aMarca(await asegurarFila());
+  if (heroTitulo === actual.heroTitulo) return { ok: false, error: "El título no cambió." };
+  return escribir({ ...actual, heroTitulo });
+}
+
+/** Sube una imagen (hero o logo) y la publica en el sitio. */
+export async function cambiarImagenMarca(
+  campo: CampoImagenMarca,
+  archivo: File | null,
+): Promise<Resultado<{ id: string }>> {
+  const subida = await guardarImagenSubida(archivo, campo === "heroUrl" ? "hero" : "logo");
+  if (!subida.ok) return subida;
+  const actual = aMarca(await asegurarFila());
+  const resultado = await escribir({ ...actual, [campo]: subida.url });
+  if (!resultado.ok) await borrarImagenes([idImagenDeUrl(subida.url)!]);
+  return resultado;
+}
+
+/** Vuelve una sola imagen (hero o un logo) a la oficial de Talks Portuarios. */
+export async function restaurarImagenMarca(campo: CampoImagenMarca): Promise<Resultado<{ id: string }>> {
+  const actual = aMarca(await asegurarFila());
+  if (actual[campo] === MARCA_OFICIAL[campo]) return { ok: false, error: "Esa imagen ya es la original." };
+  return escribir({ ...actual, [campo]: MARCA_OFICIAL[campo] });
+}
+
+/** Restaura la paleta y las imágenes oficiales de Talks Portuarios. */
 export async function restaurarMarcaOficial(): Promise<Resultado<{ id: string }>> {
-  const actual = await asegurarFila();
-  await prisma.configuracionSitio.update({
-    where: { id: "sitio" },
-    data: {
-      colorPrimario: MARCA_OFICIAL.colorPrimario,
-      colorSecundario: MARCA_OFICIAL.colorSecundario,
-      colorTerciario: MARCA_OFICIAL.colorTerciario,
-      logoUrl: MARCA_OFICIAL.logoUrl,
-      heroUrl: MARCA_OFICIAL.heroUrl,
-      respaldoJson: JSON.stringify(aMarca(actual)),
-    },
-  });
-  invalidar();
-  return { ok: true, datos: { id: "sitio" } };
+  return escribir({ ...MARCA_OFICIAL });
 }
 
 /** Vuelve al estado guardado en respaldoJson (un paso atrás). */
 export async function deshacerMarca(): Promise<Resultado<{ id: string }>> {
-  const actual = await asegurarFila();
-  if (!actual.respaldoJson) return { ok: false, error: "No hay un cambio anterior para deshacer." };
-
-  let previo: RespaldoMarca;
-  try {
-    previo = JSON.parse(actual.respaldoJson) as RespaldoMarca;
-  } catch {
-    return { ok: false, error: "El respaldo está dañado. Usa «Restaurar marca oficial»." };
-  }
-
-  await prisma.configuracionSitio.update({
-    where: { id: "sitio" },
-    data: {
-      colorPrimario: previo.colorPrimario,
-      colorSecundario: previo.colorSecundario,
-      colorTerciario: previo.colorTerciario,
-      logoUrl: previo.logoUrl,
-      heroUrl: previo.heroUrl,
-      respaldoJson: JSON.stringify(aMarca(actual)),
-    },
-  });
-  invalidar();
-  return { ok: true, datos: { id: "sitio" } };
+  const fila = await asegurarFila();
+  if (!fila.respaldoJson) return { ok: false, error: "No hay un cambio anterior para deshacer." };
+  const previo = leerRespaldo(fila.respaldoJson);
+  if (!previo) return { ok: false, error: "El respaldo está dañado. Usa «Restaurar marca oficial»." };
+  return escribir(previo);
 }

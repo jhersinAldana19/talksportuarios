@@ -104,6 +104,42 @@ select {
   outline-offset: 3px;
 }
 
+.boton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Botón de borde (acciones secundarias del panel: elegir archivo, restaurar). */
+.boton-borde {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: var(--superficie);
+  color: var(--titulo);
+  border: 1px solid color-mix(in srgb, var(--titulo) 30%, transparent);
+  padding: 0.7rem 1.15rem;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  font-weight: 500;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.boton-borde:hover {
+  border-color: var(--titulo);
+}
+
+.boton-borde:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.boton-borde:has(input:focus-visible) {
+  outline: 2px solid var(--color-magenta);
+  outline-offset: 2px;
+}
+
 /*
   Kit de formularios del sitio (público + panel). Fuera de @layer: mismo motivo que .boton.
   Fondo suave (#eef0f8) sobre superficies blancas → contraste; esquinas redondeadas.

@@ -25,7 +25,7 @@ function rutaActiva(href: string, ruta: string) {
 }
 
 // Menú móvil con <details>: funciona sin JavaScript.
-export function Header({ logoUrl = null }: { logoUrl?: string | null }) {
+export function Header({ logoContrasteUrl = null }: { logoContrasteUrl?: string | null }) {
   const ruta = usePathname();
 
   return (
@@ -115,7 +115,7 @@ export function Header({ logoUrl = null }: { logoUrl?: string | null }) {
       `}</style>
       <div className="cabecera-barra">
         <Link href="/" aria-label="Talks Portuarios — inicio" className="cabecera-marca">
-          <Logo claro logoUrl={logoUrl} />
+          <Logo claro logoContrasteUrl={logoContrasteUrl} />
         </Link>
 
         <div className="cabecera-acciones">

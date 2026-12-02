@@ -258,14 +258,14 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
       <aside className="barra-panel">
         <div className="barra-panel-cabecera barra-movil">
           <Link href="/admin" aria-label="Inicio del panel" className="min-w-0">
-            <Logo claro logoUrl={marca.logoUrl} />
+            <Logo claro logoContrasteUrl={marca.logoContrasteUrl} />
           </Link>
-          <MenuPanelMovil logoUrl={marca.logoUrl} nombre={nombreVisible} pendientes={pendientes} />
+          <MenuPanelMovil logoContrasteUrl={marca.logoContrasteUrl} nombre={nombreVisible} pendientes={pendientes} />
         </div>
         <div className="barra-escritorio">
           <div className="barra-panel-cabecera">
             <Link href="/admin" aria-label="Inicio del panel" className="min-w-0">
-              <Logo claro logoUrl={marca.logoUrl} />
+              <Logo claro logoContrasteUrl={marca.logoContrasteUrl} />
             </Link>
           </div>
           <NavegacionPanel pendientes={pendientes} />

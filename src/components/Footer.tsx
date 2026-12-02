@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { SITIO, enlaceWhatsapp } from "@/lib/sitio";
 
-export function Footer({ logoUrl = null }: { logoUrl?: string | null }) {
+export function Footer({ logoContrasteUrl = null }: { logoContrasteUrl?: string | null }) {
   return (
     <footer className="mt-auto bg-marino-oscuro text-white/80 dark:border-t dark:border-borde dark:bg-black/30">
       <style>{`
@@ -21,7 +21,7 @@ export function Footer({ logoUrl = null }: { logoUrl?: string | null }) {
       `}</style>
       <div className="pie mx-auto max-w-6xl">
         <div>
-          <Logo claro logoUrl={logoUrl} />
+          <Logo claro logoContrasteUrl={logoContrasteUrl} />
           <p className="pie-nota text-sm">{SITIO.lema}.</p>
           <p className="pie-nota text-sm text-white/60">
             Comunidad del sector marítimo-portuario peruano desde {SITIO.fundacion}. {SITIO.ciudad}, Perú.

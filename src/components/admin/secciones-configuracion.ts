@@ -11,8 +11,8 @@ export const SECCIONES_CONFIGURACION = [
     id: "marca",
     href: "/admin/configuracion/marca",
     texto: "Marca del sitio",
-    descripcionCorta: "Colores, logo y hero",
-    descripcion: "Colores, logo e imagen del hero del sitio público.",
+    descripcionCorta: "Hero, logos y colores",
+    descripcion: "Imagen principal del inicio, logos y colores del sitio público. Los cambios se ven al momento.",
   },
   {
     id: "acceso",
