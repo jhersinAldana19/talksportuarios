@@ -108,49 +108,13 @@ export default async function AliadosPage() {
           margin-top: 0.85rem;
           color: var(--color-magenta);
         }
-        .aliados-resto {
-          margin-top: 2.5rem;
-          border-top: 1px solid var(--borde);
-        }
-        .aliados-resto li {
-          border-bottom: 1px solid var(--borde);
-        }
-        .aliado-fila {
+        .aliados-lista {
           display: flex;
-          align-items: flex-start;
-          gap: 1.35rem;
-          padding: 1.6rem 0;
-          color: inherit;
-          text-decoration: none;
-        }
-        .aliado-fila:focus-visible {
-          outline: 2px solid var(--color-magenta);
-          outline-offset: 4px;
-        }
-        .aliado-fila img {
-          height: 3.25rem;
-          width: 7.5rem;
-          flex: none;
-          object-fit: contain;
-        }
-        .aliado-fila .nombre {
-          display: block;
-          font-weight: 500;
-          color: var(--titulo);
-        }
-        .aliado-fila:hover .nombre { color: var(--color-magenta); }
-        .aliado-fila .frase {
-          display: block;
-          margin-top: 0.45rem;
-          max-width: 36rem;
-          line-height: 1.6;
-          color: var(--texto);
-          opacity: 0.8;
-        }
-        .aliado-fila .patrocinado {
-          display: block;
-          margin-top: 0.45rem;
-          color: var(--color-magenta);
+          flex-direction: column;
+          gap: 1rem;
+          margin: 0;
+          padding: 0;
+          list-style: none;
         }
         @media (min-width: 640px) {
           .pagina-aliados {
@@ -172,11 +136,6 @@ export default async function AliadosPage() {
           .aliado-destacado .titulo {
             font-size: 1.5rem;
           }
-          .aliado-fila {
-            align-items: center;
-            gap: 1.75rem;
-            padding: 1.85rem 0;
-          }
         }
       `}</style>
       {aliados.length > 0 && <JsonLd datos={listado} />}
@@ -196,27 +155,18 @@ export default async function AliadosPage() {
 }
 
 function Listado({ aliados }: { aliados: Awaited<ReturnType<typeof listarAliadosPublicados>> }) {
-  const destacado =
-    aliados.find((aliado) => aliado._count.cursos > 0 || aliado._count.becas > 0) ?? aliados[0];
-  const resto = aliados.filter((aliado) => aliado.id !== destacado.id);
-
   return (
-    <div>
-      <FilaDestacada aliado={destacado} />
-      {resto.length > 0 && (
-        <ul className="aliados-resto">
-          {resto.map((aliado) => (
-            <li key={aliado.id}>
-              <Fila aliado={aliado} />
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+    <ul className="aliados-lista">
+      {aliados.map((aliado) => (
+        <li key={aliado.id}>
+          <Tarjeta aliado={aliado} />
+        </li>
+      ))}
+    </ul>
   );
 }
 
-function FilaDestacada({
+function Tarjeta({
   aliado,
 }: {
   aliado: Awaited<ReturnType<typeof listarAliadosPublicados>>[number];
@@ -233,19 +183,6 @@ function FilaDestacada({
         ) : (
           <span className="titulo">{aliado.nombre}</span>
         )}
-        {aliado.relacionComercial && <span className="patrocinado">Contenido patrocinado</span>}
-      </span>
-    </Link>
-  );
-}
-
-function Fila({ aliado }: { aliado: Awaited<ReturnType<typeof listarAliadosPublicados>>[number] }) {
-  return (
-    <Link href={`/aliados/${aliado.slug}`} className="aliado-fila group">
-      {aliado.logoUrl && <img src={aliado.logoUrl} alt="" />}
-      <span className="min-w-0">
-        <span className="nombre">{aliado.nombre}</span>
-        {aliado.frase && <span className="frase">{aliado.frase}</span>}
         {aliado.relacionComercial && <span className="patrocinado">Contenido patrocinado</span>}
       </span>
     </Link>
