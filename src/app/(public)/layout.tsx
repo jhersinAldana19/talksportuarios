@@ -19,7 +19,7 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
         linkedinUrl={contacto.linkedinUrl}
         whatsappUrl={contacto.whatsappUrl}
       />
-      <main className="flex-1 bg-superficie">{children}</main>
+      <main className="flex flex-1 flex-col bg-superficie">{children}</main>
       <Footer
         logoContrasteUrl={marca.logoContrasteUrl}
         youtubeUrl={contacto.youtubeUrl}

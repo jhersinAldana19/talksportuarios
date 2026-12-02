@@ -21,8 +21,10 @@ export function FormularioContacto() {
   return (
     <form action={accion} className="contacto-form" noValidate={false}>
       <style>{`
-        .contacto-form { display: flex; flex-direction: column; gap: 1rem; }
-        .contacto-par { display: grid; gap: 1rem; }
+        .contacto-form { display: flex; flex-direction: column; gap: 0.55rem; }
+        .contacto-form .campo-admin { min-height: 1.9rem; margin-top: 0.25rem; padding: 0.28rem 0.55rem; }
+        .contacto-form textarea.campo-admin { min-height: 0; }
+        .contacto-par { display: grid; gap: 0.7rem; }
         .contacto-trampa {
           position: absolute;
           left: -9999px;
@@ -79,12 +81,8 @@ export function FormularioContacto() {
         </label>
       </div>
       <label className={etiqueta}>
-        País (opcional)
-        <input name="pais" maxLength={80} autoComplete="country-name" className={campo} />
-      </label>
-      <label className={etiqueta}>
         Mensaje
-        <textarea name="mensaje" required minLength={10} maxLength={4000} rows={5} className={campo} />
+        <textarea name="mensaje" required minLength={10} maxLength={4000} rows={3} className={campo} />
       </label>
       <button type="submit" className="boton self-start" disabled={pendiente}>
         {pendiente ? "Enviando…" : "Enviar mensaje"}
