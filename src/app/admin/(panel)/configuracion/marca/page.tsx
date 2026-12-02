@@ -35,8 +35,7 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ ok?: string
 
   return (
     <section>
-      <h2 className="text-lg font-semibold text-titulo">{seccion.texto}</h2>
-      <p className="mt-2 max-w-prose text-texto/80">{seccion.descripcion}</p>
+      <p className="max-w-prose text-texto/80">{seccion.descripcion}</p>
 
       <div className="mt-6 flex flex-col gap-6">
         <TarjetaTextosInicio tituloActual={marca.heroTitulo} subtituloActual={marca.heroSubtitulo} />
@@ -80,7 +79,6 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ ok?: string
         />
       </div>
 
-      <h3 className="mt-10 text-sm font-semibold uppercase tracking-wide text-titulo">Colores</h3>
       <FormularioMarca
         marca={marca}
         mensajeOk={ok ? MENSAJES_OK[ok] : undefined}

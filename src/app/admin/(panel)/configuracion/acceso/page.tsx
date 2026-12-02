@@ -25,8 +25,7 @@ async function Contenido({ searchParams }: { searchParams: Promise<Record<string
 
   return (
     <section>
-      <h2 className="text-lg font-semibold text-titulo">{seccion.texto}</h2>
-      <p className="mt-2 max-w-prose text-texto/80">{seccion.descripcion}</p>
+      <p className="max-w-prose text-texto/80">{seccion.descripcion}</p>
       {ok === "editado" && (
         <p
           role="status"
@@ -37,8 +36,10 @@ async function Contenido({ searchParams }: { searchParams: Promise<Record<string
         </p>
       )}
 
-      <h3 className="mt-10 text-base font-medium text-titulo">Nuevo administrador</h3>
-      <FormularioUsuario />
+      <section className="mt-8 border border-borde bg-superficie p-5 sm:p-6">
+        <h3 className="text-sm font-semibold uppercase tracking-wide text-titulo">Nuevo administrador</h3>
+        <FormularioUsuario />
+      </section>
 
       <h3 className="mt-12 text-base font-medium text-titulo">Quién tiene acceso</h3>
       {admins.length === 0 ? (

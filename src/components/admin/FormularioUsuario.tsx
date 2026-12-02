@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { crearUsuario } from "@/app/admin/acciones/usuarios";
 import { CampoContrasena } from "@/components/CampoContrasena";
-import { alerta, campo, etiqueta, formularioCortoDuo } from "@/components/clases-formulario";
+import { alerta, campo, etiqueta } from "@/components/clases-formulario";
 import { enviar } from "@/components/admin/clases";
 import type { EstadoFormulario } from "@/lib/formulario";
 
@@ -11,7 +11,7 @@ export function FormularioUsuario() {
   const [estado, accion, pendiente] = useActionState(crearUsuario, {} as EstadoFormulario);
 
   return (
-    <form action={accion} className={`mt-4 ${formularioCortoDuo}`}>
+    <form action={accion} className="mt-4">
       {estado.error && (
         <p role="alert" className={alerta}>
           {estado.error}
@@ -41,7 +41,7 @@ export function FormularioUsuario() {
         </div>
       </div>
 
-      <button type="submit" disabled={pendiente} className={enviar}>
+      <button type="submit" disabled={pendiente} className={enviar} style={{ marginTop: "1.75rem" }}>
         {pendiente ? "Creando…" : "Crear usuario"}
       </button>
     </form>

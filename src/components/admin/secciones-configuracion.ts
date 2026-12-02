@@ -1,4 +1,4 @@
-/** Secciones del módulo Configuración (única fuente para menú vertical y rutas). */
+/** Secciones del módulo Configuración (pestañas y rutas). */
 export const SECCIONES_CONFIGURACION = [
   {
     id: "cuenta",

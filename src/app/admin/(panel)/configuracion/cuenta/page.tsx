@@ -34,8 +34,7 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ ok?: string
 
   return (
     <section>
-      <h2 className="text-lg font-semibold text-titulo">{seccion.texto}</h2>
-      <p className="mt-2 max-w-prose text-texto/80">{seccion.descripcion}</p>
+      <p className="max-w-prose text-texto/80">{seccion.descripcion}</p>
       <FormularioCuenta
         nombre={admin.nombre}
         email={admin.email}

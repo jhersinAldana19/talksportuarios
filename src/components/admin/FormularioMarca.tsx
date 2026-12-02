@@ -37,22 +37,22 @@ export function FormularioMarca({
   );
 
   return (
-    <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)]">
-      <div className="flex flex-col gap-8">
+    <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)]">
+      <section className="border border-borde bg-superficie p-5 sm:p-6">
+        <h3 className="text-sm font-semibold uppercase tracking-wide text-titulo">Colores</h3>
+        <p className={`${ayuda} max-w-prose`}>
+          Azul de la identidad 2026 (títulos y barra). Magenta (botones y acentos). Blanco
+          (texto sobre el magenta). Se aplican como variables CSS en todo el sitio.
+        </p>
+
         {(mensajeOk || estado.error || mensajeError) && (
-          <p role="alert" className={mensajeOk ? "alerta-admin" : alerta} style={mensajeOk ? { color: "var(--titulo)", borderColor: "var(--color-marino)" } : undefined}>
+          <p role="alert" className={`mt-4 ${mensajeOk ? "alerta-admin" : alerta}`} style={mensajeOk ? { color: "var(--titulo)", borderColor: "var(--color-marino)" } : undefined}>
             {mensajeOk ?? estado.error ?? mensajeError}
           </p>
         )}
 
-        <form action={accion} className="flex flex-col gap-6">
-          <fieldset className="flex flex-col gap-4">
-            <legend className={etiqueta}>Colores de marca</legend>
-            <p className={ayuda}>
-              Azul de la identidad 2026 (títulos y barra). Magenta (botones y acentos). Blanco
-              (texto sobre el magenta). Se aplican como variables CSS en todo el sitio.
-            </p>
-            <div className="grid gap-4 sm:grid-cols-3">
+        <form action={accion} className="mt-4 flex flex-col gap-6">
+          <div className="grid gap-4 sm:grid-cols-3">
               <label className={etiqueta}>
                 Primario
                 <input
@@ -108,7 +108,6 @@ export function FormularioMarca({
                 />
               </label>
             </div>
-          </fieldset>
 
           <label className="flex items-start gap-2 text-sm text-titulo">
             <input
@@ -130,7 +129,7 @@ export function FormularioMarca({
           </button>
         </form>
 
-        <div className="flex flex-wrap gap-3 border-t border-borde pt-6">
+        <div className="mt-6 flex flex-wrap gap-3 border-t border-borde pt-6">
           <form action={deshacerConfiguracionMarca}>
             <button
               type="submit"
@@ -183,7 +182,7 @@ export function FormularioMarca({
             </button>
           </form>
         </div>
-      </div>
+      </section>
 
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <p className="text-sm font-medium text-titulo">Vista previa</p>

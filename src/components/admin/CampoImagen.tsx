@@ -17,6 +17,7 @@ export function CampoImagen({
   valorInicial,
   indicaciones,
   forma = "logo",
+  grande = false,
   error,
   alCambiar,
 }: {
@@ -26,6 +27,8 @@ export function CampoImagen({
   indicaciones?: ReactNode;
   /** logo: caja apaisada con fondo blanco · foto: cuadrada y redonda · ancha: 16:9. */
   forma?: "logo" | "foto" | "ancha";
+  /** Círculo más grande, para la foto de la cuenta. */
+  grande?: boolean;
   error?: string;
   /** Avisa de la imagen que se ve ahora (para vistas previas del formulario). Vacío = sin imagen. */
   alCambiar?: (vista: string) => void;
@@ -90,8 +93,11 @@ export function CampoImagen({
       <span>{titulo}</span>
       <input type="hidden" name={name} value={guardada} />
 
-      <div className="mt-2 flex flex-wrap items-center gap-4">
-        <div className={`flex shrink-0 items-center justify-center overflow-hidden ${caja}`}>
+      <div className={`mt-2 flex flex-wrap gap-4 ${grande ? "flex-col items-start" : "items-center"}`}>
+        <div
+          className={`flex shrink-0 items-center justify-center overflow-hidden ${caja}`}
+          style={grande ? { width: "15rem", height: "15rem" } : undefined}
+        >
           {vista ? (
             <img src={vista} alt="" className={`h-full w-full ${ajuste} ${forma === "logo" ? "max-h-16" : ""}`} />
           ) : (

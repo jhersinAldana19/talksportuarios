@@ -93,6 +93,7 @@ export function FormularioPasos({
         .fila-campos .campo-admin { width: 100%; max-width: none; }
         @media (min-width: 720px) {
           .fila-campos.cols-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+          .fila-campos.cols-3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); }
           .fila-campos.cols-corto { grid-template-columns: minmax(0, 1fr) 9rem; }
           .fila-campos.cols-video { grid-template-columns: minmax(0, 1fr) 8.5rem 12.5rem; }
           .fila-campos.cols-cuando { grid-template-columns: 12.5rem minmax(0, 1fr) auto; align-items: end; }

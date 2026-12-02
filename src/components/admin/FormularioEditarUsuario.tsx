@@ -5,7 +5,7 @@ import { useActionState } from "react";
 import { editarUsuario } from "@/app/admin/acciones/usuarios";
 import { CampoContrasena } from "@/components/CampoContrasena";
 import { CampoImagen } from "@/components/admin/CampoImagen";
-import { alerta, ayuda, campo, etiqueta, formularioCortoDuo } from "@/components/clases-formulario";
+import { alerta, ayuda, campo, etiqueta } from "@/components/clases-formulario";
 import { enviar } from "@/components/admin/clases";
 import type { EstadoFormulario } from "@/lib/formulario";
 
@@ -18,7 +18,7 @@ export function FormularioEditarUsuario({
   const [estado, accion, pendiente] = useActionState(editarUsuario, {} as EstadoFormulario);
 
   return (
-    <form action={accion} className={`mt-6 ${formularioCortoDuo}`}>
+    <form action={accion} className="mt-6">
       <input type="hidden" name="id" value={usuario.id} />
       {estado.error && (
         <p role="alert" className={alerta}>

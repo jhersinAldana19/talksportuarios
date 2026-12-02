@@ -25,8 +25,7 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ ok?: string
 
   return (
     <section>
-      <h2 className="text-lg font-semibold text-titulo">{seccion.texto}</h2>
-      <p className="mt-2 max-w-prose text-texto/80">{seccion.descripcion}</p>
+      <p className="max-w-prose text-texto/80">{seccion.descripcion}</p>
       <FormularioContactoSitio
         contacto={contacto}
         mensajeOk={ok === "guardado" ? "Listo. El sitio público ya usa estos datos." : undefined}

@@ -15,7 +15,7 @@ export function PiePanel({ nombre }: { nombre: string }) {
           flex-direction: column;
           align-items: flex-start;
           gap: 0.15rem;
-          padding: 0.35rem 0.85rem 0.15rem;
+          padding: 0.55rem 0.85rem 0.35rem;
         }
         .pie-panel-sitio,
         .pie-panel .boton-cerrar-sesion {
@@ -33,6 +33,11 @@ export function PiePanel({ nombre }: { nombre: string }) {
           text-decoration: none;
           cursor: pointer;
           text-align: left;
+        }
+        .pie-panel-sitio {
+          margin-bottom: 0.85rem;
+          padding-bottom: 0.85rem;
+          border-bottom: 1px solid rgb(254 253 253 / 0.22);
         }
         .pie-panel-sitio:hover,
         .pie-panel .boton-cerrar-sesion:hover { color: #ffffff; }
