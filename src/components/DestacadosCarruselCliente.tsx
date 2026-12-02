@@ -164,9 +164,7 @@ export function DestacadosCarruselCliente({ slides }: { slides: DestacadoSlide[]
       <div className="destacados-escenario">
         {slides.map((slide, i) => {
           const activa = i === indice;
-          const esLogo =
-            slide.imagen.includes("/partners/") ||
-            (!slide.imagenExterna && !slide.imagen.includes("hero-puerto"));
+          const esLogo = slide.esLogo;
           return (
             <div
               key={slide.id}

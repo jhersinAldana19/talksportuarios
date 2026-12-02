@@ -1,7 +1,8 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { Prisma } from "@/generated/prisma/client";
 import { Estado, NivelPartner, type NivelPartner as TipoNivel } from "@/generated/prisma/enums";
-import { urlOpcional } from "@/lib/formulario";
+import { imagenOpcional, urlOpcional } from "@/lib/formulario";
+import { borrarImagenSubida, limpiarImagenReemplazada } from "@/services/imagenes";
 import { slugify, slugValido } from "@/lib/slug";
 import { prisma } from "@/lib/prisma";
 import type { Resultado } from "@/services/talks";
@@ -105,7 +106,7 @@ export async function actualizarPartner(
   id: string,
   entrada: EntradaPartner,
 ): Promise<Resultado<{ id: string; slug: string | null; slugAnterior: string | null }>> {
-  const actual = await prisma.partner.findUnique({ where: { id }, select: { id: true, slug: true } });
+  const actual = await prisma.partner.findUnique({ where: { id }, select: { id: true, slug: true, logoUrl: true } });
   if (!actual) return { ok: false, error: "No encontramos ese partner." };
   const preparado = await prepararPartner(entrada, id);
   if (!preparado.ok) return preparado;
@@ -115,6 +116,7 @@ export async function actualizarPartner(
       data: { ...preparado.datos, logoPublicId: null },
       select: { id: true, slug: true },
     });
+    await limpiarImagenReemplazada(actual.logoUrl, preparado.datos.logoUrl);
     return { ok: true, datos: { id: partner.id, slug: partner.slug, slugAnterior: actual.slug } };
   } catch (error) {
     const mensaje = mensajeNombre(error);
@@ -140,9 +142,10 @@ export async function cambiarActivoPartner(id: string, activo: boolean): Promise
 }
 
 export async function eliminarPartner(id: string): Promise<Resultado<{ id: string }>> {
-  const actual = await prisma.partner.findUnique({ where: { id }, select: { id: true } });
+  const actual = await prisma.partner.findUnique({ where: { id }, select: { id: true, logoUrl: true } });
   if (!actual) return { ok: false, error: "No encontramos ese partner." };
   await prisma.partner.delete({ where: { id } });
+  await borrarImagenSubida(actual.logoUrl);
   return { ok: true, datos: { id } };
 }
 
@@ -163,7 +166,7 @@ async function prepararPartner(
 
   const web = urlOpcional(entrada.web, "la web");
   if (!web.ok) return web;
-  const logo = urlOpcional(entrada.logoUrl, "el logo");
+  const logo = imagenOpcional(entrada.logoUrl, "el logo");
   if (!logo.ok) return logo;
 
   const frase = entrada.frase.trim();

@@ -4,6 +4,7 @@ import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { texto, type EstadoFormulario } from "@/lib/formulario";
 import { exigirAdmin } from "@/lib/sesion";
+import { borrarImagenSubida, imagenDelFormulario } from "@/services/imagenes";
 import {
   actualizarInvitado,
   crearInvitado,
@@ -35,9 +36,15 @@ export async function guardarInvitado(
   formData: FormData,
 ): Promise<EstadoFormulario> {
   await exigirAdmin();
+  const foto = await imagenDelFormulario(formData, "fotoUrl", "foto");
+  if (!foto.ok) return { error: foto.error };
+  const entrada = { ...leer(formData), fotoUrl: foto.url };
   const id = texto(formData, "id");
-  const resultado = id ? await actualizarInvitado(id, leer(formData)) : await crearInvitado(leer(formData));
-  if (!resultado.ok) return { error: resultado.error };
+  const resultado = id ? await actualizarInvitado(id, entrada) : await crearInvitado(entrada);
+  if (!resultado.ok) {
+    await borrarImagenSubida(foto.nueva);
+    return { error: resultado.error };
+  }
   invalidar(resultado.datos);
   redirect("/admin/invitados");
 }

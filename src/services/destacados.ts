@@ -5,6 +5,7 @@ import { ETIQUETA_TIPO_DESTACADO, fechaISOLima, fechaMediodiaLima, miniaturaYout
 
 export { ETIQUETA_TIPO_DESTACADO };
 import { urlOpcional } from "@/lib/formulario";
+import { borrarImagenSubida, limpiarImagenReemplazada } from "@/services/imagenes";
 import { imagenUsableParaCarrusel } from "@/lib/imagenes";
 import { MARCA_OFICIAL } from "@/lib/marca";
 import { prisma } from "@/lib/prisma";
@@ -42,6 +43,8 @@ export type DestacadoSlide = {
   titulo: string;
   imagen: string;
   imagenExterna: boolean;
+  /** La imagen es el logo de un aliado: se muestra entera (contain), no recortada. */
+  esLogo: boolean;
   href: string;
   cta: string;
   patrocinado: boolean;
@@ -145,6 +148,7 @@ function aSlide(fila: DestacadoAdmin, heroUrl: string = MARCA_OFICIAL.heroUrl): 
       id: fila.id,
       titulo: tituloBase || fila.talk.titulo,
       ...img,
+      esLogo: false,
       href: `/talks/${fila.talk.slug}`,
       cta,
       patrocinado: fila.patrocinado || fila.talk.patrocinado,
@@ -167,6 +171,7 @@ function aSlide(fila: DestacadoAdmin, heroUrl: string = MARCA_OFICIAL.heroUrl): 
       id: fila.id,
       titulo: tituloBase || fila.evento.titulo,
       ...img,
+      esLogo: !customImg && img !== hero,
       href: fila.evento.linkInscripcion || `/eventos/${fila.evento.slug}`,
       cta,
       patrocinado: fila.patrocinado || Boolean(fila.evento.aliado?.relacionComercial),
@@ -188,6 +193,7 @@ function aSlide(fila: DestacadoAdmin, heroUrl: string = MARCA_OFICIAL.heroUrl): 
       id: fila.id,
       titulo: tituloBase || fila.partner.frase?.trim() || fila.partner.nombre,
       ...img,
+      esLogo: !customImg && img !== hero,
       href: `/aliados/${fila.partner.slug}`,
       cta: fila.ctaCustom?.trim() || "Ver aliado",
       patrocinado: fila.patrocinado || fila.partner.relacionComercial,
@@ -203,6 +209,7 @@ function aSlide(fila: DestacadoAdmin, heroUrl: string = MARCA_OFICIAL.heroUrl): 
       id: fila.id,
       titulo: tituloBase || "Destacado",
       ...img,
+      esLogo: false,
       href: fila.hrefLibre,
       cta,
       patrocinado: fila.patrocinado,
@@ -252,6 +259,7 @@ async function slidesAutomaticos(hoy: string): Promise<DestacadoSlide[]> {
       id: `auto-talk-${talk.id}`,
       titulo: talk.titulo,
       ...img,
+      esLogo: false,
       href: `/talks/${talk.slug}`,
       cta: "Ver Talk",
       patrocinado: talk.patrocinado,
@@ -271,6 +279,7 @@ async function slidesAutomaticos(hoy: string): Promise<DestacadoSlide[]> {
       id: `auto-evento-${evento.id}`,
       titulo: evento.titulo,
       ...img,
+      esLogo: img !== hero,
       href: evento.linkInscripcion || `/eventos/${evento.slug}`,
       cta: "Inscribirme",
       patrocinado: Boolean(evento.aliado?.relacionComercial),
@@ -286,6 +295,7 @@ async function slidesAutomaticos(hoy: string): Promise<DestacadoSlide[]> {
     id: sarmiento ? `auto-formacion-${sarmiento.id}` : "auto-formacion-sarmiento",
     titulo: sarmiento?.frase?.trim() || "Formación con Sarmiento Academia",
     ...imgFormacion,
+    esLogo: imgFormacion !== hero,
     href: "/formacion",
     cta: "Ver cursos",
     patrocinado: Boolean(sarmiento?.relacionComercial),
@@ -633,6 +643,7 @@ export async function actualizarDestacado(
       partnerId: validado.datos.partnerId,
     },
   });
+  await limpiarImagenReemplazada(existente.imagenUrl, validado.datos.imagenUrl);
 
   return { ok: true, datos: { id } };
 }
@@ -641,6 +652,7 @@ export async function eliminarDestacado(id: string): Promise<Resultado<{ id: str
   const existente = await prisma.destacado.findUnique({ where: { id } });
   if (!existente) return { ok: false, error: "Ese destacado no existe." };
   await prisma.destacado.delete({ where: { id } });
+  await borrarImagenSubida(existente.imagenUrl);
   return { ok: true, datos: { id } };
 }
 

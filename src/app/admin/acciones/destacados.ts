@@ -4,6 +4,7 @@ import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { texto, type EstadoFormulario } from "@/lib/formulario";
 import { exigirAdmin } from "@/lib/sesion";
+import { borrarImagenSubida, imagenDelFormulario } from "@/services/imagenes";
 import {
   activarDestacado as activarDestacadoEnServicio,
   actualizarDestacado,
@@ -47,9 +48,15 @@ export async function guardarDestacado(
   formData: FormData,
 ): Promise<EstadoFormularioDestacado> {
   await exigirAdmin();
+  const imagen = await imagenDelFormulario(formData, "imagenUrl", "ancha");
+  if (!imagen.ok) return { error: "Revisa los campos marcados.", errores: { imagenUrl: imagen.error } };
+  const entrada = { ...leer(formData), imagenUrl: imagen.url };
   const id = texto(formData, "id");
-  const resultado = id ? await actualizarDestacado(id, leer(formData)) : await crearDestacado(leer(formData));
-  if (!resultado.ok) return { error: resultado.error, errores: resultado.errores };
+  const resultado = id ? await actualizarDestacado(id, entrada) : await crearDestacado(entrada);
+  if (!resultado.ok) {
+    await borrarImagenSubida(imagen.nueva);
+    return { error: resultado.error, errores: resultado.errores };
+  }
   invalidar(resultado.datos.id);
   redirect("/admin/destacados");
 }

@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { guardarInvitado } from "@/app/admin/acciones/invitados";
 import { ayuda, campo, etiqueta } from "@/components/admin/clases";
+import { CampoImagen } from "@/components/admin/CampoImagen";
 import { FormularioPasos } from "@/components/admin/FormularioPasos";
 import type { EstadoFormulario } from "@/lib/formulario";
 import { slugify } from "@/lib/slug";
@@ -90,17 +91,13 @@ export function FormularioInvitado({ invitado }: { invitado: ValoresInvitado | n
                   <textarea name="bio" rows={5} defaultValue={invitado?.bio ?? ""} className={campo} />
                 </label>
                 <div className="fila-campos cols-2">
-                  <label className={etiqueta}>
-                    Foto
-                    <input
-                      name="fotoUrl"
-                      type="url"
-                      defaultValue={invitado?.fotoUrl ?? ""}
-                      placeholder="https://"
-                      className={campo}
-                    />
-                    <span className={ayuda}>Pega un enlace. La subida de archivos llega con Cloudinary.</span>
-                  </label>
+                  <CampoImagen
+                    name="fotoUrl"
+                    titulo="Foto"
+                    valorInicial={invitado?.fotoUrl || null}
+                    forma="foto"
+                    indicaciones="Foto de rostro, cuadrada (mín. 300 × 300 px). JPG, PNG o WebP de hasta 10 MB."
+                  />
                   <label className={etiqueta}>
                     LinkedIn
                     <input

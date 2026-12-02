@@ -3,6 +3,7 @@
 import { useActionState, useMemo, useState } from "react";
 import { guardarDestacado, type EstadoFormularioDestacado } from "@/app/admin/acciones/destacados";
 import { ayuda, campo, campoFecha, campoMedio, etiqueta } from "@/components/admin/clases";
+import { CampoImagen } from "@/components/admin/CampoImagen";
 import { FormularioPasos } from "@/components/admin/FormularioPasos";
 import { TipoDestacado } from "@/generated/prisma/enums";
 import { ETIQUETA_TIPO_DESTACADO, miniaturaYoutube } from "@/lib/formato";
@@ -32,19 +33,6 @@ export type OpcionesDestacado = {
 
 function errorCampo(estado: EstadoFormularioDestacado, clave: keyof NonNullable<EstadoFormularioDestacado["errores"]>) {
   return estado.errores?.[clave];
-}
-
-function imagenCarruselPermitida(src: string): string | null {
-  const limpio = src.trim();
-  if (!limpio) return null;
-  if (limpio.startsWith("/") && !limpio.startsWith("//")) return limpio;
-  try {
-    const parseada = new URL(limpio);
-    if (parseada.protocol === "https:" || parseada.protocol === "http:") return parseada.toString();
-  } catch {
-    return null;
-  }
-  return null;
 }
 
 export function FormularioDestacado({
@@ -84,12 +72,8 @@ export function FormularioDestacado({
   const preview = useMemo(() => {
     let titulo = tituloCustom.trim();
     let cta = ctaCustom.trim();
-    const imagenPedida = imagenUrl.trim();
-    const imagenCustomOk = imagenPedida ? imagenCarruselPermitida(imagenPedida) : null;
-    const avisoImagen =
-      imagenPedida && !imagenCustomOk ? "Esa URL de imagen no es válida; se usará la imagen automática." : null;
-
-    let imagen = imagenCustomOk ?? "";
+    // Imagen elegida (vista previa local) o la ya guardada; vacía = imagen automática.
+    let imagen = imagenUrl.trim();
 
     if (tipo === "TALK") {
       const talk = opciones.talks.find((t) => t.id === talkId);
@@ -112,7 +96,7 @@ export function FormularioDestacado({
     }
 
     if (!imagen) imagen = MARCA_OFICIAL.heroUrl;
-    return { titulo, imagen, cta, avisoImagen };
+    return { titulo, imagen, cta };
   }, [tipo, talkId, eventoId, partnerId, tituloCustom, ctaCustom, imagenUrl, opciones]);
 
   const selectorContenido = (
@@ -328,31 +312,15 @@ export function FormularioDestacado({
                       </span>
                     )}
                   </label>
-                  <label className={etiqueta}>
-                    Imagen (URL o ruta en /public)
-                    <input
-                      name="imagenUrl"
-                      value={imagenUrl}
-                      onChange={(e) => setImagenUrl(e.target.value)}
-                      placeholder="/partners/sarmiento.webp"
-                      className={campo}
-                      aria-invalid={errorCampo(estado, "imagenUrl") ? true : undefined}
-                    />
-                    <span className={ayuda}>
-                      Ruta del sitio (<code className="font-normal normal-case tracking-normal">/partners/tecport.webp</code>
-                      ) o URL https.
-                    </span>
-                    {preview.avisoImagen && (
-                      <span className="mt-2 block text-sm text-magenta" role="status">
-                        {preview.avisoImagen}
-                      </span>
-                    )}
-                    {errorCampo(estado, "imagenUrl") && (
-                      <span className="mt-2 block text-sm text-magenta" role="alert">
-                        {errorCampo(estado, "imagenUrl")}
-                      </span>
-                    )}
-                  </label>
+                  <CampoImagen
+                    name="imagenUrl"
+                    titulo="Imagen (opcional)"
+                    valorInicial={destacado?.imagenUrl || null}
+                    forma="ancha"
+                    alCambiar={setImagenUrl}
+                    error={errorCampo(estado, "imagenUrl")}
+                    indicaciones="Horizontal 16:9, ideal 1600 × 900 px. JPG, PNG o WebP de hasta 10 MB. Sin imagen se usa la del Talk, evento o aliado."
+                  />
                 </>
               ),
             },
@@ -433,11 +401,6 @@ export function FormularioDestacado({
             </div>
           </div>
         </div>
-        {preview.avisoImagen && (
-          <p className="mt-3 text-sm text-magenta" role="status">
-            {preview.avisoImagen}
-          </p>
-        )}
       </aside>
     </form>
   );

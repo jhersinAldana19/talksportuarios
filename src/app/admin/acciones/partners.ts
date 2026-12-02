@@ -4,6 +4,7 @@ import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { texto, type EstadoFormulario } from "@/lib/formulario";
 import { exigirAdmin } from "@/lib/sesion";
+import { borrarImagenSubida, imagenDelFormulario } from "@/services/imagenes";
 import {
   actualizarPartner,
   cambiarActivoPartner as cambiarActivoPartnerEnServicio,
@@ -41,9 +42,15 @@ export async function guardarPartner(
   formData: FormData,
 ): Promise<EstadoFormulario> {
   await exigirAdmin();
+  const logo = await imagenDelFormulario(formData, "logoUrl", "logo");
+  if (!logo.ok) return { error: logo.error };
+  const entrada = { ...leer(formData), logoUrl: logo.url };
   const id = texto(formData, "id");
-  const resultado = id ? await actualizarPartner(id, leer(formData)) : await crearPartner(leer(formData));
-  if (!resultado.ok) return { error: resultado.error };
+  const resultado = id ? await actualizarPartner(id, entrada) : await crearPartner(entrada);
+  if (!resultado.ok) {
+    await borrarImagenSubida(logo.nueva);
+    return { error: resultado.error };
+  }
   invalidar(resultado.datos.slug, resultado.datos.slugAnterior);
   redirect("/admin/partners");
 }

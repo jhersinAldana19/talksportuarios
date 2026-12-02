@@ -1,5 +1,6 @@
 import { Prisma } from "@/generated/prisma/client";
-import { urlOpcional } from "@/lib/formulario";
+import { imagenOpcional, urlOpcional } from "@/lib/formulario";
+import { borrarImagenSubida, limpiarImagenReemplazada } from "@/services/imagenes";
 import { prisma } from "@/lib/prisma";
 import { slugify, slugValido } from "@/lib/slug";
 import type { Resultado } from "@/services/talks";
@@ -128,7 +129,7 @@ export async function actualizarInvitado(
 ): Promise<Resultado<InvitadoGuardado>> {
   const actual = await prisma.invitado.findUnique({
     where: { id },
-    select: { slug: true, talks: { select: { slug: true } } },
+    select: { slug: true, fotoUrl: true, talks: { select: { slug: true } } },
   });
   if (!actual) return { ok: false, error: "No encontramos a ese invitado." };
 
@@ -141,6 +142,7 @@ export async function actualizarInvitado(
       data: { ...preparado.datos, fotoPublicId: null },
       select: { id: true, slug: true },
     });
+    await limpiarImagenReemplazada(actual.fotoUrl, preparado.datos.fotoUrl);
     return {
       ok: true,
       datos: {
@@ -159,10 +161,11 @@ export async function actualizarInvitado(
 export async function eliminarInvitado(id: string): Promise<Resultado<InvitadoGuardado>> {
   const actual = await prisma.invitado.findUnique({
     where: { id },
-    select: { id: true, slug: true, talks: { select: { slug: true } } },
+    select: { id: true, slug: true, fotoUrl: true, talks: { select: { slug: true } } },
   });
   if (!actual) return { ok: false, error: "No encontramos a ese invitado." };
   await prisma.invitado.delete({ where: { id } });
+  await borrarImagenSubida(actual.fotoUrl);
   return {
     ok: true,
     datos: {
@@ -193,7 +196,7 @@ async function prepararInvitado(
   const bio = entrada.bio.trim();
   if (bio.length > 10_000) return { ok: false, error: "La biografía es demasiado larga." };
 
-  const foto = urlOpcional(entrada.fotoUrl, "la foto");
+  const foto = imagenOpcional(entrada.fotoUrl, "la foto");
   if (!foto.ok) return foto;
   const linkedin = urlOpcional(entrada.linkedinUrl, "LinkedIn");
   if (!linkedin.ok) return linkedin;

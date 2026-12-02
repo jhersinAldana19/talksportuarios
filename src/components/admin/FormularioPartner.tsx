@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { guardarPartner } from "@/app/admin/acciones/partners";
 import { ayuda, campo, campoMedio, etiqueta } from "@/components/admin/clases";
+import { CampoImagen } from "@/components/admin/CampoImagen";
 import { FormularioPasos } from "@/components/admin/FormularioPasos";
 import { Estado, NivelPartner } from "@/generated/prisma/enums";
 import { ETIQUETA_NIVEL } from "@/lib/formato";
@@ -130,18 +131,14 @@ export function FormularioPartner({ partner }: { partner: ValoresPartner | null 
                       className={campo}
                     />
                   </label>
-                  <label className={etiqueta}>
-                    Logo
-                    <input
-                      name="logoUrl"
-                      type="url"
-                      defaultValue={partner?.logoUrl ?? ""}
-                      placeholder="https:// o /partners/…"
-                      className={campo}
-                    />
-                    <span className={ayuda}>Pega un enlace. La subida de archivos llega con Cloudinary.</span>
-                  </label>
                 </div>
+                <CampoImagen
+                  name="logoUrl"
+                  titulo="Logo"
+                  valorInicial={partner?.logoUrl || null}
+                  forma="logo"
+                  indicaciones="PNG o WebP con fondo transparente, horizontal, de al menos 120 px de alto. Hasta 10 MB."
+                />
                 <label className="flex items-center gap-2 text-sm text-titulo">
                   <input
                     type="checkbox"

@@ -5,7 +5,11 @@ import { prisma } from "@/lib/prisma";
 // servicios externos ni límites de cuota) y se sirven en /imagenes/<id>.webp.
 // Al subir, se convierten a WebP y se reducen a un tamaño razonable para la web.
 
-export type UsoImagen = "hero" | "logo";
+/**
+ * hero: ancho máx. 2880 (mín. 1280). logo: alto máx. 400, sin pérdida (mín. 60).
+ * foto: retrato de invitado, máx. 800 × 800 (mín. 150). ancha: imagen de destacado, ancho máx. 1600 (mín. 400).
+ */
+export type UsoImagen = "hero" | "logo" | "foto" | "ancha";
 
 /** Peso máximo del archivo original (antes de convertirlo). */
 export const MAX_MB_IMAGEN = 10;
@@ -34,16 +38,27 @@ export async function guardarImagenSubida(archivo: File | null, uso: UsoImagen):
 
   // rotate() sin argumentos endereza las fotos según la orientación de la cámara.
   const base = sharp(entrada).rotate();
-  const { data, info } =
+  const procesada =
     uso === "hero"
-      ? await base.resize({ width: 2880, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer({ resolveWithObject: true })
-      : await base.resize({ height: 400, withoutEnlargement: true }).webp({ lossless: true }).toBuffer({ resolveWithObject: true });
+      ? base.resize({ width: 2880, withoutEnlargement: true }).webp({ quality: 82 })
+      : uso === "logo"
+        ? base.resize({ height: 400, withoutEnlargement: true }).webp({ lossless: true })
+        : uso === "foto"
+          ? base.resize({ width: 800, height: 800, fit: "inside", withoutEnlargement: true }).webp({ quality: 85 })
+          : base.resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 82 });
+  const { data, info } = await procesada.toBuffer({ resolveWithObject: true });
 
   if (uso === "hero" && info.width < 1280) {
     return { ok: false, error: `La imagen mide ${info.width} px de ancho. Para el hero se necesitan al menos 1280 px (mejor 2880).` };
   }
   if (uso === "logo" && info.height < 60) {
     return { ok: false, error: `El logo mide ${info.height} px de alto. Usa uno de al menos 120 px de alto.` };
+  }
+  if (uso === "foto" && Math.min(info.width, info.height) < 150) {
+    return { ok: false, error: "La foto es muy pequeña. Usa una de al menos 300 × 300 px." };
+  }
+  if (uso === "ancha" && info.width < 400) {
+    return { ok: false, error: `La imagen mide ${info.width} px de ancho. Usa una de al menos 800 px.` };
   }
 
   const fila = await prisma.imagen.create({
@@ -66,4 +81,35 @@ export async function obtenerImagen(id: string) {
 export async function borrarImagenes(ids: string[]) {
   if (ids.length === 0) return;
   await prisma.imagen.deleteMany({ where: { id: { in: ids } } });
+}
+
+/** Borra la imagen si es de las subidas al panel. Rutas de /public o URLs externas se ignoran. */
+export async function borrarImagenSubida(url: string | null | undefined) {
+  const id = idImagenDeUrl(url);
+  if (id) await borrarImagenes([id]);
+}
+
+/** Tras guardar una ficha: si la imagen cambió, se borra la anterior subida al panel. */
+export async function limpiarImagenReemplazada(anterior: string | null | undefined, nueva: string | null | undefined) {
+  if (anterior && anterior !== nueva) await borrarImagenSubida(anterior);
+}
+
+/**
+ * Lee un campo de imagen de los formularios del panel (componente CampoImagen):
+ * si viene un archivo en «<campo>Archivo», lo sube; si no, usa la URL que ya tenía («<campo>»,
+ * vacía si se quitó). `nueva` es la URL recién subida, para borrarla si luego falla el guardado.
+ */
+export async function imagenDelFormulario(
+  formData: FormData,
+  campo: string,
+  uso: UsoImagen,
+): Promise<{ ok: true; url: string; nueva: string | null } | { ok: false; error: string }> {
+  const archivo = formData.get(`${campo}Archivo`);
+  if (archivo instanceof File && archivo.size > 0) {
+    const subida = await guardarImagenSubida(archivo, uso);
+    if (!subida.ok) return subida;
+    return { ok: true, url: subida.url, nueva: subida.url };
+  }
+  const actual = formData.get(campo);
+  return { ok: true, url: typeof actual === "string" ? actual : "", nueva: null };
 }
