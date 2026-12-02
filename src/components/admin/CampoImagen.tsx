@@ -18,6 +18,7 @@ export function CampoImagen({
   indicaciones,
   forma = "logo",
   grande = false,
+  notaAlElegir = "Se sube al guardar el formulario.",
   error,
   alCambiar,
 }: {
@@ -29,6 +30,8 @@ export function CampoImagen({
   forma?: "logo" | "foto" | "ancha";
   /** Círculo más grande, para la foto de la cuenta. */
   grande?: boolean;
+  /** Frase tras elegir un archivo. */
+  notaAlElegir?: string;
   error?: string;
   /** Avisa de la imagen que se ve ahora (para vistas previas del formulario). Vacío = sin imagen. */
   alCambiar?: (vista: string) => void;
@@ -134,7 +137,7 @@ export function CampoImagen({
 
       {elegida && (
         <span className={ayuda}>
-          Elegiste <strong className="font-medium">{elegida.nombre}</strong>. Se sube al guardar el formulario.
+          Elegiste <strong className="font-medium">{elegida.nombre}</strong>. {notaAlElegir}
         </span>
       )}
       {indicaciones && <span className={ayuda}>{indicaciones}</span>}

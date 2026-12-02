@@ -9,6 +9,7 @@ export const metadata: Metadata = { title: "Mi cuenta" };
 
 const MENSAJES_OK: Record<string, string> = {
   guardado: "Tu cuenta se actualizó correctamente.",
+  foto: "Foto de perfil actualizada.",
 };
 
 const seccion = SECCIONES_CONFIGURACION.find((s) => s.id === "cuenta")!;
@@ -39,7 +40,8 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ ok?: string
         nombre={admin.nombre}
         email={admin.email}
         fotoUrl={admin.fotoUrl}
-        mensajeOk={ok ? MENSAJES_OK[ok] : undefined}
+        mensajeOk={ok === "guardado" ? MENSAJES_OK.guardado : undefined}
+        mensajeFoto={ok === "foto" ? MENSAJES_OK.foto : undefined}
       />
     </section>
   );

@@ -188,6 +188,28 @@ export async function actualizarCuentaPropia(
   return { ok: true };
 }
 
+/** Solo cambia la foto del admin logueado. No toca nombre, correo ni contraseña. */
+export async function actualizarFotoPropia(
+  adminId: string,
+  fotoUrl: string,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const foto = imagenOpcional(fotoUrl, "la foto");
+  if (!foto.ok) return foto;
+
+  const actual = await prisma.admin.findUnique({
+    where: { id: adminId },
+    select: { fotoUrl: true },
+  });
+  if (!actual) return { ok: false, error: "No se encontró tu cuenta." };
+
+  await prisma.admin.update({
+    where: { id: adminId },
+    data: { fotoUrl: foto.url },
+  });
+  await limpiarImagenReemplazada(actual.fotoUrl, foto.url);
+  return { ok: true };
+}
+
 /** Crea otra cuenta. Si el correo ya existe, no pisa la contraseña. */
 export async function crearAdmin(datos: {
   email: string;
