@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { FormularioMarca } from "@/components/admin/FormularioMarca";
 import { SECCIONES_CONFIGURACION } from "@/components/admin/secciones-configuracion";
 import { TarjetaImagenMarca } from "@/components/admin/TarjetaImagenMarca";
-import { TarjetaTituloInicio } from "@/components/admin/TarjetaTituloInicio";
+import { TarjetaTextosInicio } from "@/components/admin/TarjetaTextosInicio";
 import { ARCHIVO_OFICIAL, MARCA_OFICIAL } from "@/lib/marca";
 import { obtenerMarcaAdmin } from "@/services/configuracion";
 import { MAX_MB_IMAGEN } from "@/services/imagenes";
@@ -39,7 +39,7 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ ok?: string
       <p className="mt-2 max-w-prose text-texto/80">{seccion.descripcion}</p>
 
       <div className="mt-6 flex flex-col gap-6">
-        <TarjetaTituloInicio tituloActual={marca.heroTitulo} />
+        <TarjetaTextosInicio tituloActual={marca.heroTitulo} subtituloActual={marca.heroSubtitulo} />
         <TarjetaImagenMarca
           campo="heroUrl"
           titulo="Imagen principal (hero)"

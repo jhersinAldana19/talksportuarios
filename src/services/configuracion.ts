@@ -2,7 +2,9 @@ import { cacheLife, cacheTag, updateTag } from "next/cache";
 import {
   esHexColor,
   MARCA_OFICIAL,
+  MAX_SUBTITULO_HERO,
   MAX_TITULO_HERO,
+  SUBTITULO_HERO_OFICIAL,
   TITULO_HERO_OFICIAL,
   type CampoImagenMarca,
   type MarcaSitio,
@@ -30,6 +32,7 @@ function aMarca(fila: {
   logoContrasteUrl?: string | null;
   heroUrl: string;
   heroTitulo?: string | null;
+  heroSubtitulo?: string | null;
 }): MarcaSitio {
   const marca: MarcaSitio = {
     colorPrimario: fila.colorPrimario,
@@ -39,6 +42,7 @@ function aMarca(fila: {
     logoContrasteUrl: fila.logoContrasteUrl ?? null,
     heroUrl: fila.heroUrl,
     heroTitulo: fila.heroTitulo ?? null,
+    heroSubtitulo: fila.heroSubtitulo ?? null,
   };
   const esAnterior =
     marca.colorPrimario.toLowerCase() === MARCA_ANTERIOR.colorPrimario &&
@@ -110,6 +114,9 @@ function validar(marca: MarcaSitio): string | null {
       return `El título no puede pasar de ${MAX_TITULO_HERO} caracteres.`;
     }
   }
+  if (marca.heroSubtitulo !== null && marca.heroSubtitulo.length > MAX_SUBTITULO_HERO) {
+    return `La frase bajo el título no puede pasar de ${MAX_SUBTITULO_HERO} caracteres.`;
+  }
   return null;
 }
 
@@ -159,16 +166,24 @@ export async function guardarColores(entrada: EntradaColores): Promise<Resultado
   });
 }
 
-/**
- * Cambia el título grande del inicio. Vacío o igual al oficial = texto oficial.
- * Los saltos de línea y espacios repetidos se convierten en un solo espacio.
- */
-export async function guardarTituloHero(texto: string): Promise<Resultado<{ id: string }>> {
+/** Vacío o igual al oficial = null (texto oficial). Espacios y saltos de línea, uno solo. */
+function textoPropio(texto: string, oficial: string): string | null {
   const limpio = texto.replace(/\s+/g, " ").trim();
-  const heroTitulo = !limpio || limpio === TITULO_HERO_OFICIAL ? null : limpio;
+  return !limpio || limpio === oficial ? null : limpio;
+}
+
+/** Cambia el título grande (h1) y la frase de debajo en el inicio. */
+export async function guardarTextosHero(entrada: {
+  titulo: string;
+  subtitulo: string;
+}): Promise<Resultado<{ id: string }>> {
+  const heroTitulo = textoPropio(entrada.titulo, TITULO_HERO_OFICIAL);
+  const heroSubtitulo = textoPropio(entrada.subtitulo, SUBTITULO_HERO_OFICIAL);
   const actual = aMarca(await asegurarFila());
-  if (heroTitulo === actual.heroTitulo) return { ok: false, error: "El título no cambió." };
-  return escribir({ ...actual, heroTitulo });
+  if (heroTitulo === actual.heroTitulo && heroSubtitulo === actual.heroSubtitulo) {
+    return { ok: false, error: "Los textos no cambiaron." };
+  }
+  return escribir({ ...actual, heroTitulo, heroSubtitulo });
 }
 
 /** Sube una imagen (hero o logo) y la publica en el sitio. */

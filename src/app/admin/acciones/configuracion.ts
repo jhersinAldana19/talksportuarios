@@ -9,7 +9,7 @@ import {
   cambiarImagenMarca,
   deshacerMarca,
   guardarColores,
-  guardarTituloHero,
+  guardarTextosHero,
   restaurarImagenMarca,
   restaurarMarcaOficial,
 } from "@/services/configuracion";
@@ -60,13 +60,15 @@ export async function subirImagenMarca(_previo: EstadoImagen, formData: FormData
   return { ok: "Imagen publicada. Ya se ve en el sitio." };
 }
 
-export async function guardarTituloInicio(_previo: EstadoImagen, formData: FormData): Promise<EstadoImagen> {
+export async function guardarTextosInicio(_previo: EstadoImagen, formData: FormData): Promise<EstadoImagen> {
   await exigirAdmin();
   const restaurar = formData.get("restaurar") === "true";
-  const resultado = await guardarTituloHero(restaurar ? "" : texto(formData, "titulo"));
+  const resultado = await guardarTextosHero(
+    restaurar ? { titulo: "", subtitulo: "" } : { titulo: texto(formData, "titulo"), subtitulo: texto(formData, "subtitulo") },
+  );
   if (!resultado.ok) return { error: resultado.error };
   invalidarSitio();
-  return { ok: restaurar ? "Se restauró el título original." : "Título publicado. Ya se ve en el inicio." };
+  return { ok: restaurar ? "Se restauraron los textos originales." : "Textos publicados. Ya se ven en el inicio." };
 }
 
 export async function restaurarImagenOriginal(_previo: EstadoImagen, formData: FormData): Promise<EstadoImagen> {

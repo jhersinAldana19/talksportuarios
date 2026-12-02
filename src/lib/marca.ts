@@ -9,10 +9,14 @@ export type MarcaSitio = {
   heroUrl: string;
   /** Título grande (h1) del inicio. Null = TITULO_HERO_OFICIAL. */
   heroTitulo: string | null;
+  /** Frase bajo el título del inicio. Null = SUBTITULO_HERO_OFICIAL. */
+  heroSubtitulo: string | null;
 };
 
 export const TITULO_HERO_OFICIAL = "Charlas para la comunidad marítimo-portuaria del Callao";
 export const MAX_TITULO_HERO = 120;
+export const SUBTITULO_HERO_OFICIAL = "Espacios para aprender, compartir y conectar";
+export const MAX_SUBTITULO_HERO = 200;
 
 /** Imágenes de la marca que se suben desde el panel. */
 export type CampoImagenMarca = "heroUrl" | "logoUrl" | "logoContrasteUrl";
@@ -40,6 +44,7 @@ export const MARCA_OFICIAL: MarcaSitio = {
   logoContrasteUrl: null,
   heroUrl: "/hero-puerto-2880.webp",
   heroTitulo: null,
+  heroSubtitulo: null,
 };
 
 export type RespaldoMarca = MarcaSitio;

@@ -3,8 +3,8 @@ import Link from "next/link";
 import { DestacadosCarrusel } from "@/components/DestacadosCarrusel";
 import { FranjaSecciones } from "@/components/FranjaSecciones";
 import { ETIQUETA_MODALIDAD, ETIQUETA_NIVEL, ETIQUETA_SERIE, etiquetaSerieEdicion, formatearFecha, miniaturaYoutube, partesFecha } from "@/lib/formato";
-import { TITULO_HERO_OFICIAL } from "@/lib/marca";
-import { SITIO, enlaceWhatsapp } from "@/lib/sitio";
+import { SUBTITULO_HERO_OFICIAL, TITULO_HERO_OFICIAL } from "@/lib/marca";
+import { enlaceWhatsapp } from "@/lib/sitio";
 import { Serie } from "@/generated/prisma/enums";
 import { obtenerMarca } from "@/services/configuracion";
 import { listarDestacadosInicio } from "@/services/destacados";
@@ -50,7 +50,9 @@ export default async function InicioPage() {
           <h1 className="max-w-xl text-3xl font-light leading-[1.17] text-claro sm:text-5xl">
             {marca.heroTitulo ?? TITULO_HERO_OFICIAL}
           </h1>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-claro/85 sm:mt-5 sm:text-base">{SITIO.lema}</p>
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-claro/85 sm:mt-5 sm:text-base">
+            {marca.heroSubtitulo ?? SUBTITULO_HERO_OFICIAL}
+          </p>
           <Link href="/talks" className="boton mt-6 self-start sm:mt-8">
             Ver últimos talks
           </Link>

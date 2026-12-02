@@ -275,6 +275,8 @@ model ConfiguracionSitio {
   heroUrl         String
   /// Título grande (h1) del inicio. Null = texto oficial.
   heroTitulo      String?
+  /// Frase bajo el título del inicio. Null = lema oficial.
+  heroSubtitulo   String?
   /// Copia JSON del estado anterior (deshacer un cambio).
   respaldoJson    String?  @db.Text
   updatedAt       DateTime @updatedAt
