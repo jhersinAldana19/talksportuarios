@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { BotonTema } from "@/components/BotonTema";
+import { Avatar } from "@/components/admin/Avatar";
 import { MenuPanelMovil } from "@/components/admin/MenuPanelMovil";
 import { PiePanel } from "@/components/admin/PiePanel";
 import { NavegacionPanel } from "@/components/admin/NavegacionPanel";
@@ -279,7 +280,12 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
           <p className="text-texto">
             Bienvenido, <span className="font-medium text-titulo">{nombreVisible}</span>
           </p>
-          <BotonTema />
+          <div className="flex items-center gap-3">
+            <BotonTema />
+            <Link href="/admin/configuracion/cuenta" aria-label="Mi cuenta" title="Mi cuenta" className="rounded-full">
+              <Avatar nombre={nombreVisible} fotoUrl={admin?.fotoUrl} tamaño="chico" />
+            </Link>
+          </div>
         </header>
         <div className="zona-contenido">
           <div className="marco-modulo">{children}</div>

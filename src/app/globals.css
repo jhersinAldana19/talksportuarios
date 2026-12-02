@@ -255,7 +255,6 @@ select {
 /* Excepción: login — inputs y botón a todo el ancho del panel. */
 .formulario-login {
   width: 100%;
-  max-width: 20rem;
   display: flex;
   flex-direction: column;
   align-items: stretch;

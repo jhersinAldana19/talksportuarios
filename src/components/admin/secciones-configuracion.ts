@@ -4,8 +4,8 @@ export const SECCIONES_CONFIGURACION = [
     id: "cuenta",
     href: "/admin/configuracion/cuenta",
     texto: "Mi cuenta",
-    descripcionCorta: "Perfil y contraseña",
-    descripcion: "Tu nombre, correo y contraseña de acceso al panel.",
+    descripcionCorta: "Perfil, foto y contraseña",
+    descripcion: "Tu foto de perfil, nombre, correo y contraseña de acceso al panel.",
   },
   {
     id: "marca",

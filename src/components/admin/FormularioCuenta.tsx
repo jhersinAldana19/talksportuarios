@@ -4,16 +4,19 @@ import { useActionState } from "react";
 import { guardarCuentaPropia } from "@/app/admin/acciones/cuenta";
 import { CampoContrasena } from "@/components/CampoContrasena";
 import { ayuda, campo, etiqueta, formularioCorto } from "@/components/clases-formulario";
+import { CampoImagen } from "@/components/admin/CampoImagen";
 import { FormularioPasos } from "@/components/admin/FormularioPasos";
 import type { EstadoFormulario } from "@/lib/formulario";
 
 export function FormularioCuenta({
   nombre,
   email,
+  fotoUrl,
   mensajeOk,
 }: {
   nombre: string;
   email: string;
+  fotoUrl: string | null;
   mensajeOk?: string;
 }) {
   const [estado, accion, pendiente] = useActionState(guardarCuentaPropia, {} as EstadoFormulario);
@@ -42,6 +45,13 @@ export function FormularioCuenta({
               titulo: "Identidad",
               contenido: (
                 <>
+                  <CampoImagen
+                    name="fotoUrl"
+                    titulo="Foto de perfil"
+                    valorInicial={fotoUrl}
+                    forma="foto"
+                    indicaciones="Opcional. Sin foto se muestran tus iniciales."
+                  />
                   <label>
                     <span className={etiqueta}>Nombre</span>
                     <input

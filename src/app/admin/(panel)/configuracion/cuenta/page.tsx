@@ -39,6 +39,7 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ ok?: string
       <FormularioCuenta
         nombre={admin.nombre}
         email={admin.email}
+        fotoUrl={admin.fotoUrl}
         mensajeOk={ok ? MENSAJES_OK[ok] : undefined}
       />
     </section>

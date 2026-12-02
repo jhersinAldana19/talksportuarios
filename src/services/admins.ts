@@ -1,5 +1,7 @@
 import { compare, hash } from "bcryptjs";
+import { imagenOpcional } from "@/lib/formulario";
 import { prisma } from "@/lib/prisma";
+import { limpiarImagenReemplazada } from "@/services/imagenes";
 
 const RONDAS_HASH = 12;
 
@@ -48,13 +50,16 @@ export type AdminResumen = {
   id: string;
   email: string;
   nombre: string;
+  fotoUrl: string | null;
 };
+
+const SELECCION_RESUMEN = { id: true, email: true, nombre: true, fotoUrl: true } as const;
 
 /** Cuentas del panel, de la más antigua a la más nueva. Sin la contraseña. */
 export async function listarAdmins(): Promise<AdminResumen[]> {
   return prisma.admin.findMany({
     orderBy: { createdAt: "asc" },
-    select: { id: true, email: true, nombre: true },
+    select: SELECCION_RESUMEN,
   });
 }
 
@@ -62,13 +67,62 @@ export async function listarAdmins(): Promise<AdminResumen[]> {
 export async function obtenerAdminPorId(id: string): Promise<AdminResumen | null> {
   return prisma.admin.findUnique({
     where: { id },
-    select: { id: true, email: true, nombre: true },
+    select: SELECCION_RESUMEN,
   });
+}
+
+function validarIdentidad(nombreBruto: string, emailBruto: string) {
+  const nombre = nombreBruto.trim();
+  const email = emailBruto.trim().toLowerCase();
+  if (!nombre) return { ok: false as const, error: "El nombre es obligatorio." };
+  if (nombre.length > 120) return { ok: false as const, error: "El nombre es demasiado largo." };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) {
+    return { ok: false as const, error: "El correo no es válido." };
+  }
+  return { ok: true as const, nombre, email };
+}
+
+/**
+ * Otro administrador edita a un usuario: nombre, correo, foto y, si la escribe, una contraseña
+ * nueva (sin pedir la actual: sirve para dar acceso a quien la olvidó).
+ */
+export async function actualizarAdmin(
+  id: string,
+  datos: { nombre: string; email: string; fotoUrl: string; password: string; confirmacion: string },
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const identidad = validarIdentidad(datos.nombre, datos.email);
+  if (!identidad.ok) return identidad;
+  const foto = imagenOpcional(datos.fotoUrl, "la foto");
+  if (!foto.ok) return foto;
+
+  const actual = await prisma.admin.findUnique({ where: { id }, select: { email: true, fotoUrl: true } });
+  if (!actual) return { ok: false, error: "No encontramos ese usuario." };
+  if (identidad.email !== actual.email) {
+    const ocupado = await prisma.admin.findUnique({ where: { email: identidad.email }, select: { id: true } });
+    if (ocupado) return { ok: false, error: "Ya hay una cuenta con ese correo." };
+  }
+
+  let passwordHash: string | undefined;
+  if (datos.password || datos.confirmacion) {
+    if (datos.password.length < 8) return { ok: false, error: "La contraseña nueva debe tener al menos 8 caracteres." };
+    if (datos.password.length > 200) return { ok: false, error: "La contraseña nueva es demasiado larga." };
+    if (datos.password !== datos.confirmacion) return { ok: false, error: "Las contraseñas no coinciden." };
+    passwordHash = await hash(datos.password, RONDAS_HASH);
+  }
+
+  await prisma.admin.update({
+    where: { id },
+    data: { nombre: identidad.nombre, email: identidad.email, fotoUrl: foto.url, ...(passwordHash ? { passwordHash } : {}) },
+  });
+  await limpiarImagenReemplazada(actual.fotoUrl, foto.url);
+  return { ok: true };
 }
 
 export type EntradaCuentaPropia = {
   nombre: string;
   email: string;
+  /** Ruta de la foto de perfil (vacía = avatar con iniciales). */
+  fotoUrl: string;
   /** Obligatoria solo si se cambia la contraseña. */
   contraseñaActual: string;
   contraseñaNueva: string;
@@ -83,17 +137,15 @@ export async function actualizarCuentaPropia(
   adminId: string,
   datos: EntradaCuentaPropia,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  const nombre = datos.nombre.trim();
-  const email = datos.email.trim().toLowerCase();
-  if (!nombre) return { ok: false, error: "El nombre es obligatorio." };
-  if (nombre.length > 120) return { ok: false, error: "El nombre es demasiado largo." };
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) {
-    return { ok: false, error: "El correo no es válido." };
-  }
+  const identidad = validarIdentidad(datos.nombre, datos.email);
+  if (!identidad.ok) return identidad;
+  const { nombre, email } = identidad;
+  const foto = imagenOpcional(datos.fotoUrl, "la foto");
+  if (!foto.ok) return foto;
 
   const actual = await prisma.admin.findUnique({
     where: { id: adminId },
-    select: { id: true, email: true, passwordHash: true },
+    select: { id: true, email: true, passwordHash: true, fotoUrl: true },
   });
   if (!actual) return { ok: false, error: "No se encontró tu cuenta." };
 
@@ -128,9 +180,11 @@ export async function actualizarCuentaPropia(
     data: {
       nombre,
       email,
+      fotoUrl: foto.url,
       ...(passwordHash ? { passwordHash } : {}),
     },
   });
+  await limpiarImagenReemplazada(actual.fotoUrl, foto.url);
   return { ok: true };
 }
 

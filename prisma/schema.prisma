@@ -254,6 +254,8 @@ model Admin {
   email        String   @unique
   nombre       String
   passwordHash String
+  /// Foto de perfil subida desde el panel. Null = avatar con iniciales.
+  fotoUrl      String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }

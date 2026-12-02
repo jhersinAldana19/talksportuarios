@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { FormularioUsuario } from "@/components/admin/FormularioUsuario";
-import { CeldaPrincipal } from "@/components/admin/CeldaLista";
+import { AccionEditar } from "@/components/admin/AccionTabla";
+import { Avatar } from "@/components/admin/Avatar";
 import { TablaPaginada } from "@/components/admin/TablaPaginada";
 import { SECCIONES_CONFIGURACION } from "@/components/admin/secciones-configuracion";
 import { exigirAdmin } from "@/lib/sesion";
@@ -11,21 +12,30 @@ export const metadata: Metadata = { title: "Acceso al panel" };
 
 const seccion = SECCIONES_CONFIGURACION.find((s) => s.id === "acceso")!;
 
-export default function PaginaAcceso() {
+export default function PaginaAcceso({ searchParams }: PageProps<"/admin/configuracion/acceso">) {
   return (
     <Suspense fallback={<p className="text-texto">Cargando acceso…</p>}>
-      <Contenido />
+      <Contenido searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function Contenido() {
-  const [sesion, admins] = await Promise.all([exigirAdmin(), listarAdmins()]);
+async function Contenido({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const [{ ok }, sesion, admins] = await Promise.all([searchParams, exigirAdmin(), listarAdmins()]);
 
   return (
     <section>
       <h2 className="text-lg font-semibold text-titulo">{seccion.texto}</h2>
       <p className="mt-2 max-w-prose text-texto/80">{seccion.descripcion}</p>
+      {ok === "editado" && (
+        <p
+          role="status"
+          className="alerta-admin mt-4"
+          style={{ color: "var(--titulo)", borderColor: "var(--color-marino)" }}
+        >
+          Usuario actualizado.
+        </p>
+      )}
 
       <h3 className="mt-10 text-base font-medium text-titulo">Nuevo administrador</h3>
       <FormularioUsuario />
@@ -39,14 +49,33 @@ async function Contenido() {
             <tr>
               <th>Nombre</th>
               <th>Correo</th>
+              <th className="num">
+                <span className="sr-only">Acciones</span>
+              </th>
             </tr>
           }
-          filas={admins.map((admin) => (
-            <tr key={admin.id}>
-              <CeldaPrincipal titulo={admin.nombre} detalle={admin.id === sesion.user.id ? "Tú" : undefined} />
-              <td>{admin.email}</td>
-            </tr>
-          ))}
+          filas={admins.map((admin) => {
+            const esYo = admin.id === sesion.user.id;
+            return (
+              <tr key={admin.id}>
+                <td>
+                  <div className="celda-principal">
+                    <Avatar nombre={admin.nombre} fotoUrl={admin.fotoUrl} tamaño="chico" />
+                    <div className="min-w-0">
+                      <span className="celda-lista-titulo">{admin.nombre}</span>
+                      {esYo && <span className="celda-lista-detalle">Tú</span>}
+                    </div>
+                  </div>
+                </td>
+                <td>{admin.email}</td>
+                <td className="num">
+                  <div className="tabla-acciones">
+                    <AccionEditar href={esYo ? "/admin/configuracion/cuenta" : `/admin/configuracion/acceso/${admin.id}`} />
+                  </div>
+                </td>
+              </tr>
+            );
+          })}
         />
       )}
     </section>
