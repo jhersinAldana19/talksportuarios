@@ -81,7 +81,7 @@ export function fechaMediodiaLima(valor: string): Date | null {
 }
 
 export const ETIQUETA_NIVEL: Record<NivelPartner, string> = {
-  PARTNER_FUNDADOR: "Partner fundador",
+  PARTNER_FUNDADOR: "Sponsor",
   PARTNER: "Partner",
   ALIADO: "Aliado",
 };
