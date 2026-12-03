@@ -379,7 +379,7 @@ function LogoPartner({
   nivel: keyof typeof ETIQUETA_NIVEL;
   copia?: boolean;
 }) {
-  const etiqueta = nivel === "PARTNER_FUNDADOR" ? null : ETIQUETA_NIVEL[nivel];
+  const etiqueta = ETIQUETA_NIVEL[nivel];
   return (
     <span className="block text-center">
       <img src={src} alt={copia ? "" : nombre} />
