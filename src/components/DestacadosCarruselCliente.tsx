@@ -81,26 +81,19 @@ export function DestacadosCarruselCliente({ slides }: { slides: DestacadoSlide[]
           background: var(--color-claro);
           padding: 12% 16%;
         }
-        .destacados-capa {
-          position: absolute;
-          left: 0;
-          right: 0;
-          bottom: 0;
+        .destacados-pie {
           display: flex;
           flex-direction: column;
           align-items: flex-start;
-          gap: 0.85rem;
-          padding: 1.15rem 1.15rem 1.25rem;
-          background: rgb(8 9 29 / 0.72);
-          color: var(--color-claro);
+          gap: 0.65rem;
+          margin-top: 0.75rem;
         }
         .destacados-titulo {
           margin: 0;
-          max-width: 36rem;
-          font-size: 1.15rem;
+          font-size: 1rem;
           font-weight: 500;
           line-height: 1.3;
-          letter-spacing: -0.02em;
+          color: var(--titulo);
         }
         .destacados-etiqueta {
           font-size: 0.8rem;
@@ -156,8 +149,7 @@ export function DestacadosCarruselCliente({ slides }: { slides: DestacadoSlide[]
           outline-offset: 2px;
         }
         @media (min-width: 640px) {
-          .destacados-capa { padding: 1.35rem 1.5rem 1.5rem; }
-          .destacados-titulo { font-size: 1.35rem; }
+          .destacados-titulo { font-size: 1.05rem; }
         }
       `}</style>
 
@@ -194,22 +186,22 @@ export function DestacadosCarruselCliente({ slides }: { slides: DestacadoSlide[]
                   style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
                 />
               )}
-              <div className="destacados-capa">
-                {slide.patrocinado && <span className="destacados-etiqueta">Patrocinado</span>}
-                <p className="destacados-titulo">{slide.titulo}</p>
-                {slide.externo ? (
-                  <a href={slide.href} target="_blank" rel="noopener" className="boton">
-                    {slide.cta}
-                  </a>
-                ) : (
-                  <Link href={slide.href} className="boton">
-                    {slide.cta}
-                  </Link>
-                )}
-              </div>
             </div>
           );
         })}
+      </div>
+      <div className="destacados-pie">
+        {actual.patrocinado && <span className="destacados-etiqueta">Patrocinado</span>}
+        <p className="destacados-titulo">{actual.titulo}</p>
+        {actual.externo ? (
+          <a href={actual.href} target="_blank" rel="noopener" className="boton">
+            {actual.cta}
+          </a>
+        ) : (
+          <Link href={actual.href} className="boton">
+            {actual.cta}
+          </Link>
+        )}
       </div>
 
       {slides.length > 1 && (
