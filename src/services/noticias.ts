@@ -3,7 +3,7 @@ import { Estado } from "@/generated/prisma/enums";
 import { fechaMediodiaLima } from "@/lib/formato";
 import { prisma } from "@/lib/prisma";
 import { slugify, slugValido } from "@/lib/slug";
-import { borrarImagenSubida } from "@/services/imagenes";
+import { borrarImagenSiQuedaLibre } from "@/services/imagenes";
 import type { Resultado } from "@/services/talks";
 
 const incluirImagenes = { imagenes: { orderBy: { orden: "asc" as const } } };
@@ -178,7 +178,7 @@ export async function actualizarNoticia(id: string, entrada: EntradaNoticia): Pr
       imagenes: { deleteMany: {}, create: datosImagenes(imagenes) },
     },
   });
-  await Promise.all(sobrantes.map((img) => borrarImagenSubida(img.url)));
+  await Promise.all(sobrantes.map((img) => borrarImagenSiQuedaLibre(img.url)));
   updateTag("noticias");
   updateTag(`noticia:${resto.slug}`);
   if (actual.slug !== resto.slug) updateTag(`noticia:${actual.slug}`);
@@ -207,7 +207,7 @@ export async function eliminarNoticia(id: string): Promise<Resultado<{ id: strin
   const actual = await prisma.noticia.findUnique({ where: { id }, include: incluirImagenes });
   if (!actual) return { ok: false, error: "Esa nota ya no existe." };
   await prisma.noticia.delete({ where: { id } });
-  await Promise.all(actual.imagenes.map((img) => borrarImagenSubida(img.url)));
+  await Promise.all(actual.imagenes.map((img) => borrarImagenSiQuedaLibre(img.url)));
   updateTag("noticias");
   updateTag(`noticia:${actual.slug}`);
   return { ok: true, datos: { id } };

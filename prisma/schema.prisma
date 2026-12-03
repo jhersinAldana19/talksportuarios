@@ -138,6 +138,7 @@ model Noticia {
   estado           Estado          @default(BORRADOR)
   patrocinado      Boolean         @default(false)
   imagenes         NoticiaImagen[]
+  slides           SlideCarrusel[]
   createdAt        DateTime        @default(now())
   updatedAt        DateTime        @updatedAt
 
@@ -154,6 +155,23 @@ model NoticiaImagen {
   esPortada Boolean @default(false)
 
   @@index([noticiaId, orden])
+}
+
+/// Imagen de la franja de Noticias. Se carga desde el panel, aparte de las fotos de la nota.
+model SlideCarrusel {
+  id        String   @id @default(cuid())
+  imagenUrl String
+  /// Si está vacío y hay nota, el público usa el título de la nota.
+  titulo    String?
+  orden     Int      @default(0)
+  activo    Boolean  @default(true)
+  noticia   Noticia? @relation(fields: [noticiaId], references: [id], onDelete: SetNull)
+  noticiaId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([activo, orden])
+  @@index([noticiaId])
 }
 
 model Partner {

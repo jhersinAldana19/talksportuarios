@@ -112,6 +112,18 @@ export async function borrarImagenSubida(url: string | null | undefined) {
   if (id) await borrarImagenes([id]);
 }
 
+/** Borra el archivo solo si ninguna nota, diapositiva ni destacado sigue usándolo. */
+export async function borrarImagenSiQuedaLibre(url: string | null | undefined) {
+  const id = idImagenDeUrl(url);
+  if (!id || !url) return;
+  const [enNotas, enCarrusel, enDestacados] = await Promise.all([
+    prisma.noticiaImagen.count({ where: { url } }),
+    prisma.slideCarrusel.count({ where: { imagenUrl: url } }),
+    prisma.destacado.count({ where: { imagenUrl: url } }),
+  ]);
+  if (enNotas + enCarrusel + enDestacados === 0) await borrarImagenes([id]);
+}
+
 /** Tras guardar una ficha: si la imagen cambió, se borra la anterior subida al panel. */
 export async function limpiarImagenReemplazada(anterior: string | null | undefined, nueva: string | null | undefined) {
   if (anterior && anterior !== nueva) await borrarImagenSubida(anterior);

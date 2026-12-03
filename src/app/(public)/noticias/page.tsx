@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CarruselNoticias } from "@/components/CarruselNoticias";
 import { formatearFecha } from "@/lib/formato";
-import { extractoDe, listarNoticiasPublicadas, portadaDe } from "@/services/noticias";
+import { listarCarruselPublico } from "@/services/carrusel";
+import { listarNoticiasPublicadas, portadaDe } from "@/services/noticias";
 
 export const metadata: Metadata = {
   title: "Noticias",
@@ -12,44 +14,105 @@ export const metadata: Metadata = {
 };
 
 export default async function PaginaNoticias() {
-  const noticias = await listarNoticiasPublicadas();
+  const [slides, noticias] = await Promise.all([listarCarruselPublico(), listarNoticiasPublicadas()]);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
-      <h1 className="text-3xl font-light text-titulo sm:text-4xl">Noticias</h1>
-      <p className="mt-3 max-w-2xl text-base text-texto">
-        Lo que ocurre en la comunidad: visitas, encuentros y el sector marítimo-portuario.
-      </p>
-
-      {noticias.length === 0 ? (
-        <p className="mt-10 text-texto/70">Todavía no hay notas publicadas.</p>
-      ) : (
-        <ul className="mt-8 border-t border-borde">
-          {noticias.map((noticia) => {
-            const portada = portadaDe(noticia.imagenes);
-            return (
-              <li key={noticia.id} className="border-b border-borde">
-                <Link href={`/noticias/${noticia.slug}`} className="flex gap-4 py-5 sm:gap-6">
-                  {portada ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={portada} alt="" className="h-20 w-28 shrink-0 rounded-[3px] object-cover sm:h-24 sm:w-36" />
-                  ) : null}
-                  <span className="min-w-0">
-                    <time dateTime={noticia.fechaPublicacion.toISOString()} className="text-sm text-texto/70">
+    <>
+      <CarruselNoticias
+        noticias={slides.map((slide) => ({
+          id: slide.id,
+          href: slide.href,
+          titulo: slide.titulo,
+          fecha: "",
+          fechaIso: "",
+          portada: slide.imagenUrl,
+          patrocinado: false,
+        }))}
+      />
+      <div className="noticias-zona">
+        <style>{`
+          .noticias-zona {
+            box-sizing: border-box;
+            width: min(72rem, 100%);
+            margin: 0 auto;
+            padding: 1.75rem 1rem 2.5rem;
+          }
+          .noticias-cuadros {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            align-items: flex-start;
+            gap: 1.5rem 1.25rem;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+          }
+          .noticias-cuadros li {
+            flex: 0 0 16rem;
+            width: 16rem;
+          }
+          .noticias-cuadros a { color: inherit; text-decoration: none; }
+          .noticias-cuadros img,
+          .noticias-hueco {
+            display: block;
+            width: 16rem;
+            height: 16rem;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 3px;
+            background: var(--fondo);
+          }
+          .noticias-cuadros time {
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 0.8125rem;
+            line-height: 1.3;
+            color: color-mix(in srgb, var(--texto) 65%, transparent);
+          }
+          .noticias-cuadros h2 {
+            margin: 0.25rem 0 0;
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.3;
+            color: var(--titulo);
+          }
+          .noticias-cuadros a:hover h2 { color: var(--color-magenta); }
+          .noticias-patrocinado {
+            display: block;
+            margin-top: 0.3rem;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--color-magenta);
+          }
+        `}</style>
+        {noticias.length === 0 ? (
+          <p className="text-texto/70">Todavía no hay notas publicadas.</p>
+        ) : (
+          <ul className="noticias-cuadros">
+            {noticias.map((noticia) => {
+              const portada = portadaDe(noticia.imagenes);
+              return (
+                <li key={noticia.id}>
+                  <Link href={`/noticias/${noticia.slug}`}>
+                    {portada ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={portada} alt="" />
+                    ) : (
+                      <span className="noticias-hueco" />
+                    )}
+                    <time dateTime={noticia.fechaPublicacion.toISOString()}>
                       {formatearFecha(noticia.fechaPublicacion)}
                     </time>
-                    <span className="mt-1 block text-lg font-medium text-titulo">{noticia.titulo}</span>
-                    <span className="mt-1 block text-sm text-texto/80">{extractoDe(noticia)}</span>
-                    {noticia.patrocinado ? (
-                      <span className="mt-2 block text-sm text-magenta">Contenido patrocinado</span>
-                    ) : null}
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </div>
+                    <h2>{noticia.titulo}</h2>
+                    {noticia.patrocinado ? <span className="noticias-patrocinado">Contenido patrocinado</span> : null}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+    </>
   );
 }

@@ -8,7 +8,7 @@ import { obtenerContacto, obtenerMarca } from "@/services/configuracion";
 import { Serie } from "@/generated/prisma/enums";
 import { listarDestacadosInicio } from "@/services/destacados";
 import { listarProximosEventos, type EventoConRelaciones } from "@/services/eventos";
-import { extractoDe, listarNoticiasRecientes, portadaDe } from "@/services/noticias";
+import { listarNoticiasRecientes, portadaDe } from "@/services/noticias";
 import { listarPartnersActivos } from "@/services/partners";
 import { listarTalksPublicados } from "@/services/talks";
 
@@ -63,40 +63,132 @@ export default async function InicioPage() {
 
       <FranjaSecciones />
 
-      {noticias.length > 0 ? (
-        <section className="mx-auto max-w-6xl px-4 pt-8 sm:pt-12">
+      <section className="inicio-noticias-zona" aria-labelledby="inicio-noticias-titulo">
+          <style>{`
+            .inicio-noticias-zona {
+              box-sizing: border-box;
+              width: min(72rem, 100%);
+              margin: 2rem auto 0;
+              padding: 0 1rem;
+            }
+            .inicio-noticias-fila {
+              display: grid;
+              gap: 1.5rem 1.5rem;
+              align-items: start;
+            }
+            @media (min-width: 1024px) {
+              .inicio-noticias-fila { grid-template-columns: minmax(0, 1fr) 18rem; }
+            }
+            .inicio-noticias-lado { min-width: 0; }
+            .inicio-noticias {
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: flex-start;
+              align-items: flex-start;
+              gap: 1.5rem 1.25rem;
+              margin: 1rem 0 0;
+              padding: 0;
+              list-style: none;
+            }
+            .inicio-noticias li { flex: 0 0 16rem; width: 16rem; }
+            .inicio-noticias a { color: inherit; text-decoration: none; }
+            .inicio-noticias img {
+              display: block;
+              width: 16rem;
+              height: 16rem;
+              object-fit: cover;
+              object-position: center;
+              border-radius: 3px;
+            }
+            .inicio-noticias time {
+              display: block;
+              margin-top: 0.5rem;
+              font-size: 0.8125rem;
+              line-height: 1.3;
+              color: color-mix(in srgb, var(--texto) 65%, transparent);
+            }
+            .inicio-noticias h3 {
+              margin: 0.25rem 0 0;
+              font-size: 1rem;
+              font-weight: 500;
+              line-height: 1.3;
+              color: var(--titulo);
+            }
+            .inicio-noticias a:hover h3 { color: var(--color-magenta); }
+          `}</style>
+          <div className="inicio-noticias-fila">
+          <div className="inicio-noticias-lado">
+          {noticias.length > 0 ? (
+          <>
           <div className="flex items-baseline justify-between gap-4">
-            <h2 className="text-2xl font-light text-titulo">Noticias</h2>
+            <h2 id="inicio-noticias-titulo" className="text-2xl font-light text-titulo">
+              Noticias
+            </h2>
             <Link href="/noticias" className="text-sm font-semibold text-magenta hover:text-magenta-oscuro">
               Ver todas
             </Link>
           </div>
-          <ul className="mt-4 border-t border-borde">
+          <ul className="inicio-noticias">
             {noticias.map((noticia) => {
               const portada = portadaDe(noticia.imagenes);
               return (
-                <li key={noticia.id} className="border-b border-borde">
-                  <Link href={`/noticias/${noticia.slug}`} className="flex gap-4 py-4">
+                <li key={noticia.id}>
+                  <Link href={`/noticias/${noticia.slug}`}>
                     {portada ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={portada} alt="" className="h-20 w-28 shrink-0 rounded-[3px] object-cover sm:h-24 sm:w-36" />
+                      <img src={portada} alt="" />
                     ) : null}
-                    <span className="min-w-0">
-                      <time dateTime={noticia.fechaPublicacion.toISOString()} className="text-sm text-texto/70">
-                        {formatearFecha(noticia.fechaPublicacion)}
-                      </time>
-                      <span className="mt-1 block font-medium text-titulo">{noticia.titulo}</span>
-                      <span className="mt-1 block text-sm text-texto/80">{extractoDe(noticia)}</span>
-                    </span>
+                    <time dateTime={noticia.fechaPublicacion.toISOString()}>
+                      {formatearFecha(noticia.fechaPublicacion)}
+                    </time>
+                    <h3>{noticia.titulo}</h3>
                   </Link>
                 </li>
               );
             })}
           </ul>
+          </>
+          ) : (
+          <h2 id="inicio-noticias-titulo" className="sr-only">Próximos eventos</h2>
+          )}
+          </div>
+          <div className="inicio-noticias-lado">
+            <h2 className="text-2xl font-light text-titulo">Próximos eventos</h2>
+            {eventos.length > 0 ? (
+              <div className="mt-4 space-y-4">
+                {eventos.map((evento) => (
+                  <EventoAgenda key={evento.id} evento={evento} />
+                ))}
+              </div>
+            ) : (
+              <p className="mt-4 text-texto/70">Pronto anunciaremos el próximo evento.</p>
+            )}
+            <Link href="/eventos" className="enlace mt-6">
+              Todos los eventos
+            </Link>
+          </div>
+          </div>
         </section>
-      ) : null}
 
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-8 sm:py-12 lg:grid-cols-[minmax(0,1.45fr)_minmax(16rem,0.8fr)] lg:items-start">
+      <section className="inicio-talks-zona">
+        <style>{`
+          .inicio-talks-zona {
+            box-sizing: border-box;
+            width: min(72rem, 100%);
+            margin: 2.5rem auto 0;
+            padding: 0 1rem 2.5rem;
+          }
+          .inicio-talks-fila {
+            display: grid;
+            gap: 2.5rem 2rem;
+            align-items: start;
+          }
+          @media (min-width: 1024px) {
+            .inicio-talks-fila { grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr); }
+            .inicio-talks-fila > :only-child { grid-column: 1 / -1; }
+          }
+        `}</style>
+        <div className="inicio-talks-fila">
         <div>
           <div className="flex items-baseline justify-between gap-4">
             <h2 className="text-2xl font-light text-titulo">Últimos Talks</h2>
@@ -145,23 +237,8 @@ export default async function InicioPage() {
             ))}
           </ul>
 
-          <DestacadosCarrusel slides={destacados} />
         </div>
-
-        <div>
-          <h2 className="text-2xl font-light text-titulo">Próximos eventos</h2>
-          {eventos.length > 0 ? (
-            <div className="mt-4 space-y-4">
-              {eventos.map((evento) => (
-                <EventoAgenda key={evento.id} evento={evento} />
-              ))}
-            </div>
-          ) : (
-            <p className="mt-4 text-texto/70">Pronto anunciaremos el próximo evento.</p>
-          )}
-          <Link href="/eventos" className="enlace mt-6">
-            Todos los eventos
-          </Link>
+        <DestacadosCarrusel slides={destacados} />
         </div>
       </section>
 

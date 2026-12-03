@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { guardarNoticia } from "@/app/admin/acciones/noticias";
 import { alerta, ayuda, campo, campoFecha, etiqueta, enviar } from "@/components/admin/clases";
@@ -115,7 +116,11 @@ export function FormularioNoticia({ noticia }: { noticia: ValoresNoticia }) {
       <section className="noticia-seccion">
         <h2>Fotos</h2>
         <p className={ayuda}>
-          La portada es la foto que se ve en el inicio y en el listado. Si no eliges una, queda la primera.
+          La portada es la foto de la nota. Si no eliges una, queda la primera. El hero de Noticias usa otras imágenes, las del{" "}
+          <Link href="/admin/noticias/carrusel" className="font-medium text-magenta">
+            hero
+          </Link>
+          .
         </p>
         {noticia.imagenes.length > 0 ? (
           <div className="noticia-fotos" style={{ marginTop: "0.9rem" }}>

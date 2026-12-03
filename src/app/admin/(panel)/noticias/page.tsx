@@ -29,9 +29,14 @@ async function Listado({ searchParams }: { searchParams: Promise<{ error?: strin
         titulo="Noticias"
         descripcion={`${noticias.length} en total, incluidos los borradores.`}
         accion={
-          <Link href="/admin/noticias/nueva" className="boton">
-            Nueva nota
-          </Link>
+          <span className="flex flex-wrap gap-2">
+            <Link href="/admin/noticias/carrusel" className="boton-borde" style={{ textDecoration: "none" }}>
+              Hero
+            </Link>
+            <Link href="/admin/noticias/nueva" className="boton">
+              Nueva nota
+            </Link>
+          </span>
         }
       />
 

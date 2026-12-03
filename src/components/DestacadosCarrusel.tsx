@@ -6,7 +6,7 @@ export function DestacadosCarrusel({ slides }: { slides: DestacadoSlide[] }) {
   if (slides.length === 0) return null;
 
   return (
-    <section className="mt-10" aria-labelledby="destacados-titulo">
+    <section aria-labelledby="destacados-titulo">
       <h2 id="destacados-titulo" className="text-2xl font-light text-titulo">
         Destacados
       </h2>
