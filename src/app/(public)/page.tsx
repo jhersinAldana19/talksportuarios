@@ -299,14 +299,6 @@ function CintaLogos({ logos }: { logos: LogoCinta[] }) {
           width: 100%;
           margin: 0 auto;
           object-fit: contain;
-          filter: grayscale(1);
-          opacity: 0.72;
-          transition: filter 0.2s ease, opacity 0.2s ease;
-        }
-        .cinta-aliados-pista a:hover img,
-        .cinta-aliados-pista a:focus-visible img {
-          filter: none;
-          opacity: 1;
         }
         .cinta-aliados-pista a:focus-visible { outline: 2px solid var(--color-magenta); outline-offset: 4px; }
         @keyframes cinta-aliados {
