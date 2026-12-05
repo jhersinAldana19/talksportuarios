@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { EsqueletoLista } from "@/components/admin/EsqueletoAdmin";
 import { FormularioUsuario } from "@/components/admin/FormularioUsuario";
 import { AccionEditar } from "@/components/admin/AccionTabla";
 import { Avatar } from "@/components/admin/Avatar";
@@ -14,7 +15,7 @@ const seccion = SECCIONES_CONFIGURACION.find((s) => s.id === "acceso")!;
 
 export default function PaginaAcceso({ searchParams }: PageProps<"/admin/configuracion/acceso">) {
   return (
-    <Suspense fallback={<p className="text-texto">Cargando acceso…</p>}>
+    <Suspense fallback={<EsqueletoLista />}>
       <Contenido searchParams={searchParams} />
     </Suspense>
   );

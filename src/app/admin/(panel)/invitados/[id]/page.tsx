@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { EsqueletoFormulario } from "@/components/admin/EsqueletoAdmin";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { FormularioInvitado, type ValoresInvitado } from "@/components/admin/FormularioInvitado";
 import { obtenerInvitadoAdmin } from "@/services/invitados";
@@ -9,7 +10,7 @@ export const metadata: Metadata = { title: "Editar invitado" };
 
 export default function PaginaEditarInvitado({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<p className="text-texto">Cargando invitado…</p>}>
+    <Suspense fallback={<EsqueletoFormulario />}>
       <Editar params={params} />
     </Suspense>
   );

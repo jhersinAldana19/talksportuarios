@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { EsqueletoFormulario } from "@/components/admin/EsqueletoAdmin";
 import { connection } from "next/server";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { FormularioEvento } from "@/components/admin/FormularioEvento";
@@ -11,7 +12,7 @@ export const metadata: Metadata = { title: "Nuevo evento" };
 
 export default function PaginaNuevoEvento() {
   return (
-    <Suspense fallback={<p className="text-texto">Cargando formulario…</p>}>
+    <Suspense fallback={<EsqueletoFormulario />}>
       <Nuevo />
     </Suspense>
   );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { EsqueletoFormulario } from "@/components/admin/EsqueletoAdmin";
 import { FormularioContactoSitio } from "@/components/admin/FormularioContactoSitio";
 import { SECCIONES_CONFIGURACION } from "@/components/admin/secciones-configuracion";
 import { obtenerContactoAdmin } from "@/services/configuracion";
@@ -14,7 +15,7 @@ export default function PaginaContactoSitio({
   searchParams: Promise<{ ok?: string }>;
 }) {
   return (
-    <Suspense fallback={<p className="text-texto">Cargando contacto…</p>}>
+    <Suspense fallback={<EsqueletoFormulario />}>
       <Contenido searchParams={searchParams} />
     </Suspense>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { EsqueletoFormulario } from "@/components/admin/EsqueletoAdmin";
 import { connection } from "next/server";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { FormularioNoticia } from "@/components/admin/FormularioNoticia";
@@ -11,7 +12,7 @@ export const metadata: Metadata = { title: "Editar nota" };
 
 export default function PaginaEditarNota({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<p className="text-texto">Cargando nota…</p>}>
+    <Suspense fallback={<EsqueletoFormulario />}>
       <Editar params={params} />
     </Suspense>
   );

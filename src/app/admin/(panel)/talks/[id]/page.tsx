@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { EsqueletoFormulario } from "@/components/admin/EsqueletoAdmin";
 import { connection } from "next/server";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { FormularioTalk, type ValoresTalk } from "@/components/admin/FormularioTalk";
@@ -12,7 +13,7 @@ export const metadata: Metadata = { title: "Editar Talk" };
 
 export default function PaginaEditarTalk({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<p className="text-texto">Cargando Talk…</p>}>
+    <Suspense fallback={<EsqueletoFormulario />}>
       <Editar params={params} />
     </Suspense>
   );

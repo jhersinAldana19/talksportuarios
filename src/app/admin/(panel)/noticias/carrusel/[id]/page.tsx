@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { EsqueletoFormulario } from "@/components/admin/EsqueletoAdmin";
 import { connection } from "next/server";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { FormularioCarrusel } from "@/components/admin/FormularioCarrusel";
@@ -10,7 +11,7 @@ export const metadata: Metadata = { title: "Editar imagen del carrusel" };
 
 export default function PaginaEditarSlide({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<p className="text-texto">Cargando imagen…</p>}>
+    <Suspense fallback={<EsqueletoFormulario />}>
       <Editar params={params} />
     </Suspense>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { EsqueletoLista } from "@/components/admin/EsqueletoAdmin";
 import { eliminarSlide } from "@/app/admin/acciones/carrusel";
 import { AccionEditar, AccionEliminar } from "@/components/admin/AccionTabla";
 import { CeldaPrincipal, EstadoLista } from "@/components/admin/CeldaLista";
@@ -21,7 +22,7 @@ export default function PaginaCarrusel({
   searchParams: Promise<{ error?: string; ok?: string }>;
 }) {
   return (
-    <Suspense fallback={<p className="text-texto">Cargando carrusel…</p>}>
+    <Suspense fallback={<EsqueletoLista />}>
       <Listado searchParams={searchParams} />
     </Suspense>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { EsqueletoInicio } from "@/components/admin/EsqueletoAdmin";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { GraficoVisitasTalks } from "@/components/admin/GraficoVisitasTalks";
 import {
@@ -20,7 +21,7 @@ export const metadata: Metadata = { title: "Panel" };
 
 export default function PaginaInicio() {
   return (
-    <Suspense fallback={<p className="text-texto">Cargando…</p>}>
+    <Suspense fallback={<EsqueletoInicio />}>
       <Inicio />
     </Suspense>
   );

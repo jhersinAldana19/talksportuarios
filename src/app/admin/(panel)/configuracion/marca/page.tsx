@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { EsqueletoFormulario } from "@/components/admin/EsqueletoAdmin";
 import { FormularioMarca } from "@/components/admin/FormularioMarca";
 import { SECCIONES_CONFIGURACION } from "@/components/admin/secciones-configuracion";
 import { TarjetaImagenMarca } from "@/components/admin/TarjetaImagenMarca";
@@ -24,7 +25,7 @@ export default function PaginaMarca({
   searchParams: Promise<{ ok?: string; error?: string }>;
 }) {
   return (
-    <Suspense fallback={<p className="text-texto">Cargando marca…</p>}>
+    <Suspense fallback={<EsqueletoFormulario />}>
       <Contenido searchParams={searchParams} />
     </Suspense>
   );

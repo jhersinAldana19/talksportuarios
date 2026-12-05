@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { EsqueletoLista } from "@/components/admin/EsqueletoAdmin";
 import { eliminarConsulta, marcarConsulta } from "@/app/admin/acciones/consultas";
+import { EstadoLista } from "@/components/admin/CeldaLista";
 import { EliminarConsulta } from "@/components/admin/EliminarConsulta";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { alerta } from "@/components/admin/clases";
@@ -22,7 +25,19 @@ function filtroDe(valor: string | undefined): Filtro {
   return "pendientes";
 }
 
-export default async function PaginaConsultas({
+export default function PaginaConsultas({
+  searchParams,
+}: {
+  searchParams: Promise<{ estado?: string; error?: string }>;
+}) {
+  return (
+    <Suspense fallback={<EsqueletoLista />}>
+      <Listado searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function Listado({
   searchParams,
 }: {
   searchParams: Promise<{ estado?: string; error?: string }>;
@@ -130,9 +145,9 @@ export default async function PaginaConsultas({
                     </h2>
                     <p className="consulta-meta">{meta}</p>
                   </div>
-                  <span className={`estado-lista ${atendida ? "es-activo" : "es-atencion"}`}>
+                  <EstadoLista tono={atendida ? "activo" : "espera"}>
                     {atendida ? "Atendida" : "Pendiente"}
-                  </span>
+                  </EstadoLista>
                 </div>
                 <p className="consulta-mensaje">{consulta.mensaje}</p>
                 <div className="consulta-pie">

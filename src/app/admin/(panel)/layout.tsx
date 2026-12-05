@@ -31,7 +31,8 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
   return (
     <div className="marco-panel">
       <style>{`
-        .marco-panel { min-height: 100dvh; background: var(--fondo); }
+        .marco-panel { min-height: 100dvh; background: #f7f7fc; }
+        .dark .marco-panel { background: var(--fondo); }
         .barra-panel { background: var(--color-marino); color: var(--color-claro); }
         .barra-escritorio { display: none; }
         .barra-panel-cabecera {
@@ -94,13 +95,13 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
         }
         .tabla-panel th {
           text-align: left;
-          font-size: 0.6875rem;
-          font-weight: 500;
-          letter-spacing: 0.06em;
-          text-transform: uppercase;
-          color: #656565;
-          background: transparent;
-          padding: 0.85rem 1rem 0.7rem;
+          font-size: 0.8125rem;
+          font-weight: 600;
+          letter-spacing: 0;
+          text-transform: none;
+          color: #1a1a1a;
+          background: #f7f7f9;
+          padding: 0.7rem 1rem;
           border-bottom: 1px solid #e4e4e4;
         }
         .tabla-panel td {
@@ -189,7 +190,10 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
         .tarjeta-lista-acciones { margin-top: 0.15rem; }
         .dark .tabla-panel th,
         .dark .tabla-panel td { border-bottom-color: rgb(254 253 253 / 0.1); }
-        .dark .tabla-panel th { color: rgb(254 253 253 / 0.55); }
+        .dark .tabla-panel th {
+          color: #fefdfd;
+          background: rgb(254 253 253 / 0.1);
+        }
         .dark .tabla-panel tbody tr:hover td { background: rgb(254 253 253 / 0.04); }
         .tabla-panel tr:last-child td { border-bottom: 0; }
         .tabla-panel th.num, .tabla-panel td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -242,15 +246,30 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
           flex: none;
         }
         .estado-lista.es-activo {
-          background: color-mix(in srgb, var(--brand-primario) 9%, #ffffff);
-          color: var(--titulo);
+          background: #e8f6ee;
+          color: #1b7f4e;
+        }
+        .estado-lista.es-espera {
+          background: #fff6d8;
+          color: #8a5a00;
         }
         .estado-lista.es-atencion {
           background: #fff0f5;
           color: var(--color-magenta);
         }
-        .dark .estado-lista { background: rgb(254 253 253 / 0.06); }
-        .dark .estado-lista.es-atencion { background: color-mix(in srgb, var(--color-magenta) 16%, transparent); }
+        .dark .estado-lista { background: rgb(254 253 253 / 0.06); color: rgb(254 253 253 / 0.62); }
+        .dark .estado-lista.es-activo {
+          background: rgb(46 160 98 / 0.18);
+          color: #8ed4ae;
+        }
+        .dark .estado-lista.es-espera {
+          background: rgb(214 168 40 / 0.18);
+          color: #f0d078;
+        }
+        .dark .estado-lista.es-atencion {
+          background: color-mix(in srgb, var(--color-magenta) 16%, transparent);
+          color: var(--color-magenta);
+        }
         .tabla-acciones { display: flex; justify-content: flex-end; align-items: center; gap: 0.1rem; }
         .tabla-acciones form { display: flex; }
         .accion-tabla {

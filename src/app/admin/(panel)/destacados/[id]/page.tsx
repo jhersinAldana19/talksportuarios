@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { EsqueletoCampos } from "@/components/admin/EsqueletoAdmin";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { FormularioDestacado } from "@/components/admin/FormularioDestacado";
 import { fechaISOLima } from "@/lib/formato";
@@ -16,7 +17,7 @@ export default function PaginaEditarDestacado({ params }: { params: Promise<{ id
         volver={{ href: "/admin/destacados", texto: "Destacados" }}
         descripcion="Los cambios se ven en el inicio al guardar."
       />
-      <Suspense fallback={<p className="mt-8 text-texto">Cargando formulario…</p>}>
+      <Suspense fallback={<EsqueletoCampos />}>
         <FormularioEditar params={params} />
       </Suspense>
     </div>

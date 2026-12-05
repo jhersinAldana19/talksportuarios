@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { EsqueletoCampos } from "@/components/admin/EsqueletoAdmin";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { FormularioDestacado } from "@/components/admin/FormularioDestacado";
 import { opcionesDestacadoFormulario } from "@/services/destacados";
@@ -14,7 +15,7 @@ export default function PaginaNuevoDestacado() {
         volver={{ href: "/admin/destacados", texto: "Destacados" }}
         descripcion="Se mostrará en el carrusel del inicio si está activo y dentro de la vigencia."
       />
-      <Suspense fallback={<p className="mt-8 text-texto">Cargando formulario…</p>}>
+      <Suspense fallback={<EsqueletoCampos />}>
         <FormularioNuevo />
       </Suspense>
     </div>

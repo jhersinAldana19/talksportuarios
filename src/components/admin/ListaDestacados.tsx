@@ -106,7 +106,7 @@ export function ListaDestacados({ iniciales }: { iniciales: FilaDestacadoAdmin[]
               <CeldaPrincipal titulo={fila.titulo} detalle={fila.tipoEtiqueta} imagen={fila.miniatura} imagenAncha />
               <td>{fila.vigencia}</td>
               <td>
-                <EstadoLista tono={fila.estadoAlerta ? "atencion" : fila.activo ? "activo" : "neutro"}>
+                <EstadoLista tono={fila.estado === "Vencido" ? "atencion" : fila.activo ? "activo" : "neutro"}>
                   {fila.estado}
                 </EstadoLista>
               </td>

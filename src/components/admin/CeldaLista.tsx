@@ -32,6 +32,6 @@ export function CeldaPrincipal({
   );
 }
 
-export function EstadoLista({ tono, children }: { tono: "activo" | "neutro" | "atencion"; children: ReactNode }) {
+export function EstadoLista({ tono, children }: { tono: "activo" | "neutro" | "espera" | "atencion"; children: ReactNode }) {
   return <span className={`estado-lista es-${tono}`}>{children}</span>;
 }

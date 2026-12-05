@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { EsqueletoTabla } from "@/components/admin/EsqueletoAdmin";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { ListaDestacados } from "@/components/admin/ListaDestacados";
 import { alerta } from "@/components/admin/clases";
@@ -26,7 +27,7 @@ export default function PaginaDestacados({ searchParams }: { searchParams: Promi
         (último Talk, próximo evento, Formación).
       </p>
 
-      <Suspense fallback={<p className="mt-8 text-texto">Cargando destacados…</p>}>
+      <Suspense fallback={<EsqueletoTabla />}>
         <Listado searchParams={searchParams} />
       </Suspense>
     </div>

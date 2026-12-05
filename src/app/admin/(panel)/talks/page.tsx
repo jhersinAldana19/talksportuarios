@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { EsqueletoLista } from "@/components/admin/EsqueletoAdmin";
 import { cambiarEstadoTalk, eliminarTalk } from "@/app/admin/actions";
 import { AccionEditar, AccionEliminar, AccionPublicar } from "@/components/admin/AccionTabla";
 import { CeldaPrincipal, EstadoLista } from "@/components/admin/CeldaLista";
@@ -15,7 +16,7 @@ export const metadata: Metadata = { title: "Talks" };
 
 export default function PaginaTalks({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   return (
-    <Suspense fallback={<p className="text-texto">Cargando Talks…</p>}>
+    <Suspense fallback={<EsqueletoLista />}>
       <Listado searchParams={searchParams} />
     </Suspense>
   );

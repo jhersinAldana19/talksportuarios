@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { EsqueletoFormulario } from "@/components/admin/EsqueletoAdmin";
 import { FormularioCuenta } from "@/components/admin/FormularioCuenta";
 import { SECCIONES_CONFIGURACION } from "@/components/admin/secciones-configuracion";
 import { exigirAdmin } from "@/lib/sesion";
@@ -20,7 +21,7 @@ export default function PaginaCuenta({
   searchParams: Promise<{ ok?: string }>;
 }) {
   return (
-    <Suspense fallback={<p className="text-texto">Cargando cuenta…</p>}>
+    <Suspense fallback={<EsqueletoFormulario />}>
       <Contenido searchParams={searchParams} />
     </Suspense>
   );

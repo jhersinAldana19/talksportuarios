@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { EsqueletoLista } from "@/components/admin/EsqueletoAdmin";
 import { eliminarInvitado } from "@/app/admin/acciones/invitados";
 import { AccionEditar, AccionEliminar } from "@/components/admin/AccionTabla";
 import { Avatar } from "@/components/admin/Avatar";
@@ -15,7 +16,7 @@ export const metadata: Metadata = { title: "Invitados" };
 
 export default function PaginaInvitados({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   return (
-    <Suspense fallback={<p className="text-texto">Cargando invitados…</p>}>
+    <Suspense fallback={<EsqueletoLista />}>
       <Listado searchParams={searchParams} />
     </Suspense>
   );
