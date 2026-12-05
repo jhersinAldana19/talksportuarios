@@ -60,21 +60,47 @@ export default async function InicioPage() {
 
       <FranjaSecciones />
 
-      <section className="inicio-noticias-zona" aria-labelledby="inicio-noticias-titulo">
+      <section className="inicio-marco">
           <style>{`
-            .inicio-noticias-zona {
+            .inicio-marco {
               box-sizing: border-box;
               width: min(72rem, 100%);
               margin: 2rem auto 0;
-              padding: 0 1rem;
+              padding: 0 1rem 2.5rem;
             }
-            .inicio-noticias-fila {
+            .inicio-marco-grid {
+              display: flex;
+              flex-direction: column;
+              gap: 2.5rem;
+            }
+            .inicio-marco-izq,
+            .inicio-marco-der { display: contents; }
+            .inicio-bloque-noticias { order: 1; }
+            .inicio-bloque-eventos { order: 2; }
+            .inicio-bloque-abajo { order: 3; }
+            .inicio-abajo {
               display: grid;
-              gap: 1.5rem 1.5rem;
+              gap: 2rem;
               align-items: start;
             }
             @media (min-width: 1024px) {
-              .inicio-noticias-fila { grid-template-columns: minmax(0, 1fr) 18rem; }
+              .inicio-marco-grid {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) 18rem;
+                gap: 0 1.5rem;
+                align-items: start;
+              }
+              .inicio-marco-izq,
+              .inicio-marco-der {
+                display: flex;
+                flex-direction: column;
+                gap: 2.5rem;
+                min-width: 0;
+              }
+              .inicio-bloque-noticias,
+              .inicio-bloque-eventos,
+              .inicio-bloque-abajo { order: 0; }
+              .inicio-abajo { grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr); }
             }
             .inicio-noticias-lado { min-width: 0; }
             .inicio-noticias {
@@ -113,8 +139,9 @@ export default async function InicioPage() {
             }
             .inicio-noticias a:hover h3 { color: var(--color-magenta); }
           `}</style>
-          <div className="inicio-noticias-fila">
-          <div className="inicio-noticias-lado">
+          <div className="inicio-marco-grid">
+          <div className="inicio-marco-izq">
+          <div className="inicio-noticias-lado inicio-bloque-noticias">
           {noticias.length > 0 ? (
           <>
           <div className="flex items-baseline justify-between gap-4">
@@ -149,44 +176,8 @@ export default async function InicioPage() {
           <h2 id="inicio-noticias-titulo" className="sr-only">Próximos eventos</h2>
           )}
           </div>
-          <div className="inicio-noticias-lado">
-            <h2 className="text-2xl font-light text-titulo">Próximos eventos</h2>
-            {eventos.length > 0 ? (
-              <div className="mt-4 space-y-4">
-                {eventos.map((evento) => (
-                  <EventoAgenda key={evento.id} evento={evento} />
-                ))}
-              </div>
-            ) : (
-              <p className="mt-4 text-texto/70">Pronto anunciaremos el próximo evento.</p>
-            )}
-            <Link href="/eventos" className="enlace mt-6">
-              Todos los eventos
-            </Link>
-          </div>
-          </div>
-        </section>
-
-      <section className="inicio-talks-zona">
-        <style>{`
-          .inicio-talks-zona {
-            box-sizing: border-box;
-            width: min(72rem, 100%);
-            margin: 2.5rem auto 0;
-            padding: 0 1rem 2.5rem;
-          }
-          .inicio-talks-fila {
-            display: grid;
-            gap: 2.5rem 2rem;
-            align-items: start;
-          }
-          @media (min-width: 1024px) {
-            .inicio-talks-fila { grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr); }
-            .inicio-talks-fila > :only-child { grid-column: 1 / -1; }
-          }
-        `}</style>
-        <div className="inicio-talks-fila">
-        <div>
+          <div className="inicio-bloque-abajo inicio-abajo">
+          <div>
           <div className="flex items-baseline justify-between gap-4">
             <h2 className="text-2xl font-light text-titulo">Últimos Talks</h2>
             <Link href="/talks" className="text-sm font-semibold text-magenta hover:text-magenta-oscuro">
@@ -234,10 +225,29 @@ export default async function InicioPage() {
             ))}
           </ul>
 
-        </div>
-        <DestacadosCarrusel slides={destacados} />
-        </div>
-      </section>
+          </div>
+          <DestacadosCarrusel slides={destacados} />
+          </div>
+          </div>
+          <div className="inicio-marco-der">
+          <div className="inicio-bloque-eventos">
+            <h2 className="text-2xl font-light text-titulo">Próximos eventos</h2>
+            {eventos.length > 0 ? (
+              <div className="mt-4 space-y-4">
+                {eventos.map((evento) => (
+                  <EventoAgenda key={evento.id} evento={evento} />
+                ))}
+              </div>
+            ) : (
+              <p className="mt-4 text-texto/70">Pronto anunciaremos el próximo evento.</p>
+            )}
+            <Link href="/eventos" className="enlace mt-6">
+              Todos los eventos
+            </Link>
+          </div>
+          </div>
+          </div>
+        </section>
 
       {logos.length > 0 && <CintaLogos logos={logos} />}
 
