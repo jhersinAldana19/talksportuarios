@@ -7,11 +7,19 @@ import { CeldaPrincipal, EstadoLista } from "@/components/admin/CeldaLista";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { TablaPaginada } from "@/components/admin/TablaPaginada";
 import { alerta } from "@/components/admin/clases";
+import { campo, etiqueta } from "@/components/clases-formulario";
+import { MAX_TITULO_HERO_NOTICIAS, TITULO_HERO_NOTICIAS } from "@/lib/marca";
+import { guardarTextoHeroNoticias } from "@/app/admin/acciones/configuracion";
 import { listarSlidesAdmin } from "@/services/carrusel";
+import { obtenerMarcaAdmin } from "@/services/configuracion";
 
 export const metadata: Metadata = { title: "Hero de Noticias" };
 
-export default function PaginaCarrusel({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+export default function PaginaCarrusel({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string; ok?: string }>;
+}) {
   return (
     <Suspense fallback={<p className="text-texto">Cargando carrusel…</p>}>
       <Listado searchParams={searchParams} />
@@ -19,8 +27,13 @@ export default function PaginaCarrusel({ searchParams }: { searchParams: Promise
   );
 }
 
-async function Listado({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
-  const [{ error }, slides] = await Promise.all([searchParams, listarSlidesAdmin()]);
+async function Listado({ searchParams }: { searchParams: Promise<{ error?: string; ok?: string }> }) {
+  const [{ error, ok }, slides, marca] = await Promise.all([
+    searchParams,
+    listarSlidesAdmin(),
+    obtenerMarcaAdmin(),
+  ]);
+  const tituloHero = marca.heroNoticiasTitulo ?? TITULO_HERO_NOTICIAS;
 
   return (
     <div>
@@ -35,8 +48,29 @@ async function Listado({ searchParams }: { searchParams: Promise<{ error?: strin
         }
       />
 
+      <form action={guardarTextoHeroNoticias} className="mt-6 max-w-xl border border-borde bg-superficie p-5">
+        <label className={etiqueta}>
+          Texto del hero
+          <input
+            name="titulo"
+            defaultValue={tituloHero}
+            maxLength={MAX_TITULO_HERO_NOTICIAS}
+            className={campo}
+          />
+          <span className="mt-1 block text-sm text-texto/70">
+            Se ve centrado sobre las fotos. Si lo dejas vacío y guardas, vuelve a «{TITULO_HERO_NOTICIAS}».
+          </span>
+        </label>
+        <button type="submit" className="boton mt-4">
+          Guardar texto
+        </button>
+        {ok === "titulo" ? (
+          <p className="mt-3 text-sm text-titulo">Texto publicado. Ya se ve en Noticias.</p>
+        ) : null}
+      </form>
+
       <p className="mt-6 max-w-3xl border border-borde bg-suave px-4 py-3 text-sm leading-relaxed text-texto">
-        Sube aquí las fotos del hero. En la página solo se ve la imagen, sin texto.
+        Sube aquí las fotos del hero. El texto de arriba va encima de todas.
       </p>
 
       {error ? (

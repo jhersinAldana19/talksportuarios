@@ -329,6 +329,8 @@ model ConfiguracionSitio {
   heroTitulo      String?
   /// Frase bajo el título del inicio. Null = lema oficial.
   heroSubtitulo   String?
+  /// Texto centrado sobre el hero de /noticias. Null = «Noticias».
+  heroNoticiasTitulo String?
   /// Copia JSON del estado anterior (deshacer un cambio).
   respaldoJson    String?  @db.Text
   /// Canal de YouTube. Lo usan la barra, el pie y los datos estructurados.

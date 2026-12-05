@@ -13,8 +13,8 @@ export type TarjetaNoticia = {
   patrocinado: boolean;
 };
 
-/** Hero de /noticias. Solo las imágenes cargadas en el panel para este carrusel. */
-export function CarruselNoticias({ noticias }: { noticias: TarjetaNoticia[] }) {
+/** Hero de /noticias. Imágenes del panel y un texto centrado, también editable. */
+export function CarruselNoticias({ noticias, titulo }: { noticias: TarjetaNoticia[]; titulo: string }) {
   const [indice, setIndice] = useState(0);
   const conFoto = noticias.filter((noticia) => noticia.portada);
   const actual = conFoto.length === 0 ? 0 : Math.min(indice, conFoto.length - 1);
@@ -63,6 +63,25 @@ export function CarruselNoticias({ noticias }: { noticias: TarjetaNoticia[] }) {
           pointer-events: none;
           z-index: 1;
         }
+        .hero-noticias-titulo {
+          position: absolute;
+          inset: 0;
+          z-index: 2;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin: 0;
+          padding: 0 2rem;
+          pointer-events: none;
+          text-align: center;
+          font-size: 1.75rem;
+          font-weight: 300;
+          line-height: 1.15;
+          color: var(--color-claro);
+        }
+        @media (min-width: 640px) {
+          .hero-noticias-titulo { font-size: 2.25rem; }
+        }
         .hero-noticias-puntos {
           position: absolute;
           right: 1rem;
@@ -99,6 +118,7 @@ export function CarruselNoticias({ noticias }: { noticias: TarjetaNoticia[] }) {
           );
         })}
         <div className="hero-noticias-velo" />
+        <h1 className="hero-noticias-titulo">{titulo}</h1>
         {conFoto.length > 1 ? (
           <div className="hero-noticias-puntos">
             {conFoto.map((noticia, i) => (

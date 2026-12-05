@@ -11,10 +11,14 @@ export type MarcaSitio = {
   heroTitulo: string | null;
   /** Frase bajo el título del inicio. Null = SUBTITULO_HERO_OFICIAL. */
   heroSubtitulo: string | null;
+  /** Texto centrado sobre el hero de /noticias. Null = TITULO_HERO_NOTICIAS. */
+  heroNoticiasTitulo: string | null;
 };
 
 export const TITULO_HERO_OFICIAL = "Charlas para la comunidad marítimo-portuaria del Callao";
 export const MAX_TITULO_HERO = 120;
+export const TITULO_HERO_NOTICIAS = "Noticias";
+export const MAX_TITULO_HERO_NOTICIAS = 40;
 export const SUBTITULO_HERO_OFICIAL = "Espacios para aprender, compartir y conectar";
 export const MAX_SUBTITULO_HERO = 200;
 
@@ -45,6 +49,7 @@ export const MARCA_OFICIAL: MarcaSitio = {
   heroUrl: "/hero-puerto-2880.webp",
   heroTitulo: null,
   heroSubtitulo: null,
+  heroNoticiasTitulo: null,
 };
 
 export type RespaldoMarca = MarcaSitio;

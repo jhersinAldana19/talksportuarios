@@ -4,7 +4,9 @@ import {
   MARCA_OFICIAL,
   MAX_SUBTITULO_HERO,
   MAX_TITULO_HERO,
+  MAX_TITULO_HERO_NOTICIAS,
   SUBTITULO_HERO_OFICIAL,
+  TITULO_HERO_NOTICIAS,
   TITULO_HERO_OFICIAL,
   type CampoImagenMarca,
   type MarcaSitio,
@@ -34,6 +36,7 @@ function aMarca(fila: {
   heroUrl: string;
   heroTitulo?: string | null;
   heroSubtitulo?: string | null;
+  heroNoticiasTitulo?: string | null;
 }): MarcaSitio {
   const marca: MarcaSitio = {
     colorPrimario: fila.colorPrimario,
@@ -44,6 +47,7 @@ function aMarca(fila: {
     heroUrl: fila.heroUrl,
     heroTitulo: fila.heroTitulo ?? null,
     heroSubtitulo: fila.heroSubtitulo ?? null,
+    heroNoticiasTitulo: fila.heroNoticiasTitulo ?? null,
   };
   const esAnterior =
     marca.colorPrimario.toLowerCase() === MARCA_ANTERIOR.colorPrimario &&
@@ -118,6 +122,12 @@ function validar(marca: MarcaSitio): string | null {
   if (marca.heroSubtitulo !== null && marca.heroSubtitulo.length > MAX_SUBTITULO_HERO) {
     return `La frase bajo el título no puede pasar de ${MAX_SUBTITULO_HERO} caracteres.`;
   }
+  if (marca.heroNoticiasTitulo !== null) {
+    if (marca.heroNoticiasTitulo.length < 2) return "El texto del hero de Noticias es demasiado corto.";
+    if (marca.heroNoticiasTitulo.length > MAX_TITULO_HERO_NOTICIAS) {
+      return `El texto del hero de Noticias no puede pasar de ${MAX_TITULO_HERO_NOTICIAS} caracteres.`;
+    }
+  }
   return null;
 }
 
@@ -185,6 +195,16 @@ export async function guardarTextosHero(entrada: {
     return { ok: false, error: "Los textos no cambiaron." };
   }
   return escribir({ ...actual, heroTitulo, heroSubtitulo });
+}
+
+/** Texto centrado sobre las fotos del hero de /noticias. Vacío o «Noticias» = el texto oficial. */
+export async function guardarTituloHeroNoticias(titulo: string): Promise<Resultado<{ id: string }>> {
+  const heroNoticiasTitulo = textoPropio(titulo, TITULO_HERO_NOTICIAS);
+  const actual = aMarca(await asegurarFila());
+  if (heroNoticiasTitulo === actual.heroNoticiasTitulo) {
+    return { ok: false, error: "El texto no cambió." };
+  }
+  return escribir({ ...actual, heroNoticiasTitulo });
 }
 
 /** Sube una imagen (hero o logo) y la publica en el sitio. */

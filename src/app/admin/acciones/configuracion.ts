@@ -10,6 +10,7 @@ import {
   deshacerMarca,
   guardarColores,
   guardarTextosHero,
+  guardarTituloHeroNoticias,
   restaurarImagenMarca,
   restaurarMarcaOficial,
   guardarContacto,
@@ -70,6 +71,16 @@ export async function guardarTextosInicio(_previo: EstadoImagen, formData: FormD
   if (!resultado.ok) return { error: resultado.error };
   invalidarSitio();
   return { ok: restaurar ? "Se restauraron los textos originales." : "Textos publicados. Ya se ven en el inicio." };
+}
+
+export async function guardarTextoHeroNoticias(formData: FormData) {
+  await exigirAdmin();
+  const resultado = await guardarTituloHeroNoticias(texto(formData, "titulo"));
+  if (!resultado.ok) {
+    redirect(`/admin/noticias/carrusel?error=${encodeURIComponent(resultado.error)}`);
+  }
+  invalidarSitio();
+  redirect("/admin/noticias/carrusel?ok=titulo");
 }
 
 export async function restaurarImagenOriginal(_previo: EstadoImagen, formData: FormData): Promise<EstadoImagen> {

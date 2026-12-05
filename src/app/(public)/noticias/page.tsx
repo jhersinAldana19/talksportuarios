@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CarruselNoticias } from "@/components/CarruselNoticias";
 import { formatearFecha } from "@/lib/formato";
+import { TITULO_HERO_NOTICIAS } from "@/lib/marca";
 import { listarCarruselPublico } from "@/services/carrusel";
+import { obtenerMarca } from "@/services/configuracion";
 import { listarNoticiasPublicadas, portadaDe } from "@/services/noticias";
 
 export const metadata: Metadata = {
@@ -14,11 +16,16 @@ export const metadata: Metadata = {
 };
 
 export default async function PaginaNoticias() {
-  const [slides, noticias] = await Promise.all([listarCarruselPublico(), listarNoticiasPublicadas()]);
+  const [slides, noticias, marca] = await Promise.all([
+    listarCarruselPublico(),
+    listarNoticiasPublicadas(),
+    obtenerMarca(),
+  ]);
 
   return (
     <>
       <CarruselNoticias
+        titulo={marca.heroNoticiasTitulo ?? TITULO_HERO_NOTICIAS}
         noticias={slides.map((slide) => ({
           id: slide.id,
           href: slide.href,
