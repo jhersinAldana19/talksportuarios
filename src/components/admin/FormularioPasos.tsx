@@ -63,33 +63,48 @@ export function FormularioPasos({
         .form-pasos {
           display: flex;
           flex-direction: column;
-          gap: 1rem;
-          margin-top: 1.5rem;
+          gap: 0.75rem;
+          margin-top: 1.35rem;
         }
         .form-seccion {
           background: #ffffff;
-          border: 1px solid #ddddef;
-          border-radius: 3px;
-          padding: 1.25rem 1.35rem 1.4rem;
+          border: 0;
+          border-radius: 0;
+          padding: 1.35rem 1.4rem 1.45rem;
         }
         .dark .form-seccion {
           background: var(--superficie);
-          border-color: rgb(254 253 253 / 0.12);
         }
         .form-seccion-titulo {
           margin: 0 0 1.15rem;
-          font-size: 1.375rem;
+          font-size: 1rem;
           line-height: 1.3;
           font-weight: 600;
           color: var(--titulo);
         }
-        .form-pasos-cuerpo { display: flex; flex-direction: column; gap: 1.15rem; }
+        .form-pasos-cuerpo { display: flex; flex-direction: column; gap: 1.25rem; }
         .fila-campos {
           display: grid;
           grid-template-columns: minmax(0, 1fr);
-          gap: 1.15rem 1.5rem;
+          gap: 1.25rem 1.25rem;
           align-items: start;
         }
+        .lista-opciones {
+          margin: 0.55rem 0 0;
+          max-height: 16rem;
+          overflow: auto;
+          padding: 0;
+          list-style: none;
+          background: #f1f1f8;
+          border-radius: 8px;
+        }
+        .dark .lista-opciones { background: rgb(254 253 253 / 0.06); }
+        .lista-opciones li {
+          padding: 0.7rem 0.85rem;
+          border-bottom: 1px solid #e4e4e4;
+        }
+        .dark .lista-opciones li { border-bottom-color: rgb(254 253 253 / 0.1); }
+        .lista-opciones li:last-child { border-bottom: 0; }
         .fila-campos .campo-admin { width: 100%; max-width: none; }
         @media (min-width: 720px) {
           .fila-campos.cols-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

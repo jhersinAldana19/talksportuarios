@@ -212,3 +212,63 @@ export async function eliminarNoticia(id: string): Promise<Resultado<{ id: strin
   updateTag(`noticia:${actual.slug}`);
   return { ok: true, datos: { id } };
 }
+
+/** Suma una visita a una nota publicada. El listado y un slug desconocido no cambian nada. */
+export async function registrarVisitaNoticia(slug: string): Promise<void> {
+  if (!slugValido(slug) || slug === "sin-noticias") return;
+  await prisma.noticia.updateMany({
+    where: { slug, estado: "PUBLICADO" },
+    data: { visitas: { increment: 1 } },
+  });
+}
+
+export type NoticiaVisitas = {
+  id: string;
+  titulo: string;
+  detalle: string;
+  visitas: number;
+};
+
+export type AnioVisitasNoticia = {
+  anio: number;
+  total: number;
+  noticias: NoticiaVisitas[];
+};
+
+/** Visitas de cada ficha publicada, agrupadas por el año de publicación (Lima). */
+export async function visitasNoticiasPorAnioAdmin(): Promise<{ total: number; anios: AnioVisitasNoticia[] }> {
+  const filas = await prisma.noticia.findMany({
+    where: { estado: "PUBLICADO" },
+    select: { id: true, titulo: true, visitas: true, fechaPublicacion: true },
+  });
+
+  const anioDe = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Lima", year: "numeric" });
+  const fechaDe = new Intl.DateTimeFormat("es-PE", {
+    timeZone: "America/Lima",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+  const grupos = new Map<number, AnioVisitasNoticia>();
+  let total = 0;
+
+  for (const fila of filas) {
+    total += fila.visitas;
+    const anio = Number(anioDe.format(fila.fechaPublicacion));
+    const grupo = grupos.get(anio) ?? { anio, total: 0, noticias: [] };
+    grupo.total += fila.visitas;
+    grupo.noticias.push({
+      id: fila.id,
+      titulo: fila.titulo,
+      detalle: fechaDe.format(fila.fechaPublicacion),
+      visitas: fila.visitas,
+    });
+    grupos.set(anio, grupo);
+  }
+
+  for (const grupo of grupos.values()) {
+    grupo.noticias.sort((a, b) => b.visitas - a.visitas || a.titulo.localeCompare(b.titulo, "es"));
+  }
+
+  return { total, anios: [...grupos.values()].sort((a, b) => b.anio - a.anio) };
+}

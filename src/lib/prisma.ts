@@ -11,7 +11,7 @@ const globalParaPrisma = globalThis as unknown as {
   prismaTalks?: PrismaClient;
   prismaTalksRev?: string;
 };
-const PRISMA_REV = "hero-noticias-titulo";
+const PRISMA_REV = "visitas-noticia-2";
 
 function crearCliente() {
   // En Vercel/serverless preferir el pooler; en local basta DATABASE_URL.

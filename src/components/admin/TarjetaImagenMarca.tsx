@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
-import { useActionState, useEffect, useState, type ReactNode } from "react";
+import { useActionState, useEffect, useRef, useState, type DragEvent, type ReactNode } from "react";
 import {
   restaurarImagenOriginal,
   subirImagenMarca,
@@ -44,6 +44,9 @@ export function TarjetaImagenMarca({
   const [errorLocal, setErrorLocal] = useState<string | null>(null);
   const [proporcion, setProporcion] = useState(3);
   const [ultimo, setUltimo] = useState<"subir" | "restaurar">("subir");
+  const [arrastrando, setArrastrando] = useState(false);
+  const entrada = useRef<HTMLInputElement>(null);
+  const profundidad = useRef(0);
 
   // Al terminar «Publicar» React vacía el formulario (también el archivo elegido):
   // se descarta la vista previa local para que no quede una imagen sin archivo detrás.
@@ -65,21 +68,56 @@ export function TarjetaImagenMarca({
   // El error local (formato o peso) manda; si no, el resultado de la última acción.
   const mensaje: EstadoImagen = errorLocal ? { error: errorLocal } : ultimo === "subir" ? estadoSubir : estadoRestaurar;
 
-  function alElegir(e: React.ChangeEvent<HTMLInputElement>) {
-    const archivo = e.target.files?.[0];
-    setErrorLocal(null);
-    if (!archivo) return setElegida(null);
-    if (!/^image\/(jpeg|png|webp)$/.test(archivo.type)) {
-      e.target.value = "";
+  function usarArchivo(archivo: File) {
+    const tipoOk = /^image\/(jpeg|png|webp)$/.test(archivo.type) || /\.(jpe?g|png|webp)$/i.test(archivo.name);
+    if (!tipoOk) {
+      if (entrada.current) entrada.current.value = "";
       setElegida(null);
-      return setErrorLocal("Formato no admitido. Usa JPG, PNG o WebP.");
+      setErrorLocal("Formato no admitido. Usa JPG, PNG o WebP.");
+      return;
     }
     if (archivo.size > MAX_MB * 1024 * 1024) {
-      e.target.value = "";
+      if (entrada.current) entrada.current.value = "";
       setElegida(null);
-      return setErrorLocal(`La imagen pesa más de ${MAX_MB} MB. Usa una versión más liviana.`);
+      setErrorLocal(`La imagen pesa más de ${MAX_MB} MB. Usa una versión más liviana.`);
+      return;
     }
+    if (entrada.current) {
+      const datos = new DataTransfer();
+      datos.items.add(archivo);
+      entrada.current.files = datos.files;
+    }
+    setErrorLocal(null);
     setElegida({ url: URL.createObjectURL(archivo), nombre: archivo.name });
+  }
+
+  function alElegir(e: React.ChangeEvent<HTMLInputElement>) {
+    const archivo = e.target.files?.[0];
+    if (!archivo) return setElegida(null);
+    usarArchivo(archivo);
+  }
+
+  function alEntrar(e: DragEvent) {
+    e.preventDefault();
+    profundidad.current += 1;
+    setArrastrando(true);
+  }
+
+  function alSalir(e: DragEvent) {
+    e.preventDefault();
+    profundidad.current -= 1;
+    if (profundidad.current <= 0) {
+      profundidad.current = 0;
+      setArrastrando(false);
+    }
+  }
+
+  function alSoltar(e: DragEvent) {
+    e.preventDefault();
+    profundidad.current = 0;
+    setArrastrando(false);
+    const archivo = e.dataTransfer.files?.[0];
+    if (archivo) usarArchivo(archivo);
   }
 
   const visibleCelular = Math.min(1, PROPORCION_CELULAR / proporcion);
@@ -93,7 +131,20 @@ export function TarjetaImagenMarca({
       {esHero ? (
         <div className="mt-5 flex flex-wrap items-end gap-4">
           <figure className="min-w-0 flex-1 basis-80">
-            <div className="relative overflow-hidden rounded-lg bg-suave" style={{ aspectRatio: proporcion }}>
+            <button
+              type="button"
+              aria-label={`Cambiar ${titulo}. Arrastra una imagen o ábrela desde tus archivos.`}
+              onClick={() => entrada.current?.click()}
+              onDragEnter={alEntrar}
+              onDragOver={(e) => {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = "copy";
+              }}
+              onDragLeave={alSalir}
+              onDrop={alSoltar}
+              className={`relative block w-full cursor-pointer overflow-hidden rounded-lg border-0 bg-suave p-0 ${arrastrando ? "ring-2 ring-marino" : ""}`}
+              style={{ aspectRatio: proporcion }}
+            >
               <img
                 src={vista}
                 alt=""
@@ -108,7 +159,8 @@ export function TarjetaImagenMarca({
                 className="absolute inset-y-[6%] rounded-md border-2 border-dashed border-white/90 shadow-[0_0_0_1px_rgb(0_0_0/0.25)]"
                 style={{ left: `${izquierdaCelular * 100}%`, width: `${visibleCelular * 100}%` }}
               />
-            </div>
+              {arrastrando ? <CapaSoltar /> : null}
+            </button>
             <figcaption className="mt-2 text-xs text-texto/70">
               Computadora. El recuadro punteado es la zona que también se ve en celulares.
             </figcaption>
@@ -121,13 +173,26 @@ export function TarjetaImagenMarca({
           </figure>
         </div>
       ) : (
-        <div
-          className="mt-5 flex h-28 items-center justify-center rounded-lg px-6"
-          style={{ background: fondo === "oscuro" ? "var(--brand-primario, #252875)" : "#ffffff", border: "1px solid var(--borde, #ddd)" }}
+        <button
+          type="button"
+          aria-label={`Cambiar ${titulo}. Arrastra una imagen o ábrela desde tus archivos.`}
+          onClick={() => entrada.current?.click()}
+          onDragEnter={alEntrar}
+          onDragOver={(e) => {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = "copy";
+          }}
+          onDragLeave={alSalir}
+          onDrop={alSoltar}
+          className={`relative mt-5 flex h-28 w-full cursor-pointer items-center justify-center rounded-lg border-0 px-6 ${arrastrando ? "ring-2 ring-marino" : ""}`}
+          style={{ background: fondo === "oscuro" ? "var(--brand-primario, #252875)" : "#ffffff", boxShadow: "inset 0 0 0 1px var(--borde, #ddd)" }}
         >
           <img src={vista} alt="" className="max-h-14 w-auto max-w-full object-contain" />
-        </div>
+          {arrastrando ? <CapaSoltar /> : null}
+        </button>
       )}
+
+      <p className="mt-2 text-xs text-texto/60">Arrastra una imagen sobre la vista o haz clic en ella.</p>
 
       {elegida && (
         <p className="mt-3 text-xs text-texto/80">
@@ -157,6 +222,7 @@ export function TarjetaImagenMarca({
             </svg>
             Elegir imagen
             <input
+              ref={entrada}
               type="file"
               name="archivo"
               accept="image/jpeg,image/png,image/webp"
@@ -189,5 +255,13 @@ export function TarjetaImagenMarca({
         </form>
       </div>
     </section>
+  );
+}
+
+function CapaSoltar() {
+  return (
+    <span className="absolute inset-0 flex items-center justify-center bg-fondo/85 px-3 text-center text-xs font-medium text-titulo">
+      Suelta para reemplazar
+    </span>
   );
 }

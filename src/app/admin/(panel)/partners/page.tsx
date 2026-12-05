@@ -6,6 +6,7 @@ import { AccionEditar, AccionEliminar, AccionVisibilidad } from "@/components/ad
 import { CeldaPrincipal, EstadoLista } from "@/components/admin/CeldaLista";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { TablaPaginada } from "@/components/admin/TablaPaginada";
+import { CeldaAcciones, FilaLista, TarjetaLista } from "@/components/admin/VistasLista";
 import { alerta } from "@/components/admin/clases";
 import { ETIQUETA_NIVEL } from "@/lib/formato";
 import { listarPartnersAdmin } from "@/services/partners";
@@ -45,6 +46,11 @@ async function Listado({ searchParams }: { searchParams: Promise<{ error?: strin
         <p className="mt-8 text-texto/70">Todavía no hay partners.</p>
       ) : (
         <TablaPaginada
+          claveVista="partners"
+          placeholderBusqueda="Buscar partner"
+          textos={partners.map((partner) =>
+            [partner.nombre, ETIQUETA_NIVEL[partner.nivel], partner.activo ? "Visible" : "Oculto"].join(" "),
+          )}
           encabezado={
             <tr>
               <th>Nombre</th>
@@ -56,7 +62,7 @@ async function Listado({ searchParams }: { searchParams: Promise<{ error?: strin
             </tr>
           }
           filas={partners.map((partner) => (
-            <tr key={partner.id}>
+            <FilaLista key={partner.id} href={`/admin/partners/${partner.id}`}>
               <CeldaPrincipal titulo={partner.nombre} detalle={ETIQUETA_NIVEL[partner.nivel]} />
               <td className="num">{partner.orden}</td>
               <td>
@@ -64,14 +70,33 @@ async function Listado({ searchParams }: { searchParams: Promise<{ error?: strin
                   {partner.activo ? "Visible" : "Oculto"}
                 </EstadoLista>
               </td>
-              <td className="num">
-                <div className="tabla-acciones">
+              <CeldaAcciones>
+                <AccionEditar href={`/admin/partners/${partner.id}`} />
+                <AccionVisibilidad accion={cambiarActivoPartner} id={partner.id} visible={partner.activo} />
+                <AccionEliminar accion={eliminarPartner} id={partner.id} nombre={partner.nombre} />
+              </CeldaAcciones>
+            </FilaLista>
+          ))}
+          tarjetas={partners.map((partner) => (
+            <TarjetaLista
+              key={partner.id}
+              href={`/admin/partners/${partner.id}`}
+              titulo={partner.nombre}
+              detalle={ETIQUETA_NIVEL[partner.nivel]}
+              cifra={`Orden ${partner.orden}`}
+              meta={
+                <EstadoLista tono={partner.activo ? "activo" : "neutro"}>
+                  {partner.activo ? "Visible" : "Oculto"}
+                </EstadoLista>
+              }
+              acciones={
+                <>
                   <AccionEditar href={`/admin/partners/${partner.id}`} />
                   <AccionVisibilidad accion={cambiarActivoPartner} id={partner.id} visible={partner.activo} />
                   <AccionEliminar accion={eliminarPartner} id={partner.id} nombre={partner.nombre} />
-                </div>
-              </td>
-            </tr>
+                </>
+              }
+            />
           ))}
         />
       )}

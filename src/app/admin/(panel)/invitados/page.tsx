@@ -3,9 +3,11 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { eliminarInvitado } from "@/app/admin/acciones/invitados";
 import { AccionEditar, AccionEliminar } from "@/components/admin/AccionTabla";
+import { Avatar } from "@/components/admin/Avatar";
 import { CeldaPrincipal } from "@/components/admin/CeldaLista";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { TablaPaginada } from "@/components/admin/TablaPaginada";
+import { CeldaAcciones, FilaLista, TarjetaLista } from "@/components/admin/VistasLista";
 import { alerta } from "@/components/admin/clases";
 import { listarInvitadosAdmin } from "@/services/invitados";
 
@@ -44,6 +46,11 @@ async function Listado({ searchParams }: { searchParams: Promise<{ error?: strin
         <p className="mt-8 text-texto/70">Todavía no hay invitados.</p>
       ) : (
         <TablaPaginada
+          claveVista="invitados"
+          placeholderBusqueda="Buscar invitado"
+          textos={invitados.map((invitado) =>
+            [invitado.nombre, invitado.cargo, invitado.empresa].filter(Boolean).join(" "),
+          )}
           encabezado={
             <tr>
               <th>Nombre</th>
@@ -54,19 +61,34 @@ async function Listado({ searchParams }: { searchParams: Promise<{ error?: strin
             </tr>
           }
           filas={invitados.map((invitado) => (
-            <tr key={invitado.id}>
+            <FilaLista key={invitado.id} href={`/admin/invitados/${invitado.id}`}>
               <CeldaPrincipal
                 titulo={invitado.nombre}
                 detalle={[invitado.cargo, invitado.empresa].filter(Boolean).join(" · ") || undefined}
+                avatar={<Avatar nombre={invitado.nombre} fotoUrl={invitado.fotoUrl} tamaño="chico" />}
               />
               <td className="num">{invitado.talks}</td>
-              <td className="num">
-                <div className="tabla-acciones">
+              <CeldaAcciones>
+                <AccionEditar href={`/admin/invitados/${invitado.id}`} />
+                <AccionEliminar accion={eliminarInvitado} id={invitado.id} nombre={invitado.nombre} />
+              </CeldaAcciones>
+            </FilaLista>
+          ))}
+          tarjetas={invitados.map((invitado) => (
+            <TarjetaLista
+              key={invitado.id}
+              href={`/admin/invitados/${invitado.id}`}
+              titulo={invitado.nombre}
+              detalle={[invitado.cargo, invitado.empresa].filter(Boolean).join(" · ") || undefined}
+              cifra={invitado.talks === 1 ? "1 Talk" : `${invitado.talks} Talks`}
+              avatar={<Avatar nombre={invitado.nombre} fotoUrl={invitado.fotoUrl} tamaño="chico" />}
+              acciones={
+                <>
                   <AccionEditar href={`/admin/invitados/${invitado.id}`} />
                   <AccionEliminar accion={eliminarInvitado} id={invitado.id} nombre={invitado.nombre} />
-                </div>
-              </td>
-            </tr>
+                </>
+              }
+            />
           ))}
         />
       )}

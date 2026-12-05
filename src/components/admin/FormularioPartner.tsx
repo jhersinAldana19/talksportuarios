@@ -44,7 +44,7 @@ export function FormularioPartner({ partner }: { partner: ValoresPartner | null 
                 <div className="fila-campos cols-2">
                   <label className={etiqueta}>
                     Nombre
-                    <input name="nombre" required defaultValue={partner?.nombre ?? ""} className={campo} />
+                    <input name="nombre" required defaultValue={partner?.nombre ?? ""} placeholder="Sarmiento Academia" className={campo} />
                   </label>
                   <label className={etiqueta}>
                     Slug de la ficha
@@ -89,7 +89,12 @@ export function FormularioPartner({ partner }: { partner: ValoresPartner | null 
               <>
                 <label className={etiqueta}>
                   Frase de la alianza
-                  <input name="frase" defaultValue={partner?.frase ?? ""} className={campo} />
+                  <input
+                    name="frase"
+                    defaultValue={partner?.frase ?? ""}
+                    placeholder="Formación para la comunidad portuaria"
+                    className={campo}
+                  />
                 </label>
                 <div className="fila-campos cols-2">
                   <label className={etiqueta}>
@@ -98,6 +103,7 @@ export function FormularioPartner({ partner }: { partner: ValoresPartner | null 
                       name="descripcion"
                       rows={4}
                       defaultValue={partner?.descripcion ?? ""}
+                      placeholder="Academia de comercio exterior y logística."
                       className={campo}
                     />
                   </label>
@@ -107,6 +113,7 @@ export function FormularioPartner({ partner }: { partner: ValoresPartner | null 
                       name="beneficios"
                       rows={4}
                       defaultValue={partner?.beneficios ?? ""}
+                      placeholder={"Charlas abiertas para la comunidad\nMaterial de estudio"}
                       className={campo}
                     />
                     <span className={ayuda}>Uno por línea. Sin precios.</span>
@@ -127,7 +134,7 @@ export function FormularioPartner({ partner }: { partner: ValoresPartner | null 
                       name="web"
                       type="url"
                       defaultValue={partner?.web ?? ""}
-                      placeholder="https://"
+                      placeholder="https://www.empresa.pe"
                       className={campo}
                     />
                   </label>

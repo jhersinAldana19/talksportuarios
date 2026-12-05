@@ -34,12 +34,12 @@ export function NavegacionPanel({ pendientes = 0 }: { pendientes?: number }) {
     <nav aria-label="Panel" className="nav-panel">
       <style>{`
         .nav-panel {
-          padding: 0.35rem 0.75rem 0.75rem;
+          padding: 0.35rem 0 0.75rem;
         }
         .nav-panel ul {
           display: flex;
           flex-direction: column;
-          gap: 0.2rem;
+          gap: 0;
           margin: 0;
           padding: 0;
           list-style: none;
@@ -48,8 +48,8 @@ export function NavegacionPanel({ pendientes = 0 }: { pendientes?: number }) {
           display: flex;
           align-items: center;
           gap: 0.75rem;
-          padding: 0.7rem 0.85rem;
-          border-radius: 0.6rem;
+          padding: 0.7rem 1.15rem;
+          border-radius: 0;
           color: rgb(254 253 253 / 0.88);
           font-size: 0.875rem;
           font-weight: 500;
@@ -58,13 +58,12 @@ export function NavegacionPanel({ pendientes = 0 }: { pendientes?: number }) {
           transition: background 0.15s ease, color 0.15s ease;
         }
         .nav-panel a:hover {
-          background: rgb(254 253 253 / 0.1);
+          background: rgb(254 253 253 / 0.08);
           color: var(--color-claro);
         }
         .nav-panel a[aria-current="page"] {
-          background: rgb(254 253 253 / 0.12);
+          background: rgb(254 253 253 / 0.14);
           color: var(--color-claro);
-          box-shadow: inset 3px 0 0 var(--color-magenta);
         }
         .nav-panel a:focus-visible {
           outline: 2px solid var(--color-magenta);

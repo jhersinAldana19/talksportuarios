@@ -5,16 +5,21 @@ export function CeldaPrincipal({
   detalle,
   imagen,
   imagenAncha,
+  avatar,
 }: {
   titulo: string;
   detalle?: string;
   imagen?: string | null;
   imagenAncha?: boolean;
+  /** Foto o iniciales. Si llega, tiene prioridad sobre `imagen`. */
+  avatar?: ReactNode;
 }) {
   return (
     <td>
       <div className="celda-principal">
-        {imagen ? (
+        {avatar ? (
+          avatar
+        ) : imagen ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={imagen} alt="" className={imagenAncha ? "celda-principal-img es-ancha" : "celda-principal-img"} />
         ) : null}

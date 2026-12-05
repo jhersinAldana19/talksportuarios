@@ -75,6 +75,7 @@ export function FormularioTalk({
                         setTitulo(valor);
                         if (!slugManual) setSlug(slugify(valor));
                       }}
+                      placeholder="Logística portuaria en el Callao"
                       className={campo}
                     />
                   </label>
@@ -88,6 +89,7 @@ export function FormularioTalk({
                         setSlugManual(true);
                         setSlug(evento.target.value);
                       }}
+                      placeholder="logistica-portuaria-en-el-callao"
                       className={campo}
                     />
                     <span className={ayuda}>Se propone a partir del título. Es la URL pública.</span>
@@ -110,7 +112,7 @@ export function FormularioTalk({
                       name="edicion"
                       inputMode="numeric"
                       defaultValue={talk?.edicion ?? ""}
-                      placeholder="Opcional"
+                      placeholder="36"
                       className={campo}
                     />
                   </label>
@@ -130,7 +132,7 @@ export function FormularioTalk({
                       name="youtubeId"
                       required
                       defaultValue={talk?.youtubeId ?? ""}
-                      placeholder="id o URL"
+                      placeholder="https://youtu.be/abcdefghijk"
                       className={campo}
                     />
                   </label>
@@ -141,6 +143,7 @@ export function FormularioTalk({
                       inputMode="numeric"
                       required
                       defaultValue={talk?.duracionMin ?? ""}
+                      placeholder="48"
                       className={campo}
                     />
                   </label>
@@ -166,7 +169,14 @@ export function FormularioTalk({
                 <div className="fila-campos cols-2">
                   <label className={etiqueta}>
                     Resumen
-                    <textarea name="resumen" required rows={5} defaultValue={talk?.resumen ?? ""} className={campo} />
+                    <textarea
+                      name="resumen"
+                      required
+                      rows={5}
+                      defaultValue={talk?.resumen ?? ""}
+                      placeholder="Conversación sobre cómo se mueve la carga en el Callao y qué cambia para el comercio exterior."
+                      className={campo}
+                    />
                   </label>
                   <label className={etiqueta}>
                     Puntos clave
@@ -174,7 +184,7 @@ export function FormularioTalk({
                       name="puntosClave"
                       rows={4}
                       defaultValue={talk?.puntosClave ?? ""}
-                      placeholder="Uno por línea"
+                      placeholder={"Cómo entra la carga al terminal\nQué papel cumple el operador"}
                       className={campo}
                     />
                   </label>
@@ -185,7 +195,7 @@ export function FormularioTalk({
                     name="transcripcion"
                     rows={6}
                     defaultValue={talk?.transcripcion ?? ""}
-                    placeholder="Opcional"
+                    placeholder="Pega aquí el texto del video, si lo tienes."
                     className={campo}
                   />
                 </label>
@@ -194,7 +204,7 @@ export function FormularioTalk({
                   <input
                     name="tags"
                     defaultValue={talk?.tags ?? ""}
-                    placeholder="Separadas por coma"
+                    placeholder="callao, logística, comercio exterior"
                     className={campo}
                   />
                 </label>
@@ -243,7 +253,7 @@ export function FormularioTalk({
                   {invitados.length === 0 ? (
                     <p className="mt-3 text-sm text-texto/70">Todavía no hay invitados para asignar.</p>
                   ) : (
-                    <ul className="mt-3 max-h-64 overflow-y-auto border border-borde">
+                    <ul className="lista-opciones">
                       {invitados.map((invitado) => (
                         <li key={invitado.id} className="border-b border-borde px-3 py-2 last:border-b-0">
                           <label className="flex items-start gap-2 text-sm text-texto">

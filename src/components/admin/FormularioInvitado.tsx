@@ -50,6 +50,7 @@ export function FormularioInvitado({ invitado }: { invitado: ValoresInvitado | n
                         setNombre(valor);
                         if (!slugManual) setSlug(slugify(valor));
                       }}
+                      placeholder="Nombre y apellido"
                       className={campo}
                     />
                   </label>
@@ -63,6 +64,7 @@ export function FormularioInvitado({ invitado }: { invitado: ValoresInvitado | n
                         setSlugManual(true);
                         setSlug(evento.target.value);
                       }}
+                      placeholder="nombre-y-apellido"
                       className={campo}
                     />
                     <span className={ayuda}>Se propone a partir del nombre. Será la URL pública.</span>
@@ -71,11 +73,11 @@ export function FormularioInvitado({ invitado }: { invitado: ValoresInvitado | n
                 <div className="fila-campos cols-2">
                   <label className={etiqueta}>
                     Cargo
-                    <input name="cargo" defaultValue={invitado?.cargo ?? ""} className={campo} />
+                    <input name="cargo" defaultValue={invitado?.cargo ?? ""} placeholder="Jefe de operaciones" className={campo} />
                   </label>
                   <label className={etiqueta}>
                     Empresa
-                    <input name="empresa" defaultValue={invitado?.empresa ?? ""} className={campo} />
+                    <input name="empresa" defaultValue={invitado?.empresa ?? ""} placeholder="Terminal del Callao" className={campo} />
                   </label>
                 </div>
               </>
@@ -88,7 +90,13 @@ export function FormularioInvitado({ invitado }: { invitado: ValoresInvitado | n
               <>
                 <label className={etiqueta}>
                   Biografía
-                  <textarea name="bio" rows={5} defaultValue={invitado?.bio ?? ""} className={campo} />
+                  <textarea
+                    name="bio"
+                    rows={5}
+                    defaultValue={invitado?.bio ?? ""}
+                    placeholder="Trayectoria en el sector portuario y de qué va a hablar en el Talk."
+                    className={campo}
+                  />
                 </label>
                 <div className="fila-campos cols-2">
                   <CampoImagen
@@ -104,7 +112,7 @@ export function FormularioInvitado({ invitado }: { invitado: ValoresInvitado | n
                       name="linkedinUrl"
                       type="url"
                       defaultValue={invitado?.linkedinUrl ?? ""}
-                      placeholder="https://"
+                      placeholder="https://www.linkedin.com/in/usuario"
                       className={campo}
                     />
                   </label>

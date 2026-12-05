@@ -10,7 +10,27 @@ function etiquetaCorta(titulo: string) {
   return titulo.length > 18 ? `${titulo.slice(0, 17)}…` : titulo;
 }
 
-export function GraficoVisitasTalks({ anios }: { anios: AnioVisitas[] }) {
+export function GraficoVisitasTalks({
+  anios,
+  titulo = "Visitas",
+  unidad = { uno: "Talk", varios: "Talks" },
+  rutaBase = "/admin/talks",
+  vacio = "Todavía no hay Talks publicados.",
+  color = MAGENTA,
+  colorCero = MAGENTA_SUAVE,
+  idTitulo = "grafico-visitas-titulo",
+  publicado = "publicados",
+}: {
+  anios: AnioVisitas[];
+  titulo?: string;
+  unidad?: { uno: string; varios: string };
+  rutaBase?: string;
+  vacio?: string;
+  color?: string;
+  colorCero?: string;
+  idTitulo?: string;
+  publicado?: string;
+}) {
   const [anioActivo, setAnioActivo] = useState(anios[0]?.anio ?? 0);
   const anio = anios.find((item) => item.anio === anioActivo) ?? anios[0];
   const talks = anio?.talks ?? [];
@@ -26,14 +46,14 @@ export function GraficoVisitasTalks({ anios }: { anios: AnioVisitas[] }) {
   const alto = altoPlot + margenInf + margenSup;
 
   return (
-    <section className="grafico-visitas" aria-labelledby="grafico-visitas-titulo">
+    <section className="grafico-visitas" aria-labelledby={idTitulo}>
       <style>{`
         .grafico-visitas {
           margin-top: 1.75rem;
           padding: 1.35rem 1.4rem 1.15rem;
           background: #ffffff;
-          border: 1px solid #ddddef;
-          border-radius: 8px;
+          border: 0;
+          border-radius: 0;
         }
         .dark .grafico-visitas {
           background: var(--superficie);
@@ -103,14 +123,14 @@ export function GraficoVisitasTalks({ anios }: { anios: AnioVisitas[] }) {
 
       <div className="grafico-visitas-cabecera">
         <div>
-          <h2 id="grafico-visitas-titulo" className="grafico-visitas-titulo">
-            Visitas
+          <h2 id={idTitulo} className="grafico-visitas-titulo">
+            {titulo}
           </h2>
           {anio ? (
             <p className="grafico-visitas-suma">
               {anio.total.toLocaleString("es-PE")} {anio.total === 1 ? "visita" : "visitas"} en {anio.anio}
               {" · "}
-              {anio.talks.length} {anio.talks.length === 1 ? "Talk" : "Talks"}
+              {anio.talks.length} {anio.talks.length === 1 ? unidad.uno : unidad.varios}
             </p>
           ) : null}
         </div>
@@ -133,14 +153,14 @@ export function GraficoVisitasTalks({ anios }: { anios: AnioVisitas[] }) {
       </div>
 
       {talks.length === 0 ? (
-        <p className="grafico-visitas-vacio">Todavía no hay Talks publicados.</p>
+        <p className="grafico-visitas-vacio">{vacio}</p>
       ) : (
         <div className="grafico-visitas-scroll">
           <svg
             className="grafico-visitas-svg"
             viewBox={`0 0 ${ancho} ${alto}`}
             role="img"
-            aria-label={`Visitas de los Talks publicados en ${anio?.anio}. El mayor tiene ${max}.`}
+            aria-label={`Visitas de ${unidad.varios} ${publicado} en ${anio?.anio}. El mayor tiene ${max}.`}
             style={{ width: ancho, height: alto }}
           >
             {[0, 0.5, 1].map((frac) => {
@@ -170,20 +190,19 @@ export function GraficoVisitasTalks({ anios }: { anios: AnioVisitas[] }) {
               const altura = talk.visitas === 0 ? 4 : h;
               const techo = talk.visitas === 0 ? base - 4 : y;
               return (
-                <a key={talk.id} href={`/admin/talks/${talk.id}`}>
+                <a key={talk.id} href={`${rutaBase}/${talk.id}`}>
                   <rect
-                    className={talk.visitas === 0 ? "grafico-visitas-barra es-cero" : "grafico-visitas-barra"}
                     x={x}
                     y={techo}
                     width={anchoBarra}
                     height={altura}
                     rx={3}
-                    fill={talk.visitas === 0 ? MAGENTA_SUAVE : MAGENTA}
+                    fill={talk.visitas === 0 ? colorCero : color}
                   >
                     <title>{`${talk.titulo}. ${talk.detalle}. ${talk.visitas} ${talk.visitas === 1 ? "visita" : "visitas"}`}</title>
                   </rect>
                   {talk.visitas > 0 ? (
-                    <text className="grafico-visitas-valor" x={x + anchoBarra / 2} y={techo - 6} fill={MAGENTA}>
+                    <text className="grafico-visitas-valor" x={x + anchoBarra / 2} y={techo - 6} style={{ fill: color }}>
                       {talk.visitas.toLocaleString("es-PE")}
                     </text>
                   ) : null}

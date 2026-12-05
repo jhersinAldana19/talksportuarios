@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { guardarNoticia } from "@/app/admin/acciones/noticias";
+import { CampoImagenes } from "@/components/admin/CampoImagen";
 import { alerta, ayuda, campo, campoFecha, etiqueta, enviar } from "@/components/admin/clases";
 import type { EstadoFormulario } from "@/lib/formulario";
 
@@ -73,11 +74,17 @@ export function FormularioNoticia({ noticia }: { noticia: ValoresNoticia }) {
         <div className="noticia-fila duo">
           <label className="block">
             <span className={etiqueta}>Título</span>
-            <input name="titulo" required defaultValue={noticia.titulo} className={campo} />
+            <input
+              name="titulo"
+              required
+              defaultValue={noticia.titulo}
+              placeholder="Talks Portuarios visitó la Base Naval del Perú"
+              className={campo}
+            />
           </label>
           <label className="block">
             <span className={etiqueta}>Dirección</span>
-            <input name="slug" defaultValue={noticia.slug} className={campo} placeholder="se arma con el título" />
+            <input name="slug" defaultValue={noticia.slug} className={campo} placeholder="visita-base-naval-del-peru" />
           </label>
         </div>
         <div className="noticia-fila fecha" style={{ marginTop: "0.9rem" }}>
@@ -87,7 +94,7 @@ export function FormularioNoticia({ noticia }: { noticia: ValoresNoticia }) {
           </label>
           <label className="block">
             <span className={etiqueta}>Autor</span>
-            <input name="autor" defaultValue={noticia.autor} className={campo} />
+            <input name="autor" defaultValue={noticia.autor} placeholder="Talks Portuarios" className={campo} />
           </label>
           <label className="block">
             <span className={etiqueta}>Estado</span>
@@ -99,12 +106,25 @@ export function FormularioNoticia({ noticia }: { noticia: ValoresNoticia }) {
         </div>
         <label className="mt-4 block">
           <span className={etiqueta}>Extracto</span>
-          <textarea name="extracto" rows={2} defaultValue={noticia.extracto} className={campo} />
+          <textarea
+            name="extracto"
+            rows={2}
+            defaultValue={noticia.extracto}
+            placeholder="El 29 de noviembre, 23 jóvenes recorrieron la Base Naval y subieron al BAP Aguirre."
+            className={campo}
+          />
           <span className={ayuda}>Una o dos frases para el inicio y el listado. Si lo dejas vacío, se usa el primer párrafo.</span>
         </label>
         <label className="mt-4 block">
           <span className={etiqueta}>Texto</span>
-          <textarea name="contenido" required rows={12} defaultValue={noticia.contenido} className={campo} />
+          <textarea
+            name="contenido"
+            required
+            rows={12}
+            defaultValue={noticia.contenido}
+            placeholder={"Primer párrafo de la nota.\n\nSegundo párrafo, separado por una línea en blanco."}
+            className={campo}
+          />
           <span className={ayuda}>Separa los párrafos con una línea en blanco.</span>
         </label>
         <label className="mt-4 flex items-center gap-2 text-sm">
@@ -143,10 +163,9 @@ export function FormularioNoticia({ noticia }: { noticia: ValoresNoticia }) {
             ))}
           </div>
         ) : null}
-        <label className="mt-4 block">
-          <span className={etiqueta}>Agregar fotos</span>
-          <input name="fotos" type="file" accept="image/jpeg,image/png,image/webp" multiple className="text-sm" />
-        </label>
+        <div className="mt-4">
+          <CampoImagenes name="fotos" titulo="Agregar fotos" />
+        </div>
       </section>
 
       <button type="submit" disabled={pendiente} className={enviar} style={{ alignSelf: "flex-start" }}>

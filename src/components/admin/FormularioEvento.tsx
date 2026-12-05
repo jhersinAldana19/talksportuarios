@@ -68,6 +68,7 @@ export function FormularioEvento({
                         setTitulo(valor);
                         if (!slugManual) setSlug(slugify(valor));
                       }}
+                      placeholder="Visita a la Base Naval del Callao"
                       className={campo}
                     />
                   </label>
@@ -81,6 +82,7 @@ export function FormularioEvento({
                         setSlugManual(true);
                         setSlug(cambio.target.value);
                       }}
+                      placeholder="visita-base-naval-del-callao"
                       className={campo}
                     />
                     <span className={ayuda}>Se propone a partir del título.</span>
@@ -93,6 +95,7 @@ export function FormularioEvento({
                     required
                     rows={5}
                     defaultValue={evento?.descripcion ?? ""}
+                    placeholder="Encuentro presencial para conocer las instalaciones y conversar con quienes operan el puerto."
                     className={campo}
                   />
                 </label>
@@ -138,7 +141,7 @@ export function FormularioEvento({
                 <div className="fila-campos cols-2">
                   <label className={etiqueta}>
                     Lugar
-                    <input name="lugar" defaultValue={evento?.lugar ?? ""} className={campo} />
+                    <input name="lugar" defaultValue={evento?.lugar ?? ""} placeholder="Base Naval del Callao" className={campo} />
                   </label>
                   <label className={etiqueta}>
                     Enlace de inscripción
@@ -146,7 +149,7 @@ export function FormularioEvento({
                       name="linkInscripcion"
                       type="url"
                       defaultValue={evento?.linkInscripcion ?? ""}
-                      placeholder="https://"
+                      placeholder="https://wa.me/51997000170"
                       className={campo}
                     />
                   </label>
@@ -187,7 +190,7 @@ export function FormularioEvento({
                   {invitados.length === 0 ? (
                     <p className="mt-3 text-sm text-texto/70">Todavía no hay invitados para asignar.</p>
                   ) : (
-                    <ul className="mt-3 max-h-64 overflow-y-auto border border-borde">
+                    <ul className="lista-opciones">
                       {invitados.map((invitado) => (
                         <li key={invitado.id} className="border-b border-borde px-3 py-2 last:border-b-0">
                           <label className="flex items-start gap-2 text-sm text-texto">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GaleriaNota } from "@/components/GaleriaNota";
+import { RegistrarVisitaNoticia } from "@/components/RegistrarVisitaNoticia";
 import { JsonLd } from "@/components/JsonLd";
 import { formatearFecha } from "@/lib/formato";
 import { SITIO } from "@/lib/sitio";
@@ -79,6 +80,7 @@ export default async function PaginaNoticia({ params }: PageProps<"/noticias/[sl
 
   return (
     <article className="nota">
+      <RegistrarVisitaNoticia slug={noticia.slug} />
       <style>{`
         .nota {
           box-sizing: border-box;

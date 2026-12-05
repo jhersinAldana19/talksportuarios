@@ -16,47 +16,36 @@ export function EncabezadoAdmin({
       <style>{`
         .modulo-admin {
           margin: 0;
-          font-size: 1.125rem;
-          line-height: 1.3;
-          font-weight: 600;
+          font-size: 1.5rem;
+          line-height: 1.15;
+          font-weight: 300;
+          letter-spacing: -0.02em;
           color: var(--titulo);
         }
-        .ruta-admin {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: baseline;
-          gap: 0.45rem;
-          margin: 0;
-          font-size: 1rem;
-          line-height: 1.35;
+        .ruta-admin-padre {
+          margin: 0 0 0.28rem;
+          font-size: 0.8125rem;
           font-weight: 500;
-          color: var(--titulo);
+          line-height: 1.2;
         }
-        .ruta-admin a {
+        .ruta-admin-padre a {
           color: #656565;
-          font-weight: 500;
           text-decoration: none;
         }
-        .ruta-admin a:hover { color: var(--titulo); }
-        .ruta-admin a:focus-visible {
+        .ruta-admin-padre a:hover { color: var(--color-magenta); }
+        .ruta-admin-padre a:focus-visible {
           outline: 2px solid var(--color-magenta);
           outline-offset: 3px;
         }
-        .ruta-admin-sep { color: #656565; font-weight: 400; }
-        .ruta-admin-actual { font-weight: 600; }
+        .dark .ruta-admin-padre a { color: rgb(254 253 253 / 0.62); }
+        .dark .ruta-admin-padre a:hover { color: var(--color-magenta); }
+        @media (min-width: 720px) {
+          .modulo-admin { font-size: 1.75rem; }
+        }
       `}</style>
       <div className="min-w-0">
-        {volver ? (
-          <h1 className="ruta-admin">
-            <Link href={volver.href}>{volver.texto}</Link>
-            <span className="ruta-admin-sep" aria-hidden="true">
-              &gt;
-            </span>
-            <span className="ruta-admin-actual">{titulo}</span>
-          </h1>
-        ) : (
-          <h1 className="modulo-admin">{titulo}</h1>
-        )}
+        {volver ? <p className="ruta-admin-padre"><Link href={volver.href}>{volver.texto}</Link></p> : null}
+        <h1 className="modulo-admin">{titulo}</h1>
         {descripcion ? <p className="mt-2 max-w-prose text-sm leading-relaxed text-texto/80">{descripcion}</p> : null}
       </div>
       {accion ? <div className="w-full sm:w-auto">{accion}</div> : null}

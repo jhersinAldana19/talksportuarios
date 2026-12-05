@@ -46,7 +46,13 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
           padding: 0.7rem 0.45rem 0.95rem;
           border-top: 1px solid rgb(254 253 253 / 0.12);
         }
-        .zona-panel { display: flex; min-height: 100dvh; flex-direction: column; }
+        .zona-panel {
+          display: flex;
+          min-height: 100dvh;
+          flex-direction: column;
+          --titulo: #1a1a1a;
+        }
+        .dark .zona-panel { --titulo: var(--brand-terciario); }
         .barra-bienvenida {
           display: flex;
           align-items: center;
@@ -71,8 +77,8 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
           overflow: auto;
           -webkit-overflow-scrolling: touch;
           background: #ffffff;
-          border: 1px solid #e4e4e4;
-          border-radius: 8px;
+          border: 0;
+          border-radius: 0;
           padding: 0;
         }
         .dark .tabla-marco {
@@ -105,6 +111,82 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
           font-size: 0.875rem;
         }
         .tabla-panel tbody tr:hover td { background: #f7f7fb; }
+        .tabla-panel td.dato,
+        .tabla-panel td.num { color: #656565; font-size: 0.8125rem; font-weight: 500; }
+        .dark .tabla-panel td.dato,
+        .dark .tabla-panel td.num { color: rgb(254 253 253 / 0.62); }
+        .fila-lista { cursor: pointer; }
+        .fila-lista:hover .celda-lista-titulo,
+        .tarjeta-lista:hover .tarjeta-lista-titulo { color: var(--color-magenta); }
+        .fila-lista:focus-visible { outline: 2px solid var(--color-magenta); outline-offset: -2px; }
+        .vista-tarjetas {
+          display: grid;
+          gap: 0.75rem;
+          grid-template-columns: 1fr;
+        }
+        @media (min-width: 720px) {
+          .vista-tarjetas { grid-template-columns: 1fr 1fr; }
+        }
+        @media (min-width: 1100px) {
+          .vista-tarjetas { grid-template-columns: 1fr 1fr 1fr; }
+        }
+        .tarjeta-lista {
+          display: flex;
+          flex-direction: column;
+          gap: 0.45rem;
+          background: #ffffff;
+          border: 0;
+          border-radius: 0;
+          padding: 0.95rem 1rem 0.8rem;
+          cursor: pointer;
+          text-align: left;
+        }
+        .dark .tarjeta-lista { background: var(--superficie); }
+        .tarjeta-lista:hover { background: #f7f7fb; }
+        .dark .tarjeta-lista:hover { background: rgb(254 253 253 / 0.04); }
+        .tarjeta-lista:focus-visible { outline: 2px solid var(--color-magenta); outline-offset: 2px; }
+        .tarjeta-lista-cabecera {
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 0.75rem;
+        }
+        .tarjeta-lista-titulo {
+          margin: 0;
+          font-size: 0.9375rem;
+          font-weight: 600;
+          line-height: 1.3;
+          color: var(--titulo);
+        }
+        .tarjeta-lista-detalle {
+          margin: 0.15rem 0 0;
+          font-size: 0.8125rem;
+          font-weight: 400;
+          line-height: 1.35;
+          color: #656565;
+        }
+        .tarjeta-lista-cifra {
+          flex: none;
+          font-size: 0.8125rem;
+          font-weight: 500;
+          line-height: 1.3;
+          color: #656565;
+          text-align: right;
+        }
+        .tarjeta-lista-meta {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.4rem 0.55rem;
+          font-size: 0.75rem;
+          font-weight: 400;
+          line-height: 1.3;
+          color: #656565;
+        }
+        .dark .tarjeta-lista-detalle,
+        .dark .tarjeta-lista-cifra,
+        .dark .tarjeta-lista-meta { color: rgb(254 253 253 / 0.62); }
+        .tarjeta-lista-acciones { margin-top: 0.15rem; }
         .dark .tabla-panel th,
         .dark .tabla-panel td { border-bottom-color: rgb(254 253 253 / 0.1); }
         .dark .tabla-panel th { color: rgb(254 253 253 / 0.55); }
@@ -200,9 +282,10 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
           outline: 2px solid var(--color-magenta);
           outline-offset: 2px;
         }
-        .accion-tabla.es-peligro { color: var(--color-magenta); }
-        .accion-tabla.es-peligro:hover { background: #fff0f5; }
-        .accion-tabla.es-exito { color: var(--color-marino); }
+        .accion-tabla.es-peligro,
+        .accion-tabla.es-exito { color: #656565; }
+        .accion-tabla.es-peligro:hover { background: #fff0f5; color: var(--color-magenta); }
+        .accion-tabla.es-exito:hover { background: #f1f1f8; color: var(--color-marino); }
         .icono-accion-svg { width: 1.05rem; height: 1.05rem; flex: none; }
         .accion-tabla-texto { display: none; }
         .zona-contenido {
@@ -229,7 +312,12 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
         }
         .marco-modulo .ficha {
           background: #ffffff;
-          border-color: #ddddef;
+          border: 0;
+        }
+        .marco-modulo section.bg-superficie,
+        .marco-modulo form.bg-superficie,
+        .marco-modulo p.border {
+          border-color: transparent;
         }
         .dark .marco-modulo .ficha {
           background: var(--superficie);

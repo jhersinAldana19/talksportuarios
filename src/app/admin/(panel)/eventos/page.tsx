@@ -6,6 +6,7 @@ import { AccionEditar, AccionEliminar, AccionPublicar } from "@/components/admin
 import { CeldaPrincipal, EstadoLista } from "@/components/admin/CeldaLista";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { TablaPaginada } from "@/components/admin/TablaPaginada";
+import { CeldaAcciones, FilaLista, TarjetaLista } from "@/components/admin/VistasLista";
 import { alerta } from "@/components/admin/clases";
 import { ETIQUETA_MODALIDAD, formatearFecha } from "@/lib/formato";
 import { listarEventosAdmin } from "@/services/eventos";
@@ -45,6 +46,20 @@ async function Listado({ searchParams }: { searchParams: Promise<{ error?: strin
         <p className="mt-8 text-texto/70">Todavía no hay eventos.</p>
       ) : (
         <TablaPaginada
+          claveVista="eventos"
+          placeholderBusqueda="Buscar evento"
+          textos={eventos.map((evento) =>
+            [
+              evento.titulo,
+              evento.lugar,
+              ETIQUETA_MODALIDAD[evento.modalidad],
+              evento.aliado?.nombre,
+              evento.estado === "PUBLICADO" ? "Publicado" : "Borrador",
+              ...evento.ponentes.map((ponente) => ponente.nombre),
+            ]
+              .filter(Boolean)
+              .join(" "),
+          )}
           encabezado={
             <tr>
               <th>Título</th>
@@ -58,22 +73,44 @@ async function Listado({ searchParams }: { searchParams: Promise<{ error?: strin
           filas={eventos.map((evento) => {
             const publicado = evento.estado === "PUBLICADO";
             return (
-              <tr key={evento.id}>
+              <FilaLista key={evento.id} href={`/admin/eventos/${evento.id}`}>
                 <CeldaPrincipal titulo={evento.titulo} detalle={ETIQUETA_MODALIDAD[evento.modalidad]} />
-                <td>{formatearFecha(evento.fecha)}</td>
+                <td className="dato">{formatearFecha(evento.fecha)}</td>
                 <td>
                   <EstadoLista tono={publicado ? "activo" : "neutro"}>
                     {publicado ? "Publicado" : "Borrador"}
                   </EstadoLista>
                 </td>
-                <td className="num">
-                  <div className="tabla-acciones">
+                <CeldaAcciones>
+                  <AccionEditar href={`/admin/eventos/${evento.id}`} />
+                  <AccionPublicar accion={cambiarEstadoEvento} id={evento.id} publicado={publicado} />
+                  <AccionEliminar accion={eliminarEvento} id={evento.id} nombre={evento.titulo} />
+                </CeldaAcciones>
+              </FilaLista>
+            );
+          })}
+          tarjetas={eventos.map((evento) => {
+            const publicado = evento.estado === "PUBLICADO";
+            return (
+              <TarjetaLista
+                key={evento.id}
+                href={`/admin/eventos/${evento.id}`}
+                titulo={evento.titulo}
+                detalle={ETIQUETA_MODALIDAD[evento.modalidad]}
+                cifra={formatearFecha(evento.fecha)}
+                meta={
+                  <EstadoLista tono={publicado ? "activo" : "neutro"}>
+                    {publicado ? "Publicado" : "Borrador"}
+                  </EstadoLista>
+                }
+                acciones={
+                  <>
                     <AccionEditar href={`/admin/eventos/${evento.id}`} />
                     <AccionPublicar accion={cambiarEstadoEvento} id={evento.id} publicado={publicado} />
                     <AccionEliminar accion={eliminarEvento} id={evento.id} nombre={evento.titulo} />
-                  </div>
-                </td>
-              </tr>
+                  </>
+                }
+              />
             );
           })}
         />

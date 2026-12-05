@@ -137,6 +137,8 @@ model Noticia {
   autor            String          @default("Talks Portuarios")
   estado           Estado          @default(BORRADOR)
   patrocinado      Boolean         @default(false)
+  /// Aperturas de la ficha pública /noticias/<slug>. El listado no cuenta.
+  visitas          Int             @default(0)
   imagenes         NoticiaImagen[]
   slides           SlideCarrusel[]
   createdAt        DateTime        @default(now())

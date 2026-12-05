@@ -2,8 +2,8 @@
 
 import { useActionState } from "react";
 import { guardarSlide, guardarSlidesNuevos } from "@/app/admin/acciones/carrusel";
-import { CampoImagen } from "@/components/admin/CampoImagen";
-import { alerta, ayuda, etiqueta, enviar } from "@/components/admin/clases";
+import { CampoImagen, CampoImagenes } from "@/components/admin/CampoImagen";
+import { alerta, enviar } from "@/components/admin/clases";
 import type { EstadoFormulario } from "@/lib/formulario";
 
 export type ValoresSlide = {
@@ -57,11 +57,12 @@ export function FormularioCarrusel({ slide }: { slide: ValoresSlide | null }) {
             indicaciones="JPG, PNG o WebP, de al menos 800 px de ancho."
           />
         ) : (
-          <label className="block">
-            <span className={etiqueta}>Imágenes</span>
-            <input name="fotos" type="file" accept="image/jpeg,image/png,image/webp" multiple required className="text-sm" />
-            <span className={ayuda}>JPG, PNG o WebP. Puedes elegir varias. En el sitio solo se ve la foto.</span>
-          </label>
+          <CampoImagenes
+            name="fotos"
+            titulo="Imágenes"
+            required
+            indicaciones="JPG, PNG o WebP. Puedes soltar varias. En el sitio solo se ve la foto."
+          />
         )}
       </section>
 
