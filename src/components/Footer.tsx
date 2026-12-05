@@ -59,7 +59,15 @@ export function Footer({
         </div>
       </div>
       <div className="pie-legal border-t border-white/10 text-center text-xs text-white/50">
-        © {SITIO.nombre}.
+        <p>© {SITIO.nombre}.</p>
+        <nav aria-label="Legal" className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1">
+          <Link href="/terminos" className="hover:text-white">
+            Términos y condiciones
+          </Link>
+          <Link href="/politica-de-seguridad" className="hover:text-white">
+            Política de seguridad
+          </Link>
+        </nav>
       </div>
     </footer>
   );

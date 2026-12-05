@@ -25,6 +25,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITIO.url}/formacion`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITIO.url}/aliados`, changeFrequency: "weekly", priority: 0.6 },
     { url: `${SITIO.url}/contacto`, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${SITIO.url}/terminos`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITIO.url}/politica-de-seguridad`, changeFrequency: "yearly", priority: 0.3 },
     ...aliados.map((slug) => ({
       url: `${SITIO.url}/aliados/${slug}`,
       changeFrequency: "monthly" as const,

@@ -295,6 +295,7 @@ function CintaLogos({ logos }: { logos: LogoCinta[] }) {
         }
         .cinta-aliados-pista {
           display: flex;
+          gap: 3.75rem;
           width: max-content;
           margin: 0;
           padding: 0;
