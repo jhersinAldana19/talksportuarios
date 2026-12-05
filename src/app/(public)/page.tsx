@@ -44,10 +44,7 @@ export default async function InicioPage() {
           className="object-cover object-[64%_center] md:object-[72%_center]"
           unoptimized={marca.heroUrl.startsWith("http")}
         />
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(90deg,rgb(8_9_29/0.72)_0%,rgb(8_9_29/0.4)_42%,transparent_68%)] md:bg-[linear-gradient(90deg,rgb(8_9_29/0.45)_0%,transparent_42%)]"
-        />
+        <div aria-hidden className="absolute inset-0" style={{ background: "rgb(8 9 29 / 0.34)" }} />
         <div className="relative mx-auto flex w-full min-w-0 max-w-6xl flex-col px-4">
           <h1 className="max-w-xl text-3xl font-light leading-[1.17] text-claro sm:text-5xl">
             {marca.heroTitulo ?? TITULO_HERO_OFICIAL}

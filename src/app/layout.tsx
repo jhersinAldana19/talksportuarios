@@ -74,7 +74,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
                 font-weight: 500;
                 letter-spacing: 0;
                 text-transform: none;
-                border-radius: 3px;
+                border-radius: 5px;
                 text-decoration: none;
               }
               .boton:hover { background: var(--color-magenta-oscuro); }

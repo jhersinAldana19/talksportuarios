@@ -78,8 +78,11 @@ export default async function AliadosPage() {
         }
         .aliado-destacado .nombre {
           display: block;
-          font-size: 0.95rem;
-          color: var(--texto);
+          font-size: 1.5rem;
+          font-weight: 500;
+          line-height: 1.25;
+          letter-spacing: -0.02em;
+          color: var(--titulo);
         }
         .aliado-destacado .frase {
           display: block;
@@ -91,6 +94,7 @@ export default async function AliadosPage() {
           letter-spacing: -0.02em;
           color: var(--titulo);
         }
+        .aliado-destacado:hover .nombre,
         .aliado-destacado:hover .frase,
         .aliado-destacado:hover .titulo {
           color: var(--color-magenta);
@@ -132,6 +136,7 @@ export default async function AliadosPage() {
             height: 5.5rem;
             max-width: 16rem;
           }
+          .aliado-destacado .nombre { font-size: 1.85rem; }
           .aliado-destacado .frase,
           .aliado-destacado .titulo {
             font-size: 1.5rem;
