@@ -189,7 +189,7 @@ async function Inicio() {
         ))}
       </div>
 
-      <GraficoVisitasTalks anios={visitas.anios} />
+      <GraficoVisitasTalks anios={visitas.anios} titulo="Talks" />
       <GraficoVisitasTalks
         anios={visitasNoticias.anios.map((anio) => ({ anio: anio.anio, total: anio.total, talks: anio.noticias }))}
         titulo="Noticias"

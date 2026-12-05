@@ -12,7 +12,7 @@ function etiquetaCorta(titulo: string) {
 
 export function GraficoVisitasTalks({
   anios,
-  titulo = "Visitas",
+  titulo = "Talks",
   unidad = { uno: "Talk", varios: "Talks" },
   rutaBase = "/admin/talks",
   vacio = "Todavía no hay Talks publicados.",
