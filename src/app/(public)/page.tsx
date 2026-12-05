@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { DestacadosCarrusel } from "@/components/DestacadosCarrusel";
 import { FranjaSecciones } from "@/components/FranjaSecciones";
+import { JsonLd } from "@/components/JsonLd";
 import { ETIQUETA_MODALIDAD, ETIQUETA_NIVEL, ETIQUETA_SERIE, etiquetaSerieEdicion, formatearFecha, miniaturaYoutube, partesFecha } from "@/lib/formato";
-import { SUBTITULO_HERO_OFICIAL, TITULO_HERO_OFICIAL } from "@/lib/marca";
+import { SUBTITULO_HERO_OFICIAL, TITULO_HERO_OFICIAL, type MarcaSitio } from "@/lib/marca";
+import { SITIO } from "@/lib/sitio";
 import { obtenerContacto, obtenerMarca } from "@/services/configuracion";
 import { Serie } from "@/generated/prisma/enums";
 import { listarDestacadosInicio } from "@/services/destacados";
@@ -11,6 +14,23 @@ import { listarProximosEventos, type EventoConRelaciones } from "@/services/even
 import { listarNoticiasRecientes, portadaDe } from "@/services/noticias";
 import { listarPartnersActivos } from "@/services/partners";
 import { listarTalksPublicados } from "@/services/talks";
+
+function textosInicio(marca: Pick<MarcaSitio, "heroTitulo" | "heroSubtitulo">) {
+  return {
+    titulo: marca.heroTitulo ?? TITULO_HERO_OFICIAL,
+    descripcion: marca.heroSubtitulo ?? SUBTITULO_HERO_OFICIAL,
+  };
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { titulo, descripcion } = textosInicio(await obtenerMarca());
+  return {
+    title: { absolute: `${titulo} | ${SITIO.nombre}` },
+    description: descripcion,
+    alternates: { canonical: "/" },
+    openGraph: { title: titulo, description: descripcion, url: "/" },
+  };
+}
 
 export default async function InicioPage() {
   const [talks, eventos, partners, destacados, marca, contacto, noticias] = await Promise.all([
@@ -24,6 +44,7 @@ export default async function InicioPage() {
   ]);
 
   const ultimos = talks.slice(0, 3);
+  const { titulo, descripcion } = textosInicio(marca);
 
   const logos = partners.flatMap((partner) => {
     const src = partner.logoUrl ?? logoLocal(partner.nombre);
@@ -34,6 +55,17 @@ export default async function InicioPage() {
 
   return (
     <>
+      <JsonLd
+        datos={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: titulo,
+          description: descripcion,
+          url: SITIO.url,
+          inLanguage: "es-PE",
+          isPartOf: { "@type": "WebSite", name: SITIO.nombre, url: SITIO.url },
+        }}
+      />
       <section className="relative isolate flex min-h-[20rem] w-full min-w-0 items-center py-8 sm:min-h-[22rem] lg:min-h-[24rem]">
         <Image
           src={marca.heroUrl}
@@ -47,10 +79,10 @@ export default async function InicioPage() {
         <div aria-hidden className="absolute inset-0" style={{ background: "rgb(8 9 29 / 0.34)" }} />
         <div className="relative mx-auto flex w-full min-w-0 max-w-6xl flex-col px-4">
           <h1 className="max-w-xl text-3xl font-light leading-[1.17] text-claro sm:text-5xl">
-            {marca.heroTitulo ?? TITULO_HERO_OFICIAL}
+            {titulo}
           </h1>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-claro/85 sm:mt-5 sm:text-base">
-            {marca.heroSubtitulo ?? SUBTITULO_HERO_OFICIAL}
+            {descripcion}
           </p>
           <Link href="/talks" className="boton mt-6 self-start sm:mt-8">
             Ver últimos Talks

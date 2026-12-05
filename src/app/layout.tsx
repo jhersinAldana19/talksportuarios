@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
 import { JsonLd } from "@/components/JsonLd";
-import { variablesCssMarca } from "@/lib/marca";
+import { SUBTITULO_HERO_OFICIAL, variablesCssMarca } from "@/lib/marca";
 import { SITIO } from "@/lib/sitio";
 import { SCRIPT_TEMA } from "@/lib/tema";
 import { obtenerContacto, obtenerMarca } from "@/services/configuracion";
@@ -36,7 +36,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     name: SITIO.nombre,
     url: SITIO.url,
     slogan: SITIO.lema,
-    description: SITIO.descripcion,
+    description: marca.heroSubtitulo ?? SUBTITULO_HERO_OFICIAL,
     foundingDate: SITIO.fundacion,
     founder: { "@type": "Person", name: SITIO.fundadora },
     telephone: contacto.whatsappNumero,
@@ -56,6 +56,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
+        <meta name="google-site-verification" content="7PDZKR79hFCSJRA1OHQtj0l1ZA0XKT0vk5GqPv5A_pw" />
         {/* Marca dinámica (BD) + .boton (Turbopack a veces sirve globals.css viejo). */}
         <style
           dangerouslySetInnerHTML={{
