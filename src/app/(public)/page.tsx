@@ -113,12 +113,16 @@ export default async function InicioPage() {
               padding: 0;
               list-style: none;
             }
-            .inicio-noticias li { flex: 0 0 16rem; width: 16rem; }
+            .inicio-noticias li { flex: 0 1 16rem; width: min(100%, 16rem); }
+            @media (max-width: 639px) {
+              .inicio-noticias li { flex-basis: 100%; width: 100%; }
+            }
             .inicio-noticias a { color: inherit; text-decoration: none; }
             .inicio-noticias img {
               display: block;
-              width: 16rem;
-              height: 16rem;
+              width: 100%;
+              height: auto;
+              aspect-ratio: 1;
               object-fit: cover;
               object-position: center;
               border-radius: 3px;

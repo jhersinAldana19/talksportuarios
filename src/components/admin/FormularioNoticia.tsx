@@ -5,6 +5,7 @@ import { useActionState } from "react";
 import { guardarNoticia } from "@/app/admin/acciones/noticias";
 import { CampoImagenes } from "@/components/admin/CampoImagen";
 import { alerta, ayuda, campo, campoFecha, etiqueta, enviar } from "@/components/admin/clases";
+import { SelectorMarca } from "@/components/SelectorMarca";
 import type { EstadoFormulario } from "@/lib/formulario";
 
 export type ValoresNoticia = {
@@ -98,10 +99,15 @@ export function FormularioNoticia({ noticia }: { noticia: ValoresNoticia }) {
           </label>
           <label className="block">
             <span className={etiqueta}>Estado</span>
-            <select name="estado" defaultValue={noticia.estado} className={campo}>
-              <option value="BORRADOR">Borrador</option>
-              <option value="PUBLICADO">Publicado</option>
-            </select>
+            <SelectorMarca
+              nombre="estado"
+              etiqueta="Estado"
+              valorInicial={noticia.estado}
+              opciones={[
+                { valor: "BORRADOR", texto: "Borrador" },
+                { valor: "PUBLICADO", texto: "Publicado" },
+              ]}
+            />
           </label>
         </div>
         <label className="mt-4 block">

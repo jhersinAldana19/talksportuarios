@@ -3,6 +3,7 @@
 import { useActionState, useMemo, useState } from "react";
 import { guardarDestacado, type EstadoFormularioDestacado } from "@/app/admin/acciones/destacados";
 import { ayuda, campo, campoFecha, campoMedio, etiqueta } from "@/components/admin/clases";
+import { SelectorMarca } from "@/components/SelectorMarca";
 import { CampoImagen } from "@/components/admin/CampoImagen";
 import { FormularioPasos } from "@/components/admin/FormularioPasos";
 import { TipoDestacado } from "@/generated/prisma/enums";
@@ -144,20 +145,17 @@ export function FormularioDestacado({
       {tipo === "TALK" && (
         <label className={etiqueta}>
           Talk publicado
-          <select
-            name="talkId"
-            required={talksFiltrados.length > 0}
-            value={talkId}
-            onChange={(e) => setTalkId(e.target.value)}
-            className={campo}
-          >
-            <option value="">Elige un Talk</option>
-            {talksFiltrados.map((talk) => (
-              <option key={talk.id} value={talk.id}>
-                {talk.titulo}
-              </option>
-            ))}
-          </select>
+          <SelectorMarca
+            nombre="talkId"
+            etiqueta="Talk publicado"
+            valor={talkId}
+            onChange={setTalkId}
+            requerido={talksFiltrados.length > 0}
+            opciones={[
+              { valor: "", texto: "Elige un Talk" },
+              ...talksFiltrados.map((talk) => ({ valor: talk.id, texto: talk.titulo })),
+            ]}
+          />
           {q && talksFiltrados.length === 0 && (
             <span className="mt-2 block text-sm text-magenta" role="status">
               Ningún Talk coincide con «{busqueda.trim()}». Borra el filtro.
@@ -174,20 +172,20 @@ export function FormularioDestacado({
       {tipo === "EVENTO" && (
         <label className={etiqueta}>
           Evento futuro
-          <select
-            name="eventoId"
-            required={eventosFiltrados.length > 0}
-            value={eventoId}
-            onChange={(e) => setEventoId(e.target.value)}
-            className={campo}
-          >
-            <option value="">Elige un evento</option>
-            {eventosFiltrados.map((evento) => (
-              <option key={evento.id} value={evento.id}>
-                {evento.titulo} ({evento.fechaISO})
-              </option>
-            ))}
-          </select>
+          <SelectorMarca
+            nombre="eventoId"
+            etiqueta="Evento futuro"
+            valor={eventoId}
+            onChange={setEventoId}
+            requerido={eventosFiltrados.length > 0}
+            opciones={[
+              { valor: "", texto: "Elige un evento" },
+              ...eventosFiltrados.map((evento) => ({
+                valor: evento.id,
+                texto: `${evento.titulo} (${evento.fechaISO})`,
+              })),
+            ]}
+          />
           {q && eventosFiltrados.length === 0 && (
             <span className="mt-2 block text-sm text-magenta" role="status">
               Ningún evento coincide con «{busqueda.trim()}». Borra el filtro.
@@ -205,23 +203,21 @@ export function FormularioDestacado({
         <div className="flex flex-col gap-2">
           <label className={etiqueta}>
             Aliado con ficha publicada
-            <select
-              name="partnerId"
-              required={aliadosFiltrados.length > 0}
-              value={partnerId}
-              onChange={(e) => setPartnerId(e.target.value)}
-              className={campo}
-              disabled={opciones.aliados.length === 0}
-            >
-              <option value="">
-                {opciones.aliados.length === 0 ? "No hay aliados disponibles" : "Elige un aliado"}
-              </option>
-              {aliadosFiltrados.map((aliado) => (
-                <option key={aliado.id} value={aliado.id}>
-                  {aliado.nombre}
-                </option>
-              ))}
-            </select>
+            <SelectorMarca
+              nombre="partnerId"
+              etiqueta="Aliado con ficha publicada"
+              valor={partnerId}
+              onChange={setPartnerId}
+              requerido={aliadosFiltrados.length > 0}
+              deshabilitado={opciones.aliados.length === 0}
+              opciones={[
+                {
+                  valor: "",
+                  texto: opciones.aliados.length === 0 ? "No hay aliados disponibles" : "Elige un aliado",
+                },
+                ...aliadosFiltrados.map((aliado) => ({ valor: aliado.id, texto: aliado.nombre })),
+              ]}
+            />
           </label>
           {opciones.aliados.length === 0 ? (
             <p className="text-sm text-texto" role="status">

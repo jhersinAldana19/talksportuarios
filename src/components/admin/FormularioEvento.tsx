@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { guardarEvento } from "@/app/admin/acciones/eventos";
 import { ayuda, campo, campoMedio, etiqueta } from "@/components/admin/clases";
+import { SelectorMarca } from "@/components/SelectorMarca";
 import { FormularioPasos } from "@/components/admin/FormularioPasos";
 import { Estado, Modalidad } from "@/generated/prisma/enums";
 import { ETIQUETA_MODALIDAD, ETIQUETA_NIVEL } from "@/lib/formato";
@@ -120,13 +121,15 @@ export function FormularioEvento({
                   </label>
                   <label className={etiqueta}>
                     Modalidad
-                    <select name="modalidad" defaultValue={evento?.modalidad ?? "PRESENCIAL"} className={campo}>
-                      {Object.values(Modalidad).map((valor) => (
-                        <option key={valor} value={valor}>
-                          {ETIQUETA_MODALIDAD[valor]}
-                        </option>
-                      ))}
-                    </select>
+                    <SelectorMarca
+                      nombre="modalidad"
+                      etiqueta="Modalidad"
+                      valorInicial={evento?.modalidad ?? "PRESENCIAL"}
+                      opciones={Object.values(Modalidad).map((valor) => ({
+                        valor,
+                        texto: ETIQUETA_MODALIDAD[valor],
+                      }))}
+                    />
                   </label>
                   <label className="flex h-[2.15rem] items-center gap-2 text-sm text-titulo">
                     <input
@@ -165,24 +168,31 @@ export function FormularioEvento({
                 <div className="grid items-end gap-6 sm:grid-cols-[16rem_1fr]">
                   <label className={etiqueta}>
                     Estado
-                    <select name="estado" defaultValue={evento?.estado ?? "BORRADOR"} className={campoMedio}>
-                      {Object.values(Estado).map((valor) => (
-                        <option key={valor} value={valor}>
-                          {valor === "PUBLICADO" ? "Publicado" : "Borrador"}
-                        </option>
-                      ))}
-                    </select>
+                    <SelectorMarca
+                      nombre="estado"
+                      etiqueta="Estado"
+                      clase={campoMedio}
+                      valorInicial={evento?.estado ?? "BORRADOR"}
+                      opciones={Object.values(Estado).map((valor) => ({
+                        valor,
+                        texto: valor === "PUBLICADO" ? "Publicado" : "Borrador",
+                      }))}
+                    />
                   </label>
                   <label className={etiqueta}>
                     Aliado
-                    <select name="aliadoId" defaultValue={evento?.aliadoId ?? ""} className={campo}>
-                      <option value="">Sin aliado</option>
-                      {partners.map((partner) => (
-                        <option key={partner.id} value={partner.id}>
-                          {partner.nombre} · {ETIQUETA_NIVEL[partner.nivel]}
-                        </option>
-                      ))}
-                    </select>
+                    <SelectorMarca
+                      nombre="aliadoId"
+                      etiqueta="Aliado"
+                      valorInicial={evento?.aliadoId ?? ""}
+                      opciones={[
+                        { valor: "", texto: "Sin aliado" },
+                        ...partners.map((partner) => ({
+                          valor: partner.id,
+                          texto: `${partner.nombre} · ${ETIQUETA_NIVEL[partner.nivel]}`,
+                        })),
+                      ]}
+                    />
                   </label>
                 </div>
                 <fieldset>

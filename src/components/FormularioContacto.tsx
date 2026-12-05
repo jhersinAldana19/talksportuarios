@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { campo, etiqueta } from "@/components/clases-formulario";
+import { SelectorMarca } from "@/components/SelectorMarca";
 import { ETIQUETA_MOTIVO, MOTIVOS_CONSULTA } from "@/lib/consultas";
 import { enviarConsulta, type EstadoContacto } from "@/app/(public)/contacto/actions";
 
@@ -61,16 +62,15 @@ export function FormularioContacto() {
           <Icono d="M243.31,136,144,36.69A15.86,15.86,0,0,0,132.69,32H40a8,8,0,0,0-8,8v92.69A15.86,15.86,0,0,0,36.69,144L136,243.31a16,16,0,0,0,22.63,0l84.68-84.68a16,16,0,0,0,0-22.63Zm-96,96L48,132.69V48h84.69L232,147.31ZM96,84A12,12,0,1,1,84,72,12,12,0,0,1,96,84Z" />
           Motivo
         </span>
-        <select name="motivo" required defaultValue="" className={campo}>
-          <option value="" disabled>
-            Elige el motivo
-          </option>
-          {MOTIVOS_CONSULTA.map((motivo) => (
-            <option key={motivo} value={motivo}>
-              {ETIQUETA_MOTIVO[motivo]}
-            </option>
-          ))}
-        </select>
+        <SelectorMarca
+          nombre="motivo"
+          etiqueta="Motivo"
+          requerido
+          opciones={[
+            { valor: "", texto: "Elige el motivo" },
+            ...MOTIVOS_CONSULTA.map((motivo) => ({ valor: motivo, texto: ETIQUETA_MOTIVO[motivo] })),
+          ]}
+        />
       </label>
       <div className="contacto-par">
         <label className={etiqueta}>

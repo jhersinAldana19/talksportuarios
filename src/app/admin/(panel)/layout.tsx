@@ -88,7 +88,7 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
         }
         .tabla-panel {
           width: 100%;
-          min-width: 0;
+          min-width: 32rem;
           border-collapse: collapse;
           background: transparent;
           border: 0;
@@ -360,7 +360,6 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
           .barra-bienvenida p { font-size: 1rem; }
           .zona-contenido { padding: 1.75rem 2rem 2.75rem; }
           .marco-modulo { padding: 0; }
-          .tabla-panel { min-width: 32rem; }
         }
       `}</style>
       <aside className="barra-panel">

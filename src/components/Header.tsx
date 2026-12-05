@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { BotonTema } from "./BotonTema";
 import { Logo } from "./Logo";
 
@@ -32,10 +33,19 @@ export function Header({
   whatsappUrl: string;
 }) {
   const ruta = usePathname();
+  const menu = useRef<HTMLDetailsElement>(null);
   const redes = [
     { href: youtubeUrl, texto: "YouTube", icono: IconoYoutube },
     { href: linkedinUrl, texto: "LinkedIn", icono: IconoLinkedin },
   ];
+
+  function cerrarMenu() {
+    if (menu.current) menu.current.open = false;
+  }
+
+  useEffect(() => {
+    cerrarMenu();
+  }, [ruta]);
 
   return (
     <header className="cabecera sticky top-0 z-40 bg-marino text-claro">
@@ -171,7 +181,7 @@ export function Header({
             Únete a la comunidad
           </a>
 
-          <details className="group cabecera-hamburguesa self-center">
+          <details ref={menu} className="group cabecera-hamburguesa self-center">
             <summary
               className="flex h-10 w-10 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden"
               aria-label="Abrir menú"
@@ -203,6 +213,7 @@ export function Header({
                       <Link
                         href={e.href}
                         aria-current={activa ? "page" : undefined}
+                        onClick={cerrarMenu}
                         className="cabecera-movil-enlace block px-3 py-3 text-sm font-medium hover:bg-white/10"
                       >
                         {e.texto}
@@ -212,13 +223,13 @@ export function Header({
                 })}
                 {redes.map((red) => (
                   <li key={red.texto}>
-                    <a href={red.href} target="_blank" rel="noopener" className="block px-3 py-3 hover:bg-white/10">
+                    <a href={red.href} target="_blank" rel="noopener" onClick={cerrarMenu} className="block px-3 py-3 hover:bg-white/10">
                       {red.texto}
                     </a>
                   </li>
                 ))}
                 <li className="px-1 py-3">
-                  <a href={whatsappUrl} target="_blank" rel="noopener" className="boton w-full">
+                  <a href={whatsappUrl} target="_blank" rel="noopener" onClick={cerrarMenu} className="boton w-full">
                     Únete a la comunidad
                   </a>
                 </li>

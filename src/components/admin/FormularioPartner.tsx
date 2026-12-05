@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { guardarPartner } from "@/app/admin/acciones/partners";
 import { ayuda, campo, campoMedio, etiqueta } from "@/components/admin/clases";
+import { SelectorMarca } from "@/components/SelectorMarca";
 import { CampoImagen } from "@/components/admin/CampoImagen";
 import { FormularioPasos } from "@/components/admin/FormularioPasos";
 import { Estado, NivelPartner } from "@/generated/prisma/enums";
@@ -60,13 +61,15 @@ export function FormularioPartner({ partner }: { partner: ValoresPartner | null 
                 <div className="fila-campos cols-corto">
                   <label className={etiqueta}>
                     Nivel
-                    <select name="nivel" defaultValue={partner?.nivel ?? "ALIADO"} className={campo}>
-                      {Object.values(NivelPartner).map((nivel) => (
-                        <option key={nivel} value={nivel}>
-                          {ETIQUETA_NIVEL[nivel]}
-                        </option>
-                      ))}
-                    </select>
+                    <SelectorMarca
+                      nombre="nivel"
+                      etiqueta="Nivel"
+                      valorInicial={partner?.nivel ?? "ALIADO"}
+                      opciones={Object.values(NivelPartner).map((nivel) => ({
+                        valor: nivel,
+                        texto: ETIQUETA_NIVEL[nivel],
+                      }))}
+                    />
                   </label>
                   <label className={etiqueta}>
                     Orden
@@ -158,13 +161,16 @@ export function FormularioPartner({ partner }: { partner: ValoresPartner | null 
                 <div className="grid gap-6 sm:grid-cols-2">
                   <label className={etiqueta}>
                     Ficha pública
-                    <select name="estado" defaultValue={partner?.estado ?? "BORRADOR"} className={campoMedio}>
-                      {Object.values(Estado).map((valor) => (
-                        <option key={valor} value={valor}>
-                          {valor === "PUBLICADO" ? "Publicada" : "Borrador"}
-                        </option>
-                      ))}
-                    </select>
+                    <SelectorMarca
+                      nombre="estado"
+                      etiqueta="Ficha pública"
+                      clase={campoMedio}
+                      valorInicial={partner?.estado ?? "BORRADOR"}
+                      opciones={Object.values(Estado).map((valor) => ({
+                        valor,
+                        texto: valor === "PUBLICADO" ? "Publicada" : "Borrador",
+                      }))}
+                    />
                   </label>
                   <label className="flex items-end gap-2 pb-2 text-sm text-titulo">
                     <input

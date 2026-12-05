@@ -55,16 +55,17 @@ export default async function PaginaNoticias() {
             padding: 0;
             list-style: none;
           }
-          .noticias-cuadros li {
-            flex: 0 0 16rem;
-            width: 16rem;
+          .noticias-cuadros li { flex: 0 1 16rem; width: min(100%, 16rem); }
+          @media (max-width: 639px) {
+            .noticias-cuadros li { flex-basis: 100%; width: 100%; }
           }
           .noticias-cuadros a { color: inherit; text-decoration: none; }
           .noticias-cuadros img,
           .noticias-hueco {
             display: block;
-            width: 16rem;
-            height: 16rem;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1;
             object-fit: cover;
             object-position: center;
             border-radius: 3px;

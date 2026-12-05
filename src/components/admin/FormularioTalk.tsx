@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { guardarTalk } from "@/app/admin/actions";
 import { ayuda, campo, etiqueta } from "@/components/admin/clases";
+import { SelectorMarca } from "@/components/SelectorMarca";
 import { FormularioPasos } from "@/components/admin/FormularioPasos";
 import { Estado, Serie, type Estado as TipoEstado, type Serie as TipoSerie } from "@/generated/prisma/enums";
 import { ETIQUETA_SERIE } from "@/lib/formato";
@@ -98,13 +99,15 @@ export function FormularioTalk({
                 <div className="fila-campos cols-corto">
                   <label className={etiqueta}>
                     Serie
-                    <select name="serie" defaultValue={talk?.serie ?? "TALKS"} className={campo}>
-                      {Object.values(Serie).map((serie) => (
-                        <option key={serie} value={serie}>
-                          {ETIQUETA_SERIE[serie]}
-                        </option>
-                      ))}
-                    </select>
+                    <SelectorMarca
+                      nombre="serie"
+                      etiqueta="Serie"
+                      valorInicial={talk?.serie ?? "TALKS"}
+                      opciones={Object.values(Serie).map((serie) => ({
+                        valor: serie,
+                        texto: ETIQUETA_SERIE[serie],
+                      }))}
+                    />
                   </label>
                   <label className={etiqueta}>
                     Edición
@@ -219,13 +222,15 @@ export function FormularioTalk({
                 <div className="fila-campos cols-2">
                   <label className={etiqueta}>
                     Estado
-                    <select name="estado" defaultValue={talk?.estado ?? "BORRADOR"} className={campo}>
-                      {Object.values(Estado).map((valor) => (
-                        <option key={valor} value={valor}>
-                          {valor === "PUBLICADO" ? "Publicado" : "Borrador"}
-                        </option>
-                      ))}
-                    </select>
+                    <SelectorMarca
+                      nombre="estado"
+                      etiqueta="Estado"
+                      valorInicial={talk?.estado ?? "BORRADOR"}
+                      opciones={Object.values(Estado).map((valor) => ({
+                        valor,
+                        texto: valor === "PUBLICADO" ? "Publicado" : "Borrador",
+                      }))}
+                    />
                   </label>
                   <div className="flex flex-col gap-3 pt-6 text-sm text-titulo">
                     <label className="flex items-center gap-2">

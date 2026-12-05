@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { Buscador } from "@/components/Buscador";
 import { ControlesPaginacion } from "@/components/admin/ControlesPaginacion";
 import { POR_PAGINA_TABLA, rangoPagina } from "@/components/admin/paginacion";
 
@@ -78,8 +79,12 @@ export function TablaPaginada({
 
   useEffect(() => {
     const guardada = window.localStorage.getItem(`panel-vista:${claveVista}`);
-    if (guardada === "filas" || guardada === "tarjetas") setVista(guardada);
-  }, [claveVista]);
+    if (guardada === "filas" || guardada === "tarjetas") {
+      setVista(guardada);
+      return;
+    }
+    if (puedeTarjetas && window.matchMedia("(max-width: 767px)").matches) setVista("tarjetas");
+  }, [claveVista, puedeTarjetas]);
 
   function elegir(siguiente: Vista) {
     setVista(siguiente);
@@ -91,47 +96,25 @@ export function TablaPaginada({
       <style>{`
         .vista-barra {
           display: flex;
+          flex-wrap: wrap;
           align-items: center;
           justify-content: space-between;
           gap: 0.75rem;
           margin-top: 1.15rem;
         }
-        .vista-buscar {
-          flex: 1;
-          max-width: 22rem;
-          min-height: 2rem;
-          box-sizing: border-box;
-          border: 1px solid #e4e4e4;
-          border-radius: 8px;
-          background: #ffffff;
-          color: #1a1a1a;
-          padding: 0.35rem 0.75rem;
-          font: inherit;
-          font-size: 0.875rem;
-        }
-        .vista-buscar::placeholder { color: #a1a1a1; }
-        .dark .vista-buscar {
-          background: rgb(254 253 253 / 0.06);
-          border-color: rgb(254 253 253 / 0.14);
-          color: var(--texto);
-        }
-        .vista-buscar:focus-visible {
-          outline: 2px solid #252875;
-          outline-offset: 1px;
-          border-color: #252875;
-        }
+        .vista-buscar { flex: 1 1 16rem; max-width: 36rem; min-width: 0; }
         .vista-vacio {
           margin: 0.85rem 0 0;
           font-size: 0.875rem;
           color: #656565;
         }
-        .vista-cambio { display: inline-flex; gap: 0.35rem; }
+        .vista-cambio { display: inline-flex; gap: 0.35rem; margin-left: auto; }
         .vista-cambio button {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          width: 2rem;
-          height: 2rem;
+          width: 2.5rem;
+          height: 2.5rem;
           padding: 0;
           border: 1px solid #e4e4e4;
           border-radius: 8px;
@@ -161,14 +144,13 @@ export function TablaPaginada({
       {puedeBuscar || puedeTarjetas ? (
         <div className="vista-barra">
           {puedeBuscar ? (
-            <input
-              type="search"
-              className="vista-buscar"
+            <Buscador
+              clase="vista-buscar"
               value={busqueda}
               placeholder={placeholderBusqueda}
-              aria-label={placeholderBusqueda}
-              onChange={(evento) => {
-                setBusqueda(evento.target.value);
+              etiqueta={placeholderBusqueda}
+              onChange={(valor) => {
+                setBusqueda(valor);
                 setPagina(1);
               }}
             />

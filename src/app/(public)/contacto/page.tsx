@@ -77,7 +77,7 @@ export default async function PaginaContacto() {
             line-height: 1.5;
             color: color-mix(in srgb, var(--texto) 62%, transparent);
           }
-          .contacto-datos { display: flex; flex-direction: column; gap: 1.15rem; order: -1; }
+          .contacto-datos { display: flex; flex-direction: column; gap: 1.15rem; }
           .contacto-dato { display: flex; align-items: flex-start; gap: 0.7rem; }
           .contacto-dato svg {
             width: 1.2rem;
