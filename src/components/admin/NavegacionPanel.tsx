@@ -34,7 +34,7 @@ export function NavegacionPanel({ pendientes = 0 }: { pendientes?: number }) {
     <nav aria-label="Panel" className="nav-panel">
       <style>{`
         .nav-panel {
-          padding: 0.35rem 0 0.75rem;
+          padding: 0.45rem 0 0.85rem;
         }
         .nav-panel ul {
           display: flex;
@@ -47,8 +47,8 @@ export function NavegacionPanel({ pendientes = 0 }: { pendientes?: number }) {
         .nav-panel a {
           display: flex;
           align-items: center;
-          gap: 0.75rem;
-          padding: 0.7rem 1.15rem;
+          gap: 1.05rem;
+          padding: 0.7rem 1.35rem;
           border-radius: 0;
           color: rgb(254 253 253 / 0.88);
           font-size: 0.875rem;
@@ -71,10 +71,10 @@ export function NavegacionPanel({ pendientes = 0 }: { pendientes?: number }) {
         }
         .nav-panel-icono {
           display: inline-flex;
-          width: 1.15rem;
-          height: 1.15rem;
+          width: 1.25rem;
+          height: 1.25rem;
           flex: none;
-          opacity: 0.9;
+          opacity: 0.92;
         }
         .nav-panel-badge {
           margin-left: auto;

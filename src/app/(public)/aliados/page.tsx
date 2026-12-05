@@ -86,16 +86,15 @@ export default async function AliadosPage() {
         }
         .aliado-destacado .frase {
           display: block;
-          margin-top: 0.75rem;
+          margin-top: 0.45rem;
           max-width: 34rem;
-          font-size: 1.35rem;
-          font-weight: 500;
-          line-height: 1.45;
-          letter-spacing: -0.02em;
-          color: var(--titulo);
+          font-size: 1rem;
+          font-weight: 400;
+          line-height: 1.5;
+          letter-spacing: 0;
+          color: color-mix(in srgb, var(--texto) 72%, transparent);
         }
         .aliado-destacado:hover .nombre,
-        .aliado-destacado:hover .frase,
         .aliado-destacado:hover .titulo {
           color: var(--color-magenta);
         }
@@ -136,11 +135,8 @@ export default async function AliadosPage() {
             height: 5.5rem;
             max-width: 16rem;
           }
-          .aliado-destacado .nombre { font-size: 1.85rem; }
-          .aliado-destacado .frase,
-          .aliado-destacado .titulo {
-            font-size: 1.5rem;
-          }
+          .aliado-destacado .nombre,
+          .aliado-destacado .titulo { font-size: 1.85rem; }
         }
       `}</style>
       {aliados.length > 0 && <JsonLd datos={listado} />}

@@ -19,7 +19,15 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
         linkedinUrl={contacto.linkedinUrl}
         whatsappUrl={contacto.whatsappUrl}
       />
-      <main className="flex flex-1 flex-col bg-superficie">{children}</main>
+      <main className="sitio flex flex-1 flex-col bg-superficie">
+        <style>{`
+          .sitio { --titulo: #1a1a1a; }
+          .dark .sitio { --titulo: var(--brand-terciario); }
+          .sitio .enlace { color: var(--color-magenta); }
+          .sitio .enlace:hover { color: var(--color-magenta-oscuro); }
+        `}</style>
+        {children}
+      </main>
       <Footer
         logoContrasteUrl={marca.logoContrasteUrl}
         youtubeUrl={contacto.youtubeUrl}

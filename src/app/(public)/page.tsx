@@ -218,7 +218,7 @@ export default async function InicioPage() {
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2" aria-label="Series">
             {(Object.keys(ETIQUETA_SERIE) as Serie[]).map((serie) => (
               <li key={serie}>
-                <Link href={`/talks#${serie}`} className="text-sm font-medium text-titulo hover:text-magenta">
+                <Link href={`/talks#${serie}`} className="text-sm font-medium text-texto/60 hover:text-magenta">
                   {ETIQUETA_SERIE[serie]}
                 </Link>
               </li>
@@ -433,7 +433,7 @@ function EventoAgenda({ evento }: { evento: EventoConRelaciones }) {
     <article className="rounded-[10px] border border-borde p-5">
       <p className="text-titulo">
         <span className="block text-4xl font-light leading-none">{fecha.dia.padStart(2, "0")}</span>
-        <span className="mt-1 block text-[0.68rem] font-semibold tracking-[0.14em] uppercase">{fecha.mes}</span>
+        <span className="mt-1 block text-[0.68rem] font-semibold tracking-[0.14em] text-texto/60 uppercase">{fecha.mes}</span>
       </p>
       <p className="mt-3 text-sm text-texto/70">{ETIQUETA_MODALIDAD[evento.modalidad]}</p>
       <h3 className="mt-1 font-medium leading-snug text-titulo">{evento.titulo}</h3>

@@ -40,9 +40,9 @@ export default async function PaginaContacto() {
         <style>{`
           .contacto-fondo { background: var(--fondo); min-height: 100%; }
           .contacto-cuerpo {
-            max-width: 62rem;
+            max-width: 68rem;
             margin: 0 auto;
-            padding: 1.15rem 1.25rem 2rem;
+            padding: 2rem 1.25rem 3rem;
           }
           .contacto-cuerpo h1 {
             margin: 0;
@@ -60,8 +60,8 @@ export default async function PaginaContacto() {
             background: var(--superficie);
             border: 1px solid var(--borde);
             border-radius: 3px;
-            padding: 1rem 1.15rem 0.95rem;
-            max-width: 34rem;
+            padding: 1.5rem 1.5rem 1.6rem;
+            max-width: 42rem;
           }
           .contacto-ficha h2 {
             margin: 0;
@@ -71,11 +71,11 @@ export default async function PaginaContacto() {
             color: var(--titulo);
           }
           .contacto-ficha .bajada {
-            margin: 0.2rem 0 0.7rem;
+            margin: 0.4rem 0 1.25rem;
             max-width: 28rem;
             font-size: 0.875rem;
-            line-height: 1.45;
-            color: #656565;
+            line-height: 1.5;
+            color: color-mix(in srgb, var(--texto) 62%, transparent);
           }
           .contacto-datos { display: flex; flex-direction: column; gap: 1.15rem; order: -1; }
           .contacto-dato { display: flex; align-items: flex-start; gap: 0.7rem; }
@@ -90,7 +90,7 @@ export default async function PaginaContacto() {
             margin: 0;
             font-size: 0.8125rem;
             font-weight: 500;
-            color: #656565;
+            color: color-mix(in srgb, var(--texto) 62%, transparent);
           }
           .contacto-dato a, .contacto-dato p {
             margin: 0.15rem 0 0;
@@ -101,14 +101,12 @@ export default async function PaginaContacto() {
             text-decoration: none;
           }
           .contacto-dato a:hover { color: var(--color-magenta); }
-          .dark .contacto-ficha .bajada,
-          .dark .contacto-dato h2 { color: color-mix(in srgb, var(--claro) 68%, transparent); }
           @media (min-width: 640px) {
             .contacto-cuerpo h1 { font-size: 2.25rem; }
           }
           @media (min-width: 860px) {
             .contacto-pagina {
-              grid-template-columns: minmax(0, 34rem) 15rem;
+              grid-template-columns: minmax(0, 42rem) 15rem;
               gap: 3.5rem;
             }
             .contacto-datos { order: 0; padding-top: 0.35rem; }
