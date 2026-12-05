@@ -27,7 +27,8 @@ export function TalkCard({ talk, prioridad = false }: { talk: TalkResumen; prior
         href={`/talks/${talk.slug}`}
         className="flex w-full flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-magenta"
       >
-        <div className="relative aspect-[4/3] bg-marino/10">
+        {/* hqdefault.jpg es 4:3 con bandas negras; 16:9 las recorta y deja el afiche. */}
+        <div className="relative aspect-video overflow-hidden bg-marino/10">
           <Image
             src={miniaturaYoutube(talk.youtubeId)}
             alt=""

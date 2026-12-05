@@ -194,7 +194,7 @@ export default async function InicioPage() {
                       alt=""
                       width={160}
                       height={90}
-                      className="h-14 w-24 shrink-0 rounded-[10px] object-cover sm:h-16 sm:w-28"
+                      className="aspect-video w-24 shrink-0 rounded-[10px] object-cover sm:w-28"
                     />
                     <span className="min-w-0">
                       <span className="block text-sm text-texto/60">{etiquetaSerieEdicion(talk.serie, talk.edicion)}</span>
