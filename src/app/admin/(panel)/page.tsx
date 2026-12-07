@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { EsqueletoInicio } from "@/components/admin/EsqueletoAdmin";
+import { BotonExportarPdf } from "@/components/admin/BotonExportarPdf";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { GraficoVisitasDias, ListaPaginas } from "@/components/admin/GraficoVisitasDias";
 import { GraficoVisitasTalks } from "@/components/admin/GraficoVisitasTalks";
@@ -187,11 +188,20 @@ async function Inicio({ searchParams }: { searchParams: Promise<{ vista?: string
         @media (min-width: 1100px) {
           .fichas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         }
+        .vistas-fila {
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 1rem;
+          margin-top: 1.15rem;
+        }
         .vistas-inicio {
           display: flex;
           gap: 1.25rem;
-          margin-top: 1.15rem;
+          margin-top: 0;
           border-bottom: 1px solid #e4e4e4;
+          flex: 1;
+          min-width: 0;
         }
         .dark .vistas-inicio { border-bottom-color: rgb(254 253 253 / 0.12); }
         .vistas-inicio a {
@@ -218,20 +228,104 @@ async function Inicio({ searchParams }: { searchParams: Promise<{ vista?: string
           </Link>
         }
       />
-      <nav className="vistas-inicio" aria-label="Vistas del inicio">
-        <Link href="/admin" aria-current={audiencia ? undefined : "page"}>
-          Resumen
-        </Link>
-        <Link href="/admin?vista=audiencia" aria-current={audiencia ? "page" : undefined}>
-          Audiencia
-        </Link>
-      </nav>
+      <div className="vistas-fila">
+        <nav className="vistas-inicio no-imprimir" aria-label="Vistas del inicio">
+          <Link href="/admin" aria-current={audiencia ? undefined : "page"}>
+            Resumen
+          </Link>
+          <Link href="/admin?vista=audiencia" aria-current={audiencia ? "page" : undefined}>
+            Audiencia
+          </Link>
+        </nav>
+        {audiencia ? <BotonExportarPdf /> : null}
+      </div>
       {audiencia ? (
-        <>
+        <div className="informe-audiencia">
+          <style>{`
+            .informe-impreso { display: none; }
+            @media print {
+              @page { size: A4; margin: 14mm; }
+              .barra-panel,
+              .barra-bienvenida,
+              .no-imprimir,
+              .vistas-fila,
+              .marco-modulo > div > header { display: none !important; }
+              .marco-panel,
+              .zona-panel,
+              .zona-contenido,
+              .marco-modulo,
+              .informe-audiencia {
+                display: block !important;
+                background: #ffffff !important;
+                min-height: 0 !important;
+                padding: 0 !important;
+                color: #1a1a1a !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+              }
+              .informe-impreso {
+                display: flex !important;
+                align-items: flex-end;
+                justify-content: space-between;
+                gap: 1rem;
+                margin: 0 0 1rem;
+                padding-bottom: 0.75rem;
+                border-bottom: 2px solid #252875;
+              }
+              .informe-impreso img { height: 2.4rem; width: auto; }
+              .informe-impreso p { margin: 0; text-align: right; }
+              .informe-impreso .informe-nombre {
+                font-size: 1.25rem;
+                font-weight: 300;
+                color: #1a1a1a;
+              }
+              .informe-impreso .informe-fecha {
+                margin-top: 0.15rem;
+                font-size: 0.75rem;
+                color: #656565;
+              }
+              .visitas-dias,
+              .audiencia,
+              .paginas-visitas {
+                break-inside: avoid;
+                background: #ffffff !important;
+                color: #1a1a1a !important;
+              }
+              .visitas-dias h2,
+              .audiencia h2,
+              .paginas-visitas h2,
+              .audiencia-numero,
+              .audiencia-nombre,
+              .audiencia-total,
+              .paginas-visitas .nombre,
+              .paginas-visitas .total { color: #1a1a1a !important; }
+              .visitas-dias p,
+              .audiencia-unidad,
+              .audiencia-nota,
+              .paginas-visitas .vacio { color: #656565 !important; }
+              .visitas-dias svg { min-width: 0 !important; width: 100% !important; }
+              .audiencia-geochart { height: 14rem !important; }
+            }
+          `}</style>
+          <header className="informe-impreso">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/marca/logo-positivo.png" alt="Talks Portuarios" />
+            <div>
+              <p className="informe-nombre">Audiencia</p>
+              <p className="informe-fecha">
+                {new Intl.DateTimeFormat("es-PE", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                  timeZone: "America/Lima",
+                }).format(new Date())}
+              </p>
+            </div>
+          </header>
           <GraficoVisitasDias dias={dias} />
           <MapaAudiencia paises={paises} total={visitasSitio.total} esteMes={visitasSitio.esteMes} />
           <ListaPaginas paginas={paginas} />
-        </>
+        </div>
       ) : (
       <>
       <div className="fichas">

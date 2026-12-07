@@ -62,9 +62,11 @@ export function MapaMundo({ paises }: { paises: { codigo: string; total: number 
     }
 
     window.addEventListener("resize", dibujar);
+    window.addEventListener("beforeprint", dibujar);
     return () => {
       cancelado = true;
       window.removeEventListener("resize", dibujar);
+      window.removeEventListener("beforeprint", dibujar);
     };
   }, [paises]);
 
