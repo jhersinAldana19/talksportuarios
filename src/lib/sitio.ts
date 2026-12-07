@@ -5,7 +5,7 @@ export const SITIO = {
   nombre: "Talks Portuarios",
   lema: "Espacios para aprender, compartir y conectar",
   descripcion:
-    "Comunidad del sector marítimo-portuario peruano. Charlas con expertos, eventos y contenido para aprender, compartir y conectar desde el Callao.",
+    "Portal del sector marítimo-portuario peruano. Talks, noticias y eventos de la comunidad, desde el Callao.",
   url: "https://talksportuarios.com",
   fundacion: "2020",
   fundadora: "Stephany Del Pino",
@@ -17,6 +17,9 @@ export const SITIO = {
   youtube: "https://www.youtube.com/@TalksPortuarios",
   linkedin: "https://www.linkedin.com/company/talks-portuarios/",
 } as const;
+
+/** GA4 de la cuenta Talks Portuarios (tecportglobal2026@gmail.com). Es público: va en el HTML. */
+export const ANALITICA = "G-T11BGQXE3N";
 
 export type ContactoSitio = {
   youtubeUrl: string;

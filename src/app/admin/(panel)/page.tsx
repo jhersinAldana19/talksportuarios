@@ -5,12 +5,16 @@ import { EsqueletoInicio } from "@/components/admin/EsqueletoAdmin";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { GraficoVisitasTalks } from "@/components/admin/GraficoVisitasTalks";
 import {
+  IconoConsultas,
   IconoEventos,
   IconoInvitados,
   IconoNoticias,
   IconoPartners,
   IconoTalks,
+  IconoVerSitio,
 } from "@/components/admin/iconos-panel";
+import { contarConsultasPendientes } from "@/services/consultas";
+import { resumenVisitasSitio } from "@/services/visitas";
 import { contarInvitadosAdmin } from "@/services/invitados";
 import { contarEventosAdmin } from "@/services/eventos";
 import { contarNoticiasAdmin, visitasNoticiasPorAnioAdmin } from "@/services/noticias";
@@ -28,17 +32,36 @@ export default function PaginaInicio() {
 }
 
 async function Inicio() {
-  const [talks, eventos, invitados, partners, visitas, noticias, visitasNoticias] = await Promise.all([
-    contarTalksAdmin(),
-    contarEventosAdmin(),
-    contarInvitadosAdmin(),
-    contarPartnersAdmin(),
-    visitasPorAnioAdmin(),
-    contarNoticiasAdmin(),
-    visitasNoticiasPorAnioAdmin(),
-  ]);
+  const [talks, eventos, invitados, partners, visitas, noticias, visitasNoticias, pendientes, visitasSitio] =
+    await Promise.all([
+      contarTalksAdmin(),
+      contarEventosAdmin(),
+      contarInvitadosAdmin(),
+      contarPartnersAdmin(),
+      visitasPorAnioAdmin(),
+      contarNoticiasAdmin(),
+      visitasNoticiasPorAnioAdmin(),
+      contarConsultasPendientes(),
+      resumenVisitasSitio(),
+    ]);
 
   const fichas = [
+    {
+      href: "/",
+      nombre: "Visitas",
+      numero: visitasSitio.total,
+      unidad: "a la web",
+      detalle: `${visitasSitio.esteMes} este mes`,
+      Icono: IconoVerSitio,
+    },
+    {
+      href: "/admin/consultas",
+      nombre: "Consultas",
+      numero: pendientes,
+      unidad: "sin responder",
+      detalle: pendientes === 0 ? "Nada pendiente" : "Mensajes de contacto",
+      Icono: IconoConsultas,
+    },
     {
       href: "/admin/talks",
       nombre: "Talks",
@@ -160,7 +183,7 @@ async function Inicio() {
           .fichas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (min-width: 1100px) {
-          .fichas { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+          .fichas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         }
       `}</style>
       <EncabezadoAdmin

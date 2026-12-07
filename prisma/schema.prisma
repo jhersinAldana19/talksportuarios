@@ -312,6 +312,13 @@ model Admin {
   updatedAt    DateTime @updatedAt
 }
 
+/// Apertura del sitio público. Una por sesión del navegador, no por cada página.
+model VisitaSitio {
+  /// Día en America/Lima, YYYY-MM-DD.
+  fecha String @id
+  total Int    @default(0)
+}
+
 /// Marca del sitio (singleton id = "sitio"). Colores, logo y hero editables desde el panel.
 model ConfiguracionSitio {
   id              String   @id @default("sitio")

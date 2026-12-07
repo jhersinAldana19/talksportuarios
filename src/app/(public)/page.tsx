@@ -23,12 +23,15 @@ function textosInicio(marca: Pick<MarcaSitio, "heroTitulo" | "heroSubtitulo">) {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { titulo, descripcion } = textosInicio(await obtenerMarca());
   return {
-    title: { absolute: `${titulo} | ${SITIO.nombre}` },
-    description: descripcion,
+    title: { absolute: `Portal del sector marítimo-portuario | ${SITIO.nombre}` },
+    description: SITIO.descripcion,
     alternates: { canonical: "/" },
-    openGraph: { title: titulo, description: descripcion, url: "/" },
+    openGraph: {
+      title: `Portal del sector marítimo-portuario | ${SITIO.nombre}`,
+      description: SITIO.descripcion,
+      url: "/",
+    },
   };
 }
 
@@ -59,8 +62,8 @@ export default async function InicioPage() {
         datos={{
           "@context": "https://schema.org",
           "@type": "WebPage",
-          name: titulo,
-          description: descripcion,
+          name: "Portal del sector marítimo-portuario",
+          description: SITIO.descripcion,
           url: SITIO.url,
           inLanguage: "es-PE",
           isPartOf: { "@type": "WebSite", name: SITIO.nombre, url: SITIO.url },

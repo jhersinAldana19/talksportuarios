@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function PaginaPoliticaSeguridad() {
   return (
-    <PaginaLegal titulo="Política de seguridad" actualizado="5 de diciembre de 2026">
+    <PaginaLegal titulo="Política de seguridad" actualizado="7 de diciembre de 2026">
       <p>
         Talks Portuarios es una comunidad del sector marítimo-portuario con sede en el {SITIO.ciudad}, Perú.
         Esta página explica qué datos se recogen en {SITIO.url.replace("https://", "")} y cómo se cuida el sitio.
@@ -56,8 +56,10 @@ export default function PaginaPoliticaSeguridad() {
         </li>
       </ul>
       <p>
-        No usamos cookies de publicidad ni de seguimiento. Quien entra al panel sí recibe una cookie de
-        sesión, solo para mantener su acceso. El público no la recibe.
+        Google Analytics mide qué páginas se abren. Guarda una cookie en el navegador y envía esa visita a
+        Google: la página, el dispositivo y una ubicación aproximada. Sirve para saber qué se lee. No la
+        usamos para publicidad ni la vendemos. Quien entra al panel sí recibe otra cookie, de sesión, solo
+        para mantener su acceso. El público no la recibe.
       </p>
 
       <h2>Videos y enlaces de otros</h2>

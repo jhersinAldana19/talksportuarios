@@ -1,3 +1,5 @@
+import { Analitica } from "@/components/Analitica";
+import { RegistrarVisitaSitio } from "@/components/RegistrarVisitaSitio";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { WhatsAppFlotante } from "@/components/WhatsAppFlotante";
@@ -35,6 +37,8 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
         whatsappUrl={contacto.whatsappUrl}
       />
       <WhatsAppFlotante href={contacto.whatsappUrl} />
+      <Analitica />
+      <RegistrarVisitaSitio />
     </>
   );
 }

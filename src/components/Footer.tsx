@@ -34,7 +34,7 @@ export function Footer({
           <Logo claro logoContrasteUrl={logoContrasteUrl} />
           <p className="pie-nota text-sm">{SITIO.lema}.</p>
           <p className="pie-nota text-sm text-white/60">
-            Comunidad del sector marítimo-portuario peruano desde {SITIO.fundacion}. {SITIO.ciudad}, Perú.
+            Portal del sector marítimo-portuario peruano desde {SITIO.fundacion}. {SITIO.ciudad}, Perú.
           </p>
         </div>
 

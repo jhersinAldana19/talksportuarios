@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
 import { JsonLd } from "@/components/JsonLd";
-import { SUBTITULO_HERO_OFICIAL, variablesCssMarca } from "@/lib/marca";
+import { variablesCssMarca } from "@/lib/marca";
 import { SITIO } from "@/lib/sitio";
 import { SCRIPT_TEMA } from "@/lib/tema";
 import { obtenerContacto, obtenerMarca } from "@/services/configuracion";
@@ -34,9 +34,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITIO.nombre,
+    alternateName: "Portal del sector marítimo-portuario peruano",
     url: SITIO.url,
     slogan: SITIO.lema,
-    description: marca.heroSubtitulo ?? SUBTITULO_HERO_OFICIAL,
+    description: SITIO.descripcion,
     foundingDate: SITIO.fundacion,
     founder: { "@type": "Person", name: SITIO.fundadora },
     telephone: contacto.whatsappNumero,
