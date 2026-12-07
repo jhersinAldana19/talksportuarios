@@ -1,4 +1,5 @@
-import { PAISES, nombrePais } from "@/lib/paises";
+import { MapaMundo } from "@/components/admin/MapaMundo";
+import { nombrePais } from "@/lib/paises";
 
 export function MapaAudiencia({
   paises,
@@ -10,11 +11,6 @@ export function MapaAudiencia({
   esteMes: number;
 }) {
   const max = Math.max(1, ...paises.map((pais) => pais.total));
-  const enMapa = paises.flatMap((pais) => {
-    const centro = PAISES[pais.codigo];
-    if (!centro) return [];
-    return [{ ...pais, nombre: centro.nombre, lat: centro.lat, lon: centro.lon }];
-  });
 
   return (
     <section className="audiencia" aria-labelledby="audiencia-titulo">
@@ -52,15 +48,10 @@ export function MapaAudiencia({
           gap: 1.5rem;
           margin-top: 1.25rem;
         }
-        .audiencia-mapa {
-          background: color-mix(in srgb, var(--brand-primario) 8%, #ffffff);
-          border-radius: 3px;
-          padding: 0.75rem;
-        }
-        .dark .audiencia-mapa { background: color-mix(in srgb, var(--brand-terciario) 8%, transparent); }
-        .audiencia-mapa svg { display: block; width: 100%; height: auto; }
+        .audiencia-mapa { min-width: 0; }
+        .audiencia-geochart { width: 100%; height: 22rem; }
         .audiencia-nota {
-          margin: 0.55rem 0 0;
+          margin: 0.35rem 0 0;
           font-size: 0.75rem;
           color: #656565;
         }
@@ -120,46 +111,8 @@ export function MapaAudiencia({
       ) : (
         <div className="audiencia-cuerpo">
           <div className="audiencia-mapa">
-            <svg viewBox="0 0 360 180" role="img" aria-labelledby="audiencia-titulo">
-              {[-60, -30, 0, 30, 60].map((paralelo) => (
-                <line
-                  key={paralelo}
-                  x1="0"
-                  x2="360"
-                  y1={90 - paralelo}
-                  y2={90 - paralelo}
-                  stroke="currentColor"
-                  strokeOpacity="0.12"
-                />
-              ))}
-              {[-120, -60, 0, 60, 120].map((meridiano) => (
-                <line
-                  key={meridiano}
-                  y1="0"
-                  y2="180"
-                  x1={meridiano + 180}
-                  x2={meridiano + 180}
-                  stroke="currentColor"
-                  strokeOpacity="0.12"
-                />
-              ))}
-              {enMapa.map((pais) => {
-                const radio = 3.2 + (pais.total / max) * 9;
-                return (
-                  <circle
-                    key={pais.codigo}
-                    cx={pais.lon + 180}
-                    cy={90 - pais.lat}
-                    r={radio}
-                    fill="var(--color-magenta)"
-                    fillOpacity={0.35 + (pais.total / max) * 0.65}
-                  >
-                    <title>{`${pais.nombre}: ${pais.total}`}</title>
-                  </circle>
-                );
-              })}
-            </svg>
-            <p className="audiencia-nota">Cada punto es un país. El más grande es el que más entra.</p>
+            <MapaMundo paises={paises} />
+            <p className="audiencia-nota">En magenta, los países desde donde entraron.</p>
           </div>
           <ol className="audiencia-lista">
             {paises.map((pais) => (
