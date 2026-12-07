@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { EsqueletoInicio } from "@/components/admin/EsqueletoAdmin";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
+import { GraficoVisitasDias, ListaPaginas } from "@/components/admin/GraficoVisitasDias";
 import { GraficoVisitasTalks } from "@/components/admin/GraficoVisitasTalks";
 import { MapaAudiencia } from "@/components/admin/MapaAudiencia";
 import {
@@ -14,7 +15,7 @@ import {
   IconoTalks,
 } from "@/components/admin/iconos-panel";
 import { contarConsultasPendientes } from "@/services/consultas";
-import { resumenVisitasSitio, visitasPorPais } from "@/services/visitas";
+import { resumenVisitasSitio, visitasPorDia, visitasPorPagina, visitasPorPais } from "@/services/visitas";
 import { contarInvitadosAdmin } from "@/services/invitados";
 import { contarEventosAdmin } from "@/services/eventos";
 import { contarNoticiasAdmin, visitasNoticiasPorAnioAdmin } from "@/services/noticias";
@@ -38,7 +39,7 @@ export default function PaginaInicio({
 async function Inicio({ searchParams }: { searchParams: Promise<{ vista?: string }> }) {
   const { vista } = await searchParams;
   const audiencia = vista === "audiencia";
-  const [talks, eventos, invitados, partners, visitas, noticias, visitasNoticias, pendientes, visitasSitio, paises] =
+  const [talks, eventos, invitados, partners, visitas, noticias, visitasNoticias, pendientes, visitasSitio, paises, dias, paginas] =
     await Promise.all([
       contarTalksAdmin(),
       contarEventosAdmin(),
@@ -50,6 +51,8 @@ async function Inicio({ searchParams }: { searchParams: Promise<{ vista?: string
       contarConsultasPendientes(),
       resumenVisitasSitio(),
       visitasPorPais(),
+      visitasPorDia(),
+      visitasPorPagina(),
     ]);
 
   const fichas = [
@@ -224,7 +227,11 @@ async function Inicio({ searchParams }: { searchParams: Promise<{ vista?: string
         </Link>
       </nav>
       {audiencia ? (
-        <MapaAudiencia paises={paises} total={visitasSitio.total} esteMes={visitasSitio.esteMes} />
+        <>
+          <GraficoVisitasDias dias={dias} />
+          <MapaAudiencia paises={paises} total={visitasSitio.total} esteMes={visitasSitio.esteMes} />
+          <ListaPaginas paginas={paginas} />
+        </>
       ) : (
       <>
       <div className="fichas">

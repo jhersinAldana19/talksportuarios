@@ -1,20 +1,37 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-/** Una visita al sitio por pestaña. No suma cada página ni la recarga. */
+/** Una visita al sitio por pestaña, y una apertura por cada página de esa pestaña. */
 export function RegistrarVisitaSitio() {
+  const ruta = usePathname();
+
   useEffect(() => {
-    const clave = "visita-sitio";
+    const clavePagina = `visita-pagina:${ruta}`;
+    let sitio = false;
+    let pagina = false;
     try {
-      if (sessionStorage.getItem(clave)) return;
-      sessionStorage.setItem(clave, "1");
+      if (!sessionStorage.getItem("visita-sitio")) {
+        sessionStorage.setItem("visita-sitio", "1");
+        sitio = true;
+      }
+      if (!sessionStorage.getItem(clavePagina)) {
+        sessionStorage.setItem(clavePagina, "1");
+        pagina = true;
+      }
     } catch {
       return;
     }
+    if (!sitio && !pagina) return;
 
-    void fetch("/api/visitas/sitio", { method: "POST", keepalive: true });
-  }, []);
+    void fetch("/api/visitas/sitio", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ sitio, ruta: pagina ? ruta : undefined }),
+      keepalive: true,
+    });
+  }, [ruta]);
 
   return null;
 }

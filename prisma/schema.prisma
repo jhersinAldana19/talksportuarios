@@ -319,6 +319,16 @@ model VisitaSitio {
   total Int    @default(0)
 }
 
+/// Apertura de una página pública. Una por sesión y por dirección.
+model VisitaPagina {
+  fecha String
+  /// Ruta del sitio, por ejemplo / o /talks/el-agente-de-aduanas.
+  ruta  String
+  total Int    @default(0)
+
+  @@id([fecha, ruta])
+}
+
 /// País de esas visitas. No se guarda la dirección, solo el código del país.
 model VisitaPais {
   fecha String

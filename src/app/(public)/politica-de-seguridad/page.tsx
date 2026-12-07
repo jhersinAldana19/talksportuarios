@@ -51,9 +51,9 @@ export default function PaginaPoliticaSeguridad() {
       <ul>
         <li>El tema claro u oscuro, si lo cambias con el botón de la barra. Queda en tu navegador, no en nuestro servidor.</li>
         <li>
-          Una marca de la pestaña para no contar dos veces la misma visita a un Talk, a una noticia o al
-          sitio. No identifica a la persona. Del país de la conexión solo guardamos el nombre del país,
-          para ver desde dónde se abre la web. No guardamos la dirección.
+          Una marca de la pestaña para no contar dos veces la misma visita al sitio, ni la misma página,
+          ni el mismo Talk o la misma noticia. No identifica a la persona. Del país de la conexión solo
+          guardamos el nombre del país. No guardamos la dirección.
         </li>
       </ul>
       <p>
