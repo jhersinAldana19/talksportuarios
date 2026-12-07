@@ -319,6 +319,16 @@ model VisitaSitio {
   total Int    @default(0)
 }
 
+/// País de esas visitas. No se guarda la dirección, solo el código del país.
+model VisitaPais {
+  fecha String
+  /// ISO 3166-1 alfa-2, por ejemplo PE.
+  pais  String
+  total Int    @default(0)
+
+  @@id([fecha, pais])
+}
+
 /// Marca del sitio (singleton id = "sitio"). Colores, logo y hero editables desde el panel.
 model ConfiguracionSitio {
   id              String   @id @default("sitio")

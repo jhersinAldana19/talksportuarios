@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { EsqueletoInicio } from "@/components/admin/EsqueletoAdmin";
 import { EncabezadoAdmin } from "@/components/admin/EncabezadoAdmin";
 import { GraficoVisitasTalks } from "@/components/admin/GraficoVisitasTalks";
+import { MapaAudiencia } from "@/components/admin/MapaAudiencia";
 import {
   IconoConsultas,
   IconoEventos,
@@ -11,10 +12,9 @@ import {
   IconoNoticias,
   IconoPartners,
   IconoTalks,
-  IconoVerSitio,
 } from "@/components/admin/iconos-panel";
 import { contarConsultasPendientes } from "@/services/consultas";
-import { resumenVisitasSitio } from "@/services/visitas";
+import { resumenVisitasSitio, visitasPorPais } from "@/services/visitas";
 import { contarInvitadosAdmin } from "@/services/invitados";
 import { contarEventosAdmin } from "@/services/eventos";
 import { contarNoticiasAdmin, visitasNoticiasPorAnioAdmin } from "@/services/noticias";
@@ -23,16 +23,22 @@ import { contarTalksAdmin, visitasPorAnioAdmin } from "@/services/talks";
 
 export const metadata: Metadata = { title: "Panel" };
 
-export default function PaginaInicio() {
+export default function PaginaInicio({
+  searchParams,
+}: {
+  searchParams: Promise<{ vista?: string }>;
+}) {
   return (
     <Suspense fallback={<EsqueletoInicio />}>
-      <Inicio />
+      <Inicio searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function Inicio() {
-  const [talks, eventos, invitados, partners, visitas, noticias, visitasNoticias, pendientes, visitasSitio] =
+async function Inicio({ searchParams }: { searchParams: Promise<{ vista?: string }> }) {
+  const { vista } = await searchParams;
+  const audiencia = vista === "audiencia";
+  const [talks, eventos, invitados, partners, visitas, noticias, visitasNoticias, pendientes, visitasSitio, paises] =
     await Promise.all([
       contarTalksAdmin(),
       contarEventosAdmin(),
@@ -43,17 +49,10 @@ async function Inicio() {
       visitasNoticiasPorAnioAdmin(),
       contarConsultasPendientes(),
       resumenVisitasSitio(),
+      visitasPorPais(),
     ]);
 
   const fichas = [
-    {
-      href: "/",
-      nombre: "Visitas",
-      numero: visitasSitio.total,
-      unidad: "a la web",
-      detalle: `${visitasSitio.esteMes} este mes`,
-      Icono: IconoVerSitio,
-    },
     {
       href: "/admin/consultas",
       nombre: "Consultas",
@@ -185,6 +184,28 @@ async function Inicio() {
         @media (min-width: 1100px) {
           .fichas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         }
+        .vistas-inicio {
+          display: flex;
+          gap: 1.25rem;
+          margin-top: 1.15rem;
+          border-bottom: 1px solid #e4e4e4;
+        }
+        .dark .vistas-inicio { border-bottom-color: rgb(254 253 253 / 0.12); }
+        .vistas-inicio a {
+          margin-bottom: -1px;
+          padding: 0.55rem 0.15rem 0.7rem;
+          font-size: 0.875rem;
+          font-weight: 500;
+          color: #656565;
+          text-decoration: none;
+          border-bottom: 2px solid transparent;
+        }
+        .vistas-inicio a[aria-current="page"] {
+          color: var(--titulo);
+          border-bottom-color: var(--color-magenta);
+        }
+        .vistas-inicio a:hover { color: var(--titulo); }
+        .vistas-inicio a:focus-visible { outline: 2px solid var(--color-magenta); outline-offset: 3px; }
       `}</style>
       <EncabezadoAdmin
         titulo="Panel"
@@ -194,6 +215,18 @@ async function Inicio() {
           </Link>
         }
       />
+      <nav className="vistas-inicio" aria-label="Vistas del inicio">
+        <Link href="/admin" aria-current={audiencia ? undefined : "page"}>
+          Resumen
+        </Link>
+        <Link href="/admin?vista=audiencia" aria-current={audiencia ? "page" : undefined}>
+          Audiencia
+        </Link>
+      </nav>
+      {audiencia ? (
+        <MapaAudiencia paises={paises} total={visitasSitio.total} esteMes={visitasSitio.esteMes} />
+      ) : (
+      <>
       <div className="fichas">
         {fichas.map((ficha) => (
           <Link key={ficha.href} href={ficha.href} className="ficha">
@@ -224,6 +257,8 @@ async function Inicio() {
         idTitulo="grafico-visitas-noticias"
         publicado="publicadas"
       />
+      </>
+      )}
     </div>
   );
 }
