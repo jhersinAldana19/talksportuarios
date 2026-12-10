@@ -80,6 +80,16 @@ export default async function InicioPage() {
           unoptimized={marca.heroUrl.startsWith("http")}
         />
         <div aria-hidden className="absolute inset-0" style={{ background: "rgb(8 9 29 / 0.34)" }} />
+        <style>{`
+          .boton-hero-secundario {
+            background: transparent;
+            color: var(--color-claro);
+            border: 1px solid color-mix(in srgb, var(--color-claro) 72%, transparent);
+          }
+          .boton-hero-secundario:hover {
+            background: color-mix(in srgb, var(--color-claro) 14%, transparent);
+          }
+        `}</style>
         <div className="relative mx-auto flex w-full min-w-0 max-w-6xl flex-col px-4">
           <h1 className="max-w-xl text-3xl font-light leading-[1.17] text-claro sm:text-5xl">
             {titulo}
@@ -91,7 +101,7 @@ export default async function InicioPage() {
             <Link href="/talks" className="boton">
               Ver últimos Talks
             </Link>
-            <a href="https://tecportglobal.com/" target="_blank" rel="noopener" className="boton">
+            <a href="https://tecportglobal.com/" target="_blank" rel="noopener" className="boton boton-hero-secundario">
               Soluciones para la industria portuaria
             </a>
           </div>
