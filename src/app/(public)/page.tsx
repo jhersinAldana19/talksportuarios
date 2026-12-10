@@ -87,9 +87,14 @@ export default async function InicioPage() {
           <p className="mt-4 max-w-md text-sm leading-relaxed text-claro/85 sm:mt-5 sm:text-base">
             {descripcion}
           </p>
-          <Link href="/talks" className="boton mt-6 self-start sm:mt-8">
-            Ver últimos Talks
-          </Link>
+          <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
+            <Link href="/talks" className="boton">
+              Ver últimos Talks
+            </Link>
+            <a href="https://tecportglobal.com/" target="_blank" rel="noopener" className="boton">
+              Soluciones para la industria portuaria
+            </a>
+          </div>
         </div>
       </section>
 
