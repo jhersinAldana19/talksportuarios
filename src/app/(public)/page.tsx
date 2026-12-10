@@ -81,13 +81,14 @@ export default async function InicioPage() {
         />
         <div aria-hidden className="absolute inset-0" style={{ background: "rgb(8 9 29 / 0.34)" }} />
         <style>{`
-          .boton-hero-secundario {
-            background: transparent;
-            color: var(--color-claro);
-            border: 1px solid color-mix(in srgb, var(--color-claro) 72%, transparent);
+          .boton.boton-hero-secundario {
+            background: var(--color-claro);
+            color: var(--color-marino);
+            border: 0;
           }
-          .boton-hero-secundario:hover {
-            background: color-mix(in srgb, var(--color-claro) 14%, transparent);
+          .boton.boton-hero-secundario:hover {
+            background: color-mix(in srgb, var(--color-claro) 86%, var(--color-marino));
+            color: var(--color-marino);
           }
         `}</style>
         <div className="relative mx-auto flex w-full min-w-0 max-w-6xl flex-col px-4">
