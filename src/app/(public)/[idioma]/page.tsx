@@ -72,20 +72,38 @@ export default async function InicioPage({ params }: ParamsIdioma) {
           isPartOf: { "@type": "WebSite", name: SITIO.nombre, url: SITIO.url },
         }}
       />
-      <section className="relative isolate flex w-full min-w-0 items-center py-10 sm:py-12">
+      <section className="hero">
         <Image
           src={marca.heroUrl}
           alt=""
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[64%_center] md:object-[72%_center]"
+          className="object-cover object-center"
           unoptimized={marca.heroUrl.startsWith("http")}
         />
-        <div aria-hidden className="absolute inset-0" style={{ background: "rgb(8 9 29 / 0.56)" }} />
+        <div aria-hidden className="hero-velo" />
         <style>{`
+          .hero {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            min-width: 0;
+            padding: 2.5rem 0 3rem;
+          }
+          .hero-velo {
+            position: absolute;
+            inset: 0;
+            background: rgb(37 40 117 / 0.72);
+          }
+          .hero-texto {
+            position: relative;
+            width: min(72rem, 100%);
+            margin: 0 auto;
+            padding: 0 1rem;
+          }
           .hero-enlace {
-            align-self: center;
             color: var(--color-claro);
             font-size: 0.875rem;
             font-weight: 500;
@@ -98,14 +116,14 @@ export default async function InicioPage({ params }: ParamsIdioma) {
             outline-offset: 3px;
           }
         `}</style>
-        <div className="relative mx-auto flex w-full min-w-0 max-w-6xl flex-col px-4">
+        <div className="hero-texto">
           <h1 className="max-w-3xl text-pretty text-3xl font-medium leading-snug text-claro sm:text-[2.625rem] sm:leading-[1.2]">
             {titulo}
           </h1>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-claro/85 sm:mt-5 sm:text-base">
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-claro/85 sm:mt-5 sm:text-base">
             {descripcion}
           </p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-8">
+          <div className="mt-6 flex flex-col items-start gap-4 sm:mt-8">
             <Link href={ruta(idioma, "/talks")} className="boton">
               {t.verUltimosTalks}
             </Link>
@@ -170,6 +188,16 @@ export default async function InicioPage({ params }: ParamsIdioma) {
               font-weight: 500;
               line-height: 1.2;
             }
+            .inicio-enlace {
+              display: inline-flex;
+              align-items: center;
+              font-size: 0.875rem;
+              font-weight: 500;
+              line-height: 1.25;
+              color: var(--texto);
+              text-decoration: none;
+            }
+            .inicio-enlace:hover { text-decoration: underline; }
             .inicio-bloque-destacados h2 {
               padding-bottom: 0.7rem;
               border-bottom: 1px solid var(--borde);
@@ -211,7 +239,7 @@ export default async function InicioPage({ params }: ParamsIdioma) {
               line-height: 1.3;
               color: var(--titulo);
             }
-            .inicio-noticias a:hover h3 { color: var(--color-magenta); }
+            .inicio-noticias a:hover h3 { color: var(--texto); }
           `}</style>
           <div className="inicio-marco-grid">
           <div className="inicio-columna">
@@ -222,7 +250,7 @@ export default async function InicioPage({ params }: ParamsIdioma) {
             <h2 id="inicio-noticias-titulo" className="text-titulo">
               {t.noticias}
             </h2>
-            <Link href={ruta(idioma, "/noticias")} className="enlace">
+            <Link href={ruta(idioma, "/noticias")} className="inicio-enlace">
               {t.verTodas}
             </Link>
           </div>
@@ -267,7 +295,7 @@ export default async function InicioPage({ params }: ParamsIdioma) {
             ) : (
               <p className="mt-4 text-texto/70">{t.prontoEvento}</p>
             )}
-            <Link href={ruta(idioma, "/eventos")} className="enlace mt-6">
+            <Link href={ruta(idioma, "/eventos")} className="inicio-enlace mt-6">
               {t.todosLosEventos}
             </Link>
           </div>
@@ -301,7 +329,9 @@ function FilaAliados({ logos, idioma }: { logos: LogoAliado[]; idioma: Idioma })
     <section className="fila-aliados">
       <style>{`
         .fila-aliados {
+          max-width: 100%;
           padding: 2.75rem 1rem 1.35rem;
+          overflow: hidden;
           background: var(--superficie);
         }
         .fila-aliados-cuerpo {
@@ -309,6 +339,8 @@ function FilaAliados({ logos, idioma }: { logos: LogoAliado[]; idioma: Idioma })
           flex-direction: column;
           align-items: center;
           gap: 0.85rem;
+          width: 100%;
+          min-width: 0;
           max-width: 72rem;
           margin: 0 auto;
         }
@@ -325,16 +357,18 @@ function FilaAliados({ logos, idioma }: { logos: LogoAliado[]; idioma: Idioma })
           flex-wrap: nowrap;
           align-items: center;
           justify-content: center;
-          gap: 1.35rem;
-          width: auto;
+          gap: 0.85rem;
+          width: 100%;
+          min-width: 0;
           max-width: 100%;
           margin: 0;
           padding: 0;
           list-style: none;
         }
         .fila-aliados li {
-          flex: 0 0 auto;
+          flex: 1 1 0;
           min-width: 0;
+          max-width: 13rem;
         }
         .fila-aliados a,
         .fila-aliados .logo-aliado {
@@ -345,9 +379,9 @@ function FilaAliados({ logos, idioma }: { logos: LogoAliado[]; idioma: Idioma })
         }
         .fila-aliados img {
           display: block;
-          width: auto;
-          max-width: 11rem;
-          height: 3.15rem;
+          width: 100%;
+          max-width: 100%;
+          height: 2.75rem;
           object-fit: contain;
         }
         .fila-aliados a:focus-visible {
@@ -362,8 +396,8 @@ function FilaAliados({ logos, idioma }: { logos: LogoAliado[]; idioma: Idioma })
             gap: 2.25rem;
           }
           .fila-aliados h2 { font-size: 1.0625rem; }
-          .fila-aliados ul { flex: 0 1 auto; gap: 2.5rem; }
-          .fila-aliados img { height: 4.25rem; max-width: 13rem; }
+          .fila-aliados ul { flex: 1 1 auto; width: auto; min-width: 0; gap: 2.5rem; }
+          .fila-aliados img { height: 4.25rem; }
         }
       `}</style>
       <div className="fila-aliados-cuerpo">
@@ -460,7 +494,7 @@ function EventoAgenda({ evento, idioma }: { evento: EventoConRelaciones; idioma:
           {t.inscribirme}
         </a>
       ) : (
-        <Link href={ruta(idioma, "/eventos")} className="enlace mt-5">
+        <Link href={ruta(idioma, "/eventos")} className="inicio-enlace mt-5">
           {t.verEventos}
         </Link>
       )}

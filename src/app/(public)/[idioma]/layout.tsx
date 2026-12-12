@@ -72,7 +72,7 @@ export default async function LayoutIdioma({ children, params }: ParamsIdioma & 
             outline: 2px solid var(--color-magenta);
             outline-offset: 3px;
           }
-          .sitio { --titulo: #1a1a1a; }
+          .sitio { --titulo: #1a1a1a; max-width: 100%; overflow-x: clip; }
           .dark .sitio { --titulo: var(--brand-terciario); }
           .sitio .enlace { color: var(--color-magenta); }
           .sitio .enlace:hover { color: var(--color-magenta-oscuro); }

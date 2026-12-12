@@ -104,7 +104,7 @@ export default async function PaginaNoticias({ params }: ParamsIdioma) {
             line-height: 1.3;
             color: var(--titulo);
           }
-          .noticias-cuadros a:hover h2 { color: var(--color-magenta); }
+          .noticias-cuadros a:hover h2 { color: var(--texto); }
           .noticias-patrocinado {
             display: block;
             margin-top: 0.3rem;

@@ -142,7 +142,7 @@ export default async function PaginaNoticia({ params }: ParamsIdiomaSlug) {
         }
         .nota-otras li { padding: 0.75rem 0; border-bottom: 1px solid var(--borde); }
         .nota-otras a { font-size: 0.875rem; font-weight: 500; line-height: 1.35; color: var(--titulo); text-decoration: none; }
-        .nota-otras a:hover { color: var(--color-magenta); }
+        .nota-otras a:hover { color: var(--texto); }
         @media (min-width: 640px) {
           .nota-titulo { font-size: 2.25rem; }
           .nota-portada {

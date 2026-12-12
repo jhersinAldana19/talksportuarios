@@ -40,10 +40,6 @@ export function Header({
     { href: "/aliados", texto: t.aliados },
     { href: "/contacto", texto: t.contacto },
   ];
-  const redes = [
-    { href: youtubeUrl, texto: "YouTube" },
-    { href: linkedinUrl, texto: "LinkedIn" },
-  ];
 
   function cerrarMenu() {
     if (menu.current) menu.current.open = false;
@@ -86,6 +82,11 @@ export function Header({
           align-self: center;
           flex: none;
         }
+        .cabecera-marca img {
+          transform-origin: center;
+          transition: transform 0.28s ease;
+        }
+        .cabecera-marca:hover img { transform: scale(1.22); }
         .cabecera-acciones {
           display: flex;
           align-items: center;
@@ -106,8 +107,7 @@ export function Header({
           align-items: center;
           height: auto;
           padding: 0.35rem 0.7rem;
-          border-bottom: 3px solid transparent;
-          color: #ffffff;
+          color: rgb(255 255 255 / 0.72);
           font-family: var(--font-inter), Inter, sans-serif;
           font-style: normal;
           font-weight: 500;
@@ -116,18 +116,11 @@ export function Header({
           letter-spacing: 0;
           text-transform: none;
           white-space: nowrap;
-          transition: color 0.15s ease, border-color 0.15s ease;
+          transition: color 0.15s ease;
         }
-        .cabecera-nav a:hover { color: var(--color-magenta); }
-        .cabecera-nav a[aria-current="page"] {
-          border-bottom-color: var(--color-claro);
-          color: var(--color-claro);
-        }
-        .cabecera-util {
-          display: flex;
-          align-items: center;
-          gap: 0.35rem;
-        }
+        .cabecera-nav a:hover,
+        .cabecera-nav a[aria-current="page"] { color: var(--color-claro); }
+        .cabecera-util { display: none; }
         .cabecera-cta {
           display: none;
           flex: none;
@@ -203,9 +196,101 @@ export function Header({
           outline: 2px solid var(--color-marino);
           outline-offset: 2px;
         }
-        .cabecera-movil-enlace[aria-current="page"] {
-          box-shadow: inset 3px 0 0 var(--color-claro);
-          background: rgb(254 253 253 / 0.08);
+        .cabecera-movil {
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 100%;
+          z-index: 40;
+          min-height: calc(100dvh - 4.5rem);
+          max-height: calc(100dvh - 4.5rem);
+          overflow-y: auto;
+          padding: 2.25rem 1.5rem 1.75rem;
+          background: var(--color-marino);
+        }
+        .cabecera-movil-lista,
+        .cabecera-movil-iconos,
+        .cabecera-movil-idiomas {
+          margin: 0;
+          padding: 0;
+          list-style: none;
+        }
+        .cabecera-movil-lista {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.85rem;
+        }
+        .cabecera-movil-enlace {
+          display: block;
+          padding: 0.15rem 0.75rem;
+          color: var(--color-claro);
+          font-size: 13px;
+          font-weight: 500;
+          line-height: 16px;
+          letter-spacing: 0.08em;
+          text-align: center;
+          text-decoration: none;
+          text-transform: uppercase;
+        }
+        .cabecera-movil-enlace:hover,
+        .cabecera-movil-enlace[aria-current="page"] { color: var(--color-magenta); }
+        .cabecera-movil-iconos {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.35rem;
+          margin-top: 1.75rem;
+        }
+        .cabecera-movil-icono {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 2.5rem;
+          height: 2.5rem;
+          color: var(--color-claro);
+          text-decoration: none;
+        }
+        .cabecera-movil-icono svg { width: 1.25rem; height: 1.25rem; }
+        .cabecera-movil-icono:hover { color: var(--color-magenta); }
+        .cabecera-movil-idiomas {
+          display: flex;
+          justify-content: center;
+          margin-top: 1.35rem;
+          padding-top: 1.25rem;
+          border-top: 1px solid rgb(254 253 253 / 0.15);
+        }
+        .cabecera-movil-idiomas ul {
+          display: flex;
+          gap: 0.15rem;
+          margin: 0;
+          padding: 0.2rem;
+          list-style: none;
+          border: 1px solid rgb(254 253 253 / 0.22);
+          border-radius: 999px;
+        }
+        .cabecera-movil-idiomas a {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-width: 2.6rem;
+          padding: 0.4rem 0.7rem;
+          border-radius: 999px;
+          color: var(--color-claro);
+          font-size: 13px;
+          font-weight: 500;
+          line-height: 16px;
+          letter-spacing: 0.04em;
+          text-decoration: none;
+        }
+        .cabecera-movil-idiomas a[aria-current="true"] {
+          background: var(--color-magenta);
+          color: var(--color-claro);
+        }
+        .cabecera-movil-cta {
+          display: flex;
+          justify-content: center;
+          margin-top: 1.5rem;
         }
         @media (min-width: 1024px) {
           .cabecera-barra { min-height: 4.75rem; }
@@ -214,7 +299,7 @@ export function Header({
             gap: 1.15rem;
           }
           .cabecera-nav { display: block; height: auto; }
-          .cabecera-util { align-items: center; gap: 1rem; padding-bottom: 0; }
+          .cabecera-util { display: flex; align-items: center; gap: 1rem; padding-bottom: 0; }
           .cabecera-cta { display: inline-flex; }
           .cabecera-hamburguesa { display: none; }
         }
@@ -267,21 +352,8 @@ export function Header({
                 <path className="hidden group-open:block" d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
               </svg>
             </summary>
-            <nav
-              aria-label={t.menuMovil}
-              className="hidden border-t border-white/15 px-3 pt-2 pb-3 group-open:block"
-              style={{
-                position: "absolute",
-                left: 0,
-                right: 0,
-                top: "100%",
-                zIndex: 40,
-                maxHeight: "calc(100dvh - 4.5rem)",
-                overflowY: "auto",
-                background: "var(--color-marino)",
-              }}
-            >
-              <ul className="flex flex-col text-sm">
+            <nav aria-label={t.menuMovil} className="cabecera-movil hidden group-open:block">
+              <ul className="cabecera-movil-lista">
                 {enlaces.map((e) => {
                   const activa = rutaActiva(e.href, base);
                   return (
@@ -290,32 +362,90 @@ export function Header({
                         href={rutaDe(idioma, e.href)}
                         aria-current={activa ? "page" : undefined}
                         onClick={cerrarMenu}
-                        className="cabecera-movil-enlace block px-3 py-3 text-sm font-medium hover:bg-white/10"
+                        className="cabecera-movil-enlace"
                       >
                         {e.texto}
                       </Link>
                     </li>
                   );
                 })}
-                {redes.map((red) => (
-                  <li key={red.texto}>
-                    <a href={red.href} target="_blank" rel="noopener" onClick={cerrarMenu} className="block px-3 py-3 hover:bg-white/10">
-                      {red.texto}
-                    </a>
-                  </li>
-                ))}
-                <li className="px-1 py-3">
-                  <a href={whatsappUrl} target="_blank" rel="noopener" onClick={cerrarMenu} className="boton cabecera-unete w-full">
-                    <span>{t.unete}</span>
-                    <IconoWhatsapp />
+              </ul>
+              <ul className="cabecera-movil-iconos">
+                <li>
+                  <Link href="/admin" aria-label={t.panel} className="cabecera-movil-icono" onClick={cerrarMenu}>
+                    <IconoPersona />
+                  </Link>
+                </li>
+                <li>
+                  <a href={youtubeUrl} target="_blank" rel="noopener" aria-label="YouTube" className="cabecera-movil-icono" onClick={cerrarMenu}>
+                    <IconoYoutube />
                   </a>
                 </li>
+                <li>
+                  <a href={whatsappUrl} target="_blank" rel="noopener" aria-label="WhatsApp" className="cabecera-movil-icono" onClick={cerrarMenu}>
+                    <IconoWhatsapp className="h-5 w-5" />
+                  </a>
+                </li>
+                <li>
+                  <a href={linkedinUrl} target="_blank" rel="noopener" aria-label="LinkedIn" className="cabecera-movil-icono" onClick={cerrarMenu}>
+                    <IconoLinkedin />
+                  </a>
+                </li>
+                <li>
+                  <BotonTema sobreOscuro />
+                </li>
               </ul>
+              <div className="cabecera-movil-idiomas">
+                <ul>
+                  <li>
+                    <Link href={rutaDe("es", base)} hrefLang="es" lang="es" onClick={cerrarMenu} aria-current={idioma === "es" ? "true" : undefined}>
+                      ES
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href={rutaDe("en", base)} hrefLang="en" lang="en" onClick={cerrarMenu} aria-current={idioma === "en" ? "true" : undefined}>
+                      EN
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+              <div className="cabecera-movil-cta">
+                <a href={whatsappUrl} target="_blank" rel="noopener" onClick={cerrarMenu} className="boton cabecera-unete">
+                  <span>{t.unete}</span>
+                  <IconoWhatsapp />
+                </a>
+              </div>
             </nav>
           </details>
         </div>
       </div>
     </header>
+  );
+}
+
+function IconoPersona() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <circle cx="12" cy="8" r="3.2" />
+      <path d="M5.5 19.2v-.6a4.2 4.2 0 0 1 4.2-4.2h4.6a4.2 4.2 0 0 1 4.2 4.2v.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function IconoYoutube() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <rect x="3.5" y="6.5" width="17" height="11" rx="2.5" />
+      <path d="M11 10.2v3.6l3-1.8-3-1.8z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function IconoLinkedin() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M6.5 9.2H3.7V20h2.8V9.2zM5.1 3.8a1.65 1.65 0 1 0 0 3.3 1.65 1.65 0 0 0 0-3.3zM20.3 20h-2.8v-5.6c0-1.6-.6-2.5-1.8-2.5-1.1 0-1.8.8-1.8 2.5V20H11V9.2h2.7v1.5c.5-.8 1.5-1.8 3.3-1.8 2.3 0 3.3 1.5 3.3 4.5V20z" />
+    </svg>
   );
 }
 

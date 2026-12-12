@@ -14,9 +14,9 @@ export function FranjaSecciones({ idioma }: { idioma: Idioma }) {
     { texto: t.franjaDirectorio, icono: IconoDirectorio, proximamente: true },
   ];
   return (
-    <nav aria-label={t.secciones} className="bg-marino text-claro">
+    <nav aria-label={t.secciones} className="max-w-full min-w-0 overflow-hidden bg-marino text-claro">
       <style>{`
-        .franja-secciones { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+        .franja-secciones { width: 100%; min-width: 0; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
         .franja-secciones::-webkit-scrollbar { display: none; }
         .franja-secciones > li { flex: 0 0 11rem; width: 11rem; }
         .franja-secciones a:focus-visible {
