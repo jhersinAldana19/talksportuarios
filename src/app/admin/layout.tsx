@@ -111,7 +111,6 @@ export default function LayoutAdmin({ children }: { children: React.ReactNode })
         }
         .formulario-login {
           width: 100%;
-          max-width: 20rem;
           display: flex;
           flex-direction: column;
           align-items: stretch;
@@ -121,6 +120,8 @@ export default function LayoutAdmin({ children }: { children: React.ReactNode })
           width: 100%;
           align-self: stretch;
         }
+        .formulario-login > label,
+        .formulario-login .campo-contrasena { width: 100%; }
         .formulario-corto.es-duo {
           max-width: 42rem;
         }
