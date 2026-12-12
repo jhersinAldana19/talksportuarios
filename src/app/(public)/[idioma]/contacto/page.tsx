@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
 import { FormularioContacto } from "@/components/FormularioContacto";
 import { JsonLd } from "@/components/JsonLd";
+import { ui } from "@/i18n/interfaz";
+import { idiomaDe, ruta, type ParamsIdioma } from "@/lib/idioma";
+import { metas } from "@/lib/metas";
 import { SITIO } from "@/lib/sitio";
 import { obtenerContacto } from "@/services/configuracion";
 
-export const metadata: Metadata = {
-  title: "Contacto",
-  description:
-    "Escríbele a Talks Portuarios: comunidad, eventos o una alianza. También puedes escribir por WhatsApp.",
-  alternates: { canonical: "/contacto" },
-  openGraph: { url: "/contacto" },
-};
+export const instant = false;
 
-export default async function PaginaContacto() {
+export async function generateMetadata({ params }: ParamsIdioma): Promise<Metadata> {
+  const idioma = idiomaDe((await params).idioma);
+  const t = ui(idioma);
+  return metas(idioma, "/contacto", t.contacto, t.descripcionContacto);
+}
+
+export default async function PaginaContacto({ params }: ParamsIdioma) {
+  const idioma = idiomaDe((await params).idioma);
+  const t = ui(idioma);
   const contacto = await obtenerContacto();
   const telefono = contacto.whatsappNumero.replace(/\s/g, "");
 
@@ -22,8 +27,8 @@ export default async function PaginaContacto() {
         datos={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
-          name: "Contacto",
-          url: `${SITIO.url}/contacto`,
+          name: t.contacto,
+          url: `${SITIO.url}${ruta(idioma, "/contacto")}`,
           mainEntity: {
             "@type": "Organization",
             name: SITIO.nombre,
@@ -112,18 +117,18 @@ export default async function PaginaContacto() {
             .contacto-datos { order: 0; padding-top: 0.35rem; }
           }
         `}</style>
-        <h1>Contacto</h1>
+        <h1>{t.contacto}</h1>
         <div className="contacto-pagina">
           <section className="contacto-ficha" aria-labelledby="escribenos">
-            <h2 id="escribenos">Escríbenos</h2>
-            <p className="bajada">Déjanos tus datos y te respondemos.</p>
-            <FormularioContacto />
+            <h2 id="escribenos">{t.escribenos}</h2>
+            <p className="bajada">{t.contactoBajada}</p>
+            <FormularioContacto idioma={idioma} />
           </section>
           <aside className="contacto-datos">
             <div className="contacto-dato">
               <IconoTelefono />
               <div>
-                <h2>Teléfono</h2>
+                <h2>{t.telefono}</h2>
                 <a href={`tel:${telefono}`}>{contacto.whatsappNumero}</a>
               </div>
             </div>
@@ -132,15 +137,15 @@ export default async function PaginaContacto() {
               <div>
                 <h2>WhatsApp</h2>
                 <a href={contacto.whatsappUrl} target="_blank" rel="noopener">
-                  Escribir por WhatsApp
+                  {t.escribirWhatsapp}
                 </a>
               </div>
             </div>
             <div className="contacto-dato">
               <IconoSede />
               <div>
-                <h2>Sede</h2>
-                <p>{SITIO.ciudad}, Perú</p>
+                <h2>{t.sede}</h2>
+                <p>{t.sedeLinea}</p>
               </div>
             </div>
           </aside>

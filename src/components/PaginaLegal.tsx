@@ -2,11 +2,11 @@ import type { ReactNode } from "react";
 
 export function PaginaLegal({
   titulo,
-  actualizado,
+  vigente,
   children,
 }: {
   titulo: string;
-  actualizado: string;
+  vigente: string;
   children: ReactNode;
 }) {
   return (
@@ -48,7 +48,7 @@ export function PaginaLegal({
         }
       `}</style>
       <h1>{titulo}</h1>
-      <p className="fecha">Vigente desde el {actualizado}.</p>
+      <p className="fecha">{vigente}</p>
       {children}
     </article>
   );

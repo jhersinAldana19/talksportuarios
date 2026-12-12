@@ -1,24 +1,36 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { ui } from "@/i18n/interfaz";
+import { idiomaDe, ruta, type Idioma, type ParamsIdioma } from "@/lib/idioma";
+import { metas } from "@/lib/metas";
 import { SITIO } from "@/lib/sitio";
 import { listarAliadosPublicados } from "@/services/aliados";
+import { traducirTexto } from "@/services/traduccion";
 
-export const metadata: Metadata = {
-  title: "Aliados",
-  description:
-    "Organizaciones que forman y acompañan a la comunidad de Talks Portuarios: cursos, becas y encuentros del sector marítimo-portuario.",
-  alternates: { canonical: "/aliados" },
-  openGraph: { url: "/aliados" },
-};
+export const instant = false;
 
-export default async function AliadosPage() {
-  const aliados = await listarAliadosPublicados();
+export async function generateMetadata({ params }: ParamsIdioma): Promise<Metadata> {
+  const idioma = idiomaDe((await params).idioma);
+  const t = ui(idioma);
+  return metas(idioma, "/aliados", t.aliados, t.descripcionAliados);
+}
+
+export default async function AliadosPage({ params }: ParamsIdioma) {
+  const idioma = idiomaDe((await params).idioma);
+  const t = ui(idioma);
+  const publicados = await listarAliadosPublicados();
+  const aliados = await Promise.all(
+    publicados.map(async (aliado) => ({
+      ...aliado,
+      frase: aliado.frase ? await traducirTexto(idioma, aliado.frase) : aliado.frase,
+    })),
+  );
 
   const listado = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Aliados de Talks Portuarios",
+    name: t.aliados,
     itemListElement: aliados.flatMap((aliado, indice) =>
       aliado.slug
         ? [
@@ -28,7 +40,7 @@ export default async function AliadosPage() {
               item: {
                 "@type": "Organization",
                 name: aliado.nombre,
-                url: `${SITIO.url}/aliados/${aliado.slug}`,
+                url: `${SITIO.url}${ruta(idioma, `/aliados/${aliado.slug}`)}`,
               },
             },
           ]
@@ -142,25 +154,31 @@ export default async function AliadosPage() {
       {aliados.length > 0 && <JsonLd datos={listado} />}
 
       <header>
-        <h1 className="font-light text-titulo">Aliados</h1>
-        <p className="text-texto/80">Cursos y becas para la comunidad.</p>
+        <h1 className="font-light text-titulo">{t.aliados}</h1>
+        <p className="text-texto/80">{t.aliadosBajada}</p>
       </header>
 
       {aliados.length > 0 ? (
-        <Listado aliados={aliados} />
+        <Listado aliados={aliados} idioma={idioma} />
       ) : (
-        <p className="text-texto/75">Pronto presentaremos a los aliados de la comunidad.</p>
+        <p className="text-texto/75">{t.aliadosVacio}</p>
       )}
     </div>
   );
 }
 
-function Listado({ aliados }: { aliados: Awaited<ReturnType<typeof listarAliadosPublicados>> }) {
+function Listado({
+  aliados,
+  idioma,
+}: {
+  aliados: Awaited<ReturnType<typeof listarAliadosPublicados>>;
+  idioma: Idioma;
+}) {
   return (
     <ul className="aliados-lista">
       {aliados.map((aliado) => (
         <li key={aliado.id}>
-          <Tarjeta aliado={aliado} />
+          <Tarjeta aliado={aliado} idioma={idioma} />
         </li>
       ))}
     </ul>
@@ -169,11 +187,14 @@ function Listado({ aliados }: { aliados: Awaited<ReturnType<typeof listarAliados
 
 function Tarjeta({
   aliado,
+  idioma,
 }: {
   aliado: Awaited<ReturnType<typeof listarAliadosPublicados>>[number];
+  idioma: Idioma;
 }) {
+  const t = ui(idioma);
   return (
-    <Link href={`/aliados/${aliado.slug}`} className="aliado-destacado group">
+    <Link href={ruta(idioma, `/aliados/${aliado.slug}`)} className="aliado-destacado group">
       {aliado.logoUrl && <img src={aliado.logoUrl} alt="" />}
       <span className="min-w-0">
         {aliado.frase ? (
@@ -184,7 +205,7 @@ function Tarjeta({
         ) : (
           <span className="titulo">{aliado.nombre}</span>
         )}
-        {aliado.relacionComercial && <span className="patrocinado">Contenido patrocinado</span>}
+        {aliado.relacionComercial && <span className="patrocinado">{t.contenidoPatrocinado}</span>}
       </span>
     </Link>
   );

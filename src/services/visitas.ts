@@ -1,12 +1,19 @@
+import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
 
-function diaLima(fecha = new Date()) {
+function diaLima(fecha: Date) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Lima" }).format(fecha);
+}
+
+/** Día civil en Lima. `connection()` evita que Next.js congele `new Date()` al prerenderizar. */
+async function hoyLima() {
+  await connection();
+  return diaLima(new Date());
 }
 
 /** Suma una visita al día de hoy en Lima. La llama el sitio público, una vez por sesión. */
 export async function registrarVisitaSitio(pais: string | null) {
-  const fecha = diaLima();
+  const fecha = await hoyLima();
   await prisma.visitaSitio.upsert({
     where: { fecha },
     create: { fecha, total: 1 },
@@ -23,7 +30,7 @@ export async function registrarVisitaSitio(pais: string | null) {
 /** Total histórico y lo acumulado en el mes en curso (Lima). */
 export async function resumenVisitasSitio() {
   const filas = await prisma.visitaSitio.findMany();
-  const mes = diaLima().slice(0, 7);
+  const mes = (await hoyLima()).slice(0, 7);
   let total = 0;
   let esteMes = 0;
   for (const fila of filas) {
@@ -40,7 +47,7 @@ function diaDesde(iso: string, dias: number) {
 
 /** Los últimos 30 días, con cero donde no hubo visitas. */
 export async function visitasPorDia() {
-  const hoy = diaLima();
+  const hoy = await hoyLima();
   const inicio = diaDesde(hoy, -29);
   const filas = await prisma.visitaSitio.findMany({ where: { fecha: { gte: inicio } } });
   const porDia = new Map(filas.map((fila) => [fila.fecha, fila.total]));
@@ -111,7 +118,7 @@ export function rutaPublica(ruta: string) {
 
 /** Suma una apertura de esa página en el día de hoy. */
 export async function registrarVisitaPagina(ruta: string) {
-  const fecha = diaLima();
+  const fecha = await hoyLima();
   await prisma.visitaPagina.upsert({
     where: { fecha_ruta: { fecha, ruta } },
     create: { fecha, ruta, total: 1 },

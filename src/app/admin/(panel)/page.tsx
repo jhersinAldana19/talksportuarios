@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { EsqueletoInicio } from "@/components/admin/EsqueletoAdmin";
 import { BotonExportarPdf } from "@/components/admin/BotonExportarPdf";
@@ -38,6 +39,7 @@ export default function PaginaInicio({
 }
 
 async function Inicio({ searchParams }: { searchParams: Promise<{ vista?: string }> }) {
+  await connection();
   const { vista } = await searchParams;
   const audiencia = vista === "audiencia";
   const [talks, eventos, invitados, partners, visitas, noticias, visitasNoticias, pendientes, visitasSitio, paises, dias, paginas] =

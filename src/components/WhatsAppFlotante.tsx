@@ -8,13 +8,13 @@ export function IconoWhatsapp({ className = "h-6 w-6" }: { className?: string })
 }
 
 // Botón flotante visible en todas las páginas públicas.
-export function WhatsAppFlotante({ href }: { href: string }) {
+export function WhatsAppFlotante({ href, etiqueta }: { href: string; etiqueta: string }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener"
-      aria-label="Escríbenos por WhatsApp"
+      aria-label={etiqueta}
       className="fixed right-4 bottom-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-marino"
     >
       <IconoWhatsapp className="h-8 w-8" />

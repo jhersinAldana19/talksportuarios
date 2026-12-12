@@ -11,26 +11,32 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     listarSlugsNoticias(),
   ]);
 
-  return [
-    { url: SITIO.url, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITIO.url}/talks`, changeFrequency: "weekly", priority: 0.8 },
-    ...talks.map((slug) => ({ url: `${SITIO.url}/talks/${slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),
-    { url: `${SITIO.url}/noticias`, changeFrequency: "weekly", priority: 0.8 },
-    ...noticias.map((slug) => ({
-      url: `${SITIO.url}/noticias/${slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
-    { url: `${SITIO.url}/eventos`, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITIO.url}/formacion`, changeFrequency: "weekly", priority: 0.7 },
-    { url: `${SITIO.url}/aliados`, changeFrequency: "weekly", priority: 0.6 },
-    { url: `${SITIO.url}/contacto`, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${SITIO.url}/terminos`, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${SITIO.url}/politica-de-seguridad`, changeFrequency: "yearly", priority: 0.3 },
-    ...aliados.map((slug) => ({
-      url: `${SITIO.url}/aliados/${slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
+  const fijas = [
+    "",
+    "/talks",
+    "/noticias",
+    "/eventos",
+    "/formacion",
+    "/aliados",
+    "/contacto",
+    "/terminos",
+    "/politica-de-seguridad",
+    ...talks.map((slug) => `/talks/${slug}`),
+    ...noticias.map((slug) => `/noticias/${slug}`),
+    ...aliados.map((slug) => `/aliados/${slug}`),
   ];
+
+  return fijas.flatMap((path) => {
+    const es = `${SITIO.url}${path}`;
+    const en = `${SITIO.url}${path === "" ? "/en" : `/en${path}`}`;
+    const comun = {
+      changeFrequency: (path === "" || path.split("/").length === 2 ? "weekly" : "monthly") as "weekly" | "monthly",
+      priority: path === "" ? 1 : 0.7,
+      alternates: { languages: { "es-PE": es, en } },
+    };
+    return [
+      { url: es, ...comun },
+      { url: en, ...comun },
+    ];
+  });
 }

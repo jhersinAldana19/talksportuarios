@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ETIQUETA_SERIE, formatearDuracion, miniaturaYoutube, partesFecha } from "@/lib/formato";
+import { ui } from "@/i18n/interfaz";
+import { etiquetaSerie, formatearDuracion, miniaturaYoutube, partesFecha } from "@/lib/formato";
+import { ruta, type Idioma } from "@/lib/idioma";
 import type { Serie } from "@/generated/prisma/enums";
 
 // Datos mínimos que necesita la tarjeta (objetos planos: también se usa desde un Client Component).
@@ -16,18 +18,27 @@ export type TalkResumen = {
   invitados: { nombre: string }[];
 };
 
-export function TalkCard({ talk, prioridad = false }: { talk: TalkResumen; prioridad?: boolean }) {
+export function TalkCard({
+  talk,
+  idioma,
+  prioridad = false,
+}: {
+  talk: TalkResumen;
+  idioma: Idioma;
+  prioridad?: boolean;
+}) {
+  const t = ui(idioma);
   // Mediodía Lima: misma fecha civil que fechaPublicacion (YouTube), sin new Date() "ahora".
   const fecha = new Date(`${talk.fechaPublicacion}T12:00:00-05:00`);
-  const { dia, mes } = partesFecha(fecha);
-  const serie = ETIQUETA_SERIE[talk.serie];
-  const edicion = talk.edicion ? `${talk.edicion}.ª edición` : null;
+  const { dia, mes } = partesFecha(fecha, idioma);
+  const serie = etiquetaSerie(talk.serie, idioma);
+  const edicion = talk.edicion ? t.edicion(talk.edicion) : null;
   const invitados = talk.invitados.map((i) => i.nombre).join(", ");
 
   return (
     <article className="talk-tarjeta">
       <Link
-        href={`/talks/${talk.slug}`}
+        href={ruta(idioma, `/talks/${talk.slug}`)}
         className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-magenta"
       >
         {/* hqdefault.jpg es 4:3 con bandas negras; 16:9 las recorta y deja el afiche. */}
@@ -49,18 +60,18 @@ export function TalkCard({ talk, prioridad = false }: { talk: TalkResumen; prior
                 {serie}
                 {edicion ? ` · ${edicion}` : ""}
               </p>
-              {talk.patrocinado ? <p className="talk-patrocinio">Contenido patrocinado</p> : null}
+              {talk.patrocinado ? <p className="talk-patrocinio">{t.contenidoPatrocinado}</p> : null}
             </div>
             <ul className="talk-cuando">
               <li>
                 <Icono d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z" />
                 <time dateTime={talk.fechaPublicacion}>
-                  {dia} {mes.toLocaleLowerCase("es-PE")}
+                  {dia} {idioma === "en" ? mes : mes.toLocaleLowerCase("es-PE")}
                 </time>
               </li>
               <li>
                 <Icono d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z" />
-                <span>{formatearDuracion(talk.duracionMin)}</span>
+                <span>{formatearDuracion(talk.duracionMin, idioma)}</span>
               </li>
             </ul>
           </div>

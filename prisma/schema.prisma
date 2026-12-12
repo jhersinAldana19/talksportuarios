@@ -386,3 +386,14 @@ model Imagen {
   bytes     Int
   createdAt DateTime @default(now())
 }
+
+/// Inglés de un texto ya publicado en español. No es una nota nueva: es la vista
+/// en inglés de lo que un humano publicó. La clave es el hash del texto original.
+model Traduccion {
+  clave     String
+  idioma    String
+  texto     String   @db.Text
+  createdAt DateTime @default(now())
+
+  @@id([clave, idioma])
+}

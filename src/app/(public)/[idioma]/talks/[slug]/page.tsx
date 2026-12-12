@@ -11,8 +11,12 @@ import {
   formatearFecha,
   miniaturaYoutube,
 } from "@/lib/formato";
+import { ui } from "@/i18n/interfaz";
+import { idiomaDe, ruta, type ParamsIdiomaSlug } from "@/lib/idioma";
+import { metas } from "@/lib/metas";
 import { SITIO } from "@/lib/sitio";
 import { listarSlugsTalks, obtenerTalkPorSlug } from "@/services/talks";
+import { traducirTexto } from "@/services/traduccion";
 
 // Prerenderiza en el build una página por cada Talk publicado.
 // Un Talk nuevo se genera en su primera visita (y queda en caché).
@@ -21,30 +25,48 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/talks/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
+export const instant = false;
+
+export async function generateMetadata({ params }: ParamsIdiomaSlug): Promise<Metadata> {
+  const { slug, idioma: idiomaParam } = await params;
+  const idioma = idiomaDe(idiomaParam);
   const talk = await obtenerTalkPorSlug(slug);
   if (!talk) return {};
 
-  const url = `/talks/${talk.slug}`;
+  const [titulo, resumen] = await Promise.all([
+    traducirTexto(idioma, talk.titulo),
+    traducirTexto(idioma, talk.resumen),
+  ]);
+  const base = metas(idioma, `/talks/${talk.slug}`, titulo, resumen);
   return {
-    title: talk.titulo,
-    description: talk.resumen,
-    alternates: { canonical: url },
+    ...base,
     openGraph: {
+      ...base.openGraph,
       type: "video.other",
-      url,
-      title: talk.titulo,
-      description: talk.resumen,
       images: [{ url: miniaturaYoutube(talk.youtubeId), width: 480, height: 360 }],
     },
   };
 }
 
-export default async function TalkPage({ params }: PageProps<"/talks/[slug]">) {
-  const { slug } = await params;
-  const talk = await obtenerTalkPorSlug(slug);
-  if (!talk) notFound();
+export default async function TalkPage({ params }: ParamsIdiomaSlug) {
+  const { slug, idioma: idiomaParam } = await params;
+  const idioma = idiomaDe(idiomaParam);
+  const t = ui(idioma);
+  const encontrado = await obtenerTalkPorSlug(slug);
+  if (!encontrado) notFound();
+  const [titulo, resumen, ...puntos] = await Promise.all([
+    traducirTexto(idioma, encontrado.titulo),
+    traducirTexto(idioma, encontrado.resumen),
+    ...encontrado.puntosClave.map((punto) => traducirTexto(idioma, punto)),
+  ]);
+  const tags = await Promise.all(encontrado.tags.map((tag) => traducirTexto(idioma, tag)));
+  const cargos = await Promise.all(
+    encontrado.invitados.map(async (invitado) => ({
+      ...invitado,
+      cargo: invitado.cargo ? await traducirTexto(idioma, invitado.cargo) : invitado.cargo,
+    })),
+  );
+  const talk = { ...encontrado, titulo, resumen, puntosClave: puntos, tags, invitados: cargos };
 
   const videoObject = {
     "@context": "https://schema.org",
@@ -56,8 +78,8 @@ export default async function TalkPage({ params }: PageProps<"/talks/[slug]">) {
     duration: duracionISO(talk.duracionMin),
     embedUrl: `https://www.youtube.com/embed/${talk.youtubeId}`,
     contentUrl: `https://www.youtube.com/watch?v=${talk.youtubeId}`,
-    url: `${SITIO.url}/talks/${talk.slug}`,
-    inLanguage: "es-PE",
+    url: `${SITIO.url}${ruta(idioma, `/talks/${talk.slug}`)}`,
+    inLanguage: idioma === "en" ? "en" : "es-PE",
     keywords: talk.tags.join(", "),
     publisher: { "@type": "Organization", name: SITIO.nombre, url: SITIO.url },
     ...(talk.invitados.length > 0 && {
@@ -70,12 +92,12 @@ export default async function TalkPage({ params }: PageProps<"/talks/[slug]">) {
       <RegistrarVisitaTalk slug={talk.slug} />
       <JsonLd datos={videoObject} />
 
-      <nav aria-label="Ruta" className="mb-6 text-sm">
+      <nav aria-label={t.ruta} className="mb-6 text-sm">
         <Link
-          href="/talks"
+          href={ruta(idioma, "/talks")}
           className="font-medium text-titulo underline decoration-titulo/30 underline-offset-4 hover:decoration-magenta focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-magenta"
         >
-          Todos los Talks
+          {t.todosLosTalks}
         </Link>
       </nav>
 
@@ -84,23 +106,22 @@ export default async function TalkPage({ params }: PageProps<"/talks/[slug]">) {
           {talk.titulo}
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-texto/70">
-          {etiquetaSerieEdicion(talk.serie, talk.edicion)}.{" "}
+          {etiquetaSerieEdicion(talk.serie, talk.edicion, idioma)}.{" "}
           <time dateTime={talk.fechaPublicacion.toISOString()}>
-            {formatearFecha(talk.fechaPublicacion)}
+            {formatearFecha(talk.fechaPublicacion, idioma)}
           </time>
-          . {formatearDuracion(talk.duracionMin)}.
+          . {formatearDuracion(talk.duracionMin, idioma)}.
         </p>
         {talk.patrocinado && (
-          <p className="mt-2 text-sm font-medium text-magenta">Contenido patrocinado</p>
+          <p className="mt-2 text-sm font-medium text-magenta">{t.contenidoPatrocinado}</p>
         )}
       </header>
 
-      <VideoYoutube youtubeId={talk.youtubeId} titulo={talk.titulo} />
+      <VideoYoutube youtubeId={talk.youtubeId} titulo={talk.titulo} reproducir={t.reproducir(talk.titulo)} />
 
       {talk.contenidoProvisional && (
         <p className="mt-6 max-w-prose text-sm leading-relaxed text-texto/80">
-          <strong className="font-semibold text-titulo">Resumen provisional.</strong> Este resumen
-          y sus puntos clave se completarán con la transcripción del Talk.
+          <strong className="font-semibold text-titulo">{t.resumenProvisional}</strong> {t.resumenProvisionalCuerpo}
         </p>
       )}
 
@@ -108,7 +129,7 @@ export default async function TalkPage({ params }: PageProps<"/talks/[slug]">) {
         <div className="space-y-8">
           <section aria-labelledby="titulo-resumen">
             <h2 id="titulo-resumen" className="mb-3 text-xl font-semibold text-titulo">
-              Resumen
+              {t.resumen}
             </h2>
             <p className="max-w-prose leading-relaxed text-texto/90">{talk.resumen}</p>
           </section>
@@ -116,7 +137,7 @@ export default async function TalkPage({ params }: PageProps<"/talks/[slug]">) {
           {talk.puntosClave.length > 0 && (
             <section aria-labelledby="titulo-puntos">
               <h2 id="titulo-puntos" className="mb-3 text-xl font-semibold text-titulo">
-                Puntos clave
+                {t.puntosClave}
               </h2>
               <ul className="max-w-prose list-disc space-y-2 pl-5 text-texto/90">
                 {talk.puntosClave.map((p) => (
@@ -131,7 +152,7 @@ export default async function TalkPage({ params }: PageProps<"/talks/[slug]">) {
           {talk.invitados.length > 0 && (
             <section aria-labelledby="titulo-invitados">
               <h2 id="titulo-invitados" className="text-base font-semibold text-titulo">
-                {talk.invitados.length === 1 ? "Invitado" : "Invitados"}
+                {talk.invitados.length === 1 ? t.invitado : t.invitados}
               </h2>
               <ul className="mt-3 space-y-4">
                 {talk.invitados.map((i) => (
@@ -151,7 +172,7 @@ export default async function TalkPage({ params }: PageProps<"/talks/[slug]">) {
           {talk.tags.length > 0 && (
             <section aria-labelledby="titulo-temas">
               <h2 id="titulo-temas" className="text-base font-semibold text-titulo">
-                Temas
+                {t.temas}
               </h2>
               <ul className="mt-3 space-y-1 text-sm text-texto/80">
                 {talk.tags.map((t) => (
@@ -167,7 +188,7 @@ export default async function TalkPage({ params }: PageProps<"/talks/[slug]">) {
             rel="noopener"
             className="enlace"
           >
-            Ver en YouTube
+            {t.verYoutube}
           </a>
         </aside>
       </div>

@@ -11,7 +11,7 @@ const globalParaPrisma = globalThis as unknown as {
   prismaTalks?: PrismaClient;
   prismaTalksRev?: string;
 };
-const PRISMA_REV = "visitas-pagina-1";
+const PRISMA_REV = "pool-8";
 
 function crearCliente() {
   // En Vercel/serverless preferir el pooler; en local basta DATABASE_URL.
@@ -19,10 +19,16 @@ function crearCliente() {
   if (!connectionString) {
     throw new Error("Falta DATABASE_URL_POOLED o DATABASE_URL");
   }
-  // Pool pequeño: el build de Next abre varios workers y los poolers
-  // (Supabase / Prisma Postgres) suelen limitar a ~15 sesiones.
-  const adapter = new PrismaPg({ connectionString, max: 1 });
+  // El build abre varios workers: una conexión por worker para no pasar el tope
+  // del pooler. En el servidor (y en local) el inicio pide varias lecturas a la
+  // vez; con una sola, Next en desarrollo las toma por un bloqueo y corta la página.
+  const enBuild = process.env.NEXT_PHASE === "phase-production-build";
+  const adapter = new PrismaPg({ connectionString, max: enBuild ? 1 : 8 });
   return new PrismaClient({ adapter });
+}
+
+if (globalParaPrisma.prismaTalks && globalParaPrisma.prismaTalksRev !== PRISMA_REV) {
+  void globalParaPrisma.prismaTalks.$disconnect();
 }
 
 export const prisma =

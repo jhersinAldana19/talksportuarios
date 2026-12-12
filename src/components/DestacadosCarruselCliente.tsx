@@ -6,9 +6,33 @@ import { useEffect, useId, useState } from "react";
 import { esHostNextImage } from "@/lib/imagenes";
 import type { DestacadoSlide } from "@/services/destacados";
 
+export type TextosCarrusel = {
+  region: string;
+  carrusel: string;
+  diapositiva: string;
+  anterior: string;
+  siguiente: string;
+  pausar: string;
+  reanudar: string;
+  pausa: string;
+  reanudarCorto: string;
+  diapositivas: string;
+  patrocinado: string;
+  /** Palabra entre el número y el total: "de" / "of". */
+  posicion: string;
+  /** Texto antes del número: "Ir a diapositiva" / "Go to slide". */
+  ir: string;
+};
+
 const INTERVALO_MS = 6000;
 
-export function DestacadosCarruselCliente({ slides }: { slides: DestacadoSlide[] }) {
+export function DestacadosCarruselCliente({
+  slides,
+  textos,
+}: {
+  slides: DestacadoSlide[];
+  textos: TextosCarrusel;
+}) {
   const baseId = useId();
   const [indice, setIndice] = useState(0);
   const [pausado, setPausado] = useState(false);
@@ -45,8 +69,8 @@ export function DestacadosCarruselCliente({ slides }: { slides: DestacadoSlide[]
     <div
       className="destacados"
       role="region"
-      aria-roledescription="carrusel"
-      aria-label="Destacados"
+      aria-roledescription={textos.carrusel}
+      aria-label={textos.region}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
     >
@@ -55,6 +79,7 @@ export function DestacadosCarruselCliente({ slides }: { slides: DestacadoSlide[]
         .destacados-escenario {
           position: relative;
           aspect-ratio: 16 / 9;
+          max-height: 22rem;
           overflow: hidden;
           background: var(--color-marino);
         }
@@ -163,8 +188,8 @@ export function DestacadosCarruselCliente({ slides }: { slides: DestacadoSlide[]
               id={`${baseId}-slide-${i}`}
               className={`destacados-slide${activa ? " es-activa" : ""}`}
               role="group"
-              aria-roledescription="diapositiva"
-              aria-label={`${i + 1} de ${slides.length}`}
+              aria-roledescription={textos.diapositiva}
+              aria-label={`${i + 1} ${textos.posicion} ${slides.length}`}
               aria-hidden={!activa}
             >
               {esHostNextImage(slide.imagen) ? (
@@ -191,7 +216,7 @@ export function DestacadosCarruselCliente({ slides }: { slides: DestacadoSlide[]
         })}
       </div>
       <div className="destacados-pie">
-        {actual.patrocinado && <span className="destacados-etiqueta">Patrocinado</span>}
+        {actual.patrocinado && <span className="destacados-etiqueta">{textos.patrocinado}</span>}
         <p className="destacados-titulo">{actual.titulo}</p>
         {actual.externo ? (
           <a href={actual.href} target="_blank" rel="noopener" className="boton">
@@ -207,10 +232,10 @@ export function DestacadosCarruselCliente({ slides }: { slides: DestacadoSlide[]
       {slides.length > 1 && (
         <div className="destacados-controles">
           <div className="destacados-flechas">
-            <button type="button" className="destacados-btn" onClick={() => ir(-1)} aria-label="Anterior">
+            <button type="button" className="destacados-btn" onClick={() => ir(-1)} aria-label={textos.anterior}>
               ‹
             </button>
-            <button type="button" className="destacados-btn" onClick={() => ir(1)} aria-label="Siguiente">
+            <button type="button" className="destacados-btn" onClick={() => ir(1)} aria-label={textos.siguiente}>
               ›
             </button>
             {!reducirMovimiento && (
@@ -219,13 +244,13 @@ export function DestacadosCarruselCliente({ slides }: { slides: DestacadoSlide[]
                 className="destacados-btn"
                 onClick={() => setPausado((p) => !p)}
                 aria-pressed={pausado}
-                aria-label={pausado ? "Reanudar carrusel" : "Pausar carrusel"}
+                aria-label={pausado ? textos.reanudar : textos.pausar}
               >
-                {pausado ? "Reanudar" : "Pausa"}
+                {pausado ? textos.reanudarCorto : textos.pausa}
               </button>
             )}
           </div>
-          <div className="destacados-puntos" role="tablist" aria-label="Diapositivas">
+          <div className="destacados-puntos" role="tablist" aria-label={textos.diapositivas}>
             {slides.map((slide, i) => (
               <button
                 key={slide.id}
@@ -235,7 +260,7 @@ export function DestacadosCarruselCliente({ slides }: { slides: DestacadoSlide[]
                 aria-controls={`${baseId}-slide-${i}`}
                 className={`destacados-punto${i === indice ? " es-activo" : ""}`}
                 onClick={() => setIndice(i)}
-                aria-label={`Ir a diapositiva ${i + 1}`}
+                aria-label={`${textos.ir} ${i + 1}`}
               />
             ))}
           </div>

@@ -9,7 +9,6 @@ import { borrarImagenSubida, limpiarImagenReemplazada } from "@/services/imagene
 import { imagenUsableParaCarrusel } from "@/lib/imagenes";
 import { MARCA_OFICIAL } from "@/lib/marca";
 import { prisma } from "@/lib/prisma";
-import { obtenerMarca } from "@/services/configuracion";
 
 const MAX_PUBLICOS = 4;
 
@@ -220,6 +219,16 @@ function aSlide(fila: DestacadoAdmin, heroUrl: string = MARCA_OFICIAL.heroUrl): 
   return null;
 }
 
+/** Lectura directa: no llama a `obtenerMarca()`, que la página también pide y Next no deja compartir. */
+async function urlHero(): Promise<string> {
+  if (!prisma.configuracionSitio) return MARCA_OFICIAL.heroUrl;
+  const fila = await prisma.configuracionSitio.findUnique({
+    where: { id: "sitio" },
+    select: { heroUrl: true },
+  });
+  return fila?.heroUrl || MARCA_OFICIAL.heroUrl;
+}
+
 async function slidesAutomaticos(hoy: string): Promise<DestacadoSlide[]> {
   const desde = new Date(`${hoy}T00:00:00-05:00`);
 
@@ -247,10 +256,10 @@ async function slidesAutomaticos(hoy: string): Promise<DestacadoSlide[]> {
   ]);
 
   const slides: DestacadoSlide[] = [];
-  const marca = await obtenerMarca();
+  const heroUrl = await urlHero();
   const hero = {
-    imagen: marca.heroUrl || MARCA_OFICIAL.heroUrl,
-    imagenExterna: Boolean(marca.heroUrl?.startsWith("http")),
+    imagen: heroUrl,
+    imagenExterna: heroUrl.startsWith("http"),
   };
 
   if (talk) {
@@ -317,15 +326,14 @@ export async function listarDestacadosInicio(): Promise<DestacadoSlide[]> {
 
   // new Date() debe quedar dentro de esta función con 'use cache' (Next 16).
   const hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Lima" }).format(new Date());
-  const [filas, marca] = await Promise.all([
+  const [filas, heroUrl] = await Promise.all([
     prisma.destacado.findMany({
       where: { activo: true },
       orderBy: [{ orden: "asc" }, { createdAt: "asc" }],
       include: incluirAdmin,
     }),
-    obtenerMarca(),
+    urlHero(),
   ]);
-  const heroUrl = marca.heroUrl || MARCA_OFICIAL.heroUrl;
 
   const slides = filas
     .filter((fila) => vigenteEn(fila.fechaDesde, fila.fechaHasta, hoy))

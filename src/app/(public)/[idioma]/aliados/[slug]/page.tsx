@@ -4,34 +4,38 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { ListaCursos } from "@/components/ListaCursos";
 import { Logo } from "@/components/Logo";
+import { ui } from "@/i18n/interfaz";
 import { obtenerContacto, obtenerMarca } from "@/services/configuracion";
 import { formatearFecha } from "@/lib/formato";
+import { idiomaDe, ruta, type ParamsIdiomaSlug } from "@/lib/idioma";
+import { metas } from "@/lib/metas";
 import { SITIO } from "@/lib/sitio";
 import { enlaceConUtm } from "@/lib/utm";
 import { listarSlugsAliados, obtenerAliadoPorSlug } from "@/services/aliados";
+import { traducirTexto } from "@/services/traduccion";
 
 export async function generateStaticParams() {
   const slugs = await listarSlugsAliados();
   return slugs.map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
+export const instant = false;
+
+export async function generateMetadata({ params }: ParamsIdiomaSlug): Promise<Metadata> {
+  const { slug, idioma: idiomaParam } = await params;
+  const idioma = idiomaDe(idiomaParam);
   const aliado = await obtenerAliadoPorSlug(slug);
   if (!aliado?.slug) return {};
 
-  const description = aliado.frase ?? aliado.descripcion ?? `Alianza de Talks Portuarios con ${aliado.nombre}.`;
-  const url = `/aliados/${aliado.slug}`;
-  return {
-    title: `${SITIO.nombre} × ${aliado.nombre}`,
-    description,
-    alternates: { canonical: url },
-    openGraph: { url, title: `${SITIO.nombre} × ${aliado.nombre}`, description },
-  };
+  const crudo = aliado.frase ?? aliado.descripcion ?? `Alianza de Talks Portuarios con ${aliado.nombre}.`;
+  const description = await traducirTexto(idioma, crudo);
+  return metas(idioma, `/aliados/${aliado.slug}`, `${SITIO.nombre} × ${aliado.nombre}`, description);
 }
 
-export default async function AliadoPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+export default async function AliadoPage({ params }: ParamsIdiomaSlug) {
+  const { slug, idioma: idiomaParam } = await params;
+  const idioma = idiomaDe(idiomaParam);
+  const t = ui(idioma);
   const [aliado, marca, contacto] = await Promise.all([
     obtenerAliadoPorSlug(slug),
     obtenerMarca(),
@@ -39,8 +43,27 @@ export default async function AliadoPage({ params }: { params: Promise<{ slug: s
   ]);
   if (!aliado?.slug) notFound();
   const slugAliado = aliado.slug;
+  const [frase, descripcion, beneficios, cursosVista, becasVista] = await Promise.all([
+    aliado.frase ? traducirTexto(idioma, aliado.frase) : Promise.resolve(aliado.frase),
+    aliado.descripcion ? traducirTexto(idioma, aliado.descripcion) : Promise.resolve(aliado.descripcion),
+    Promise.all(aliado.beneficios.map((beneficio) => traducirTexto(idioma, beneficio))),
+    Promise.all(
+      aliado.cursos.map(async (curso) => ({
+        ...curso,
+        titulo: await traducirTexto(idioma, curso.titulo),
+        resumen: curso.resumen ? await traducirTexto(idioma, curso.resumen) : curso.resumen,
+      })),
+    ),
+    Promise.all(
+      aliado.becas.map(async (beca) => ({
+        ...beca,
+        titulo: await traducirTexto(idioma, beca.titulo),
+        descripcion: await traducirTexto(idioma, beca.descripcion),
+      })),
+    ),
+  ]);
 
-  const pagina = `${SITIO.url}/aliados/${slugAliado}`;
+  const pagina = `${SITIO.url}${ruta(idioma, `/aliados/${slugAliado}`)}`;
   const idOrganizacion = `${pagina}#organizacion`;
   const logo = aliado.logoUrl
     ? aliado.logoUrl.startsWith("http")
@@ -55,16 +78,16 @@ export default async function AliadoPage({ params }: { params: Promise<{ slug: s
     name: aliado.nombre,
     ...(aliado.web && { url: aliado.web }),
     ...(logo && { logo }),
-    ...(aliado.descripcion && { description: aliado.descripcion }),
+    ...(descripcion && { description: descripcion }),
     memberOf: { "@type": "Organization", name: SITIO.nombre, url: SITIO.url },
   };
 
-  const cursos = aliado.cursos.map((curso) => ({
+  const cursos = cursosVista.map((curso) => ({
     "@type": "Course",
     name: curso.titulo,
     url: curso.url,
     ...(curso.resumen && { description: curso.resumen }),
-    inLanguage: "es-PE",
+    inLanguage: idioma === "en" ? "en" : "es-PE",
     provider: { "@id": idOrganizacion },
     ...(curso.gratuito && { isAccessibleForFree: true }),
   }));
@@ -73,9 +96,9 @@ export default async function AliadoPage({ params }: { params: Promise<{ slug: s
     <article className="mx-auto max-w-4xl px-4 py-10 sm:py-14">
       <JsonLd datos={{ "@context": "https://schema.org", "@graph": [organizacion, ...cursos] }} />
 
-      <nav aria-label="Ruta" className="mb-8 text-sm">
-        <Link href="/aliados" className="enlace">
-          Aliados
+      <nav aria-label={t.ruta} className="mb-8 text-sm">
+        <Link href={ruta(idioma, "/aliados")} className="enlace">
+          {t.aliados}
         </Link>
       </nav>
 
@@ -92,25 +115,25 @@ export default async function AliadoPage({ params }: { params: Promise<{ slug: s
         <h1 className="mt-6 max-w-3xl text-3xl font-light text-titulo sm:text-4xl">
           {SITIO.nombre} × {aliado.nombre}
         </h1>
-        {aliado.frase && <p className="mt-3 max-w-prose leading-relaxed text-texto/80">{aliado.frase}</p>}
-        {aliado.relacionComercial && <p className="mt-2 text-sm text-magenta">Contenido patrocinado</p>}
-        {aliado.descripcion && (
-          <p className="mt-6 max-w-prose leading-relaxed text-texto/85">{aliado.descripcion}</p>
+        {frase && <p className="mt-3 max-w-prose leading-relaxed text-texto/80">{frase}</p>}
+        {aliado.relacionComercial && <p className="mt-2 text-sm text-magenta">{t.contenidoPatrocinado}</p>}
+        {descripcion && (
+          <p className="mt-6 max-w-prose leading-relaxed text-texto/85">{descripcion}</p>
         )}
         {aliado.web && (
           <a href={enlaceConUtm(aliado.web, slugAliado, "sitio")} target="_blank" rel={rel} className="enlace mt-4">
-            Visitar {aliado.nombre}
+            {t.visitar(aliado.nombre)}
           </a>
         )}
       </header>
 
-      {aliado.beneficios.length > 0 && (
+      {beneficios.length > 0 && (
         <section className="mt-10" aria-labelledby="beneficios">
           <h2 id="beneficios" className="text-2xl font-light text-titulo">
-            Para la comunidad
+            {t.paraComunidad}
           </h2>
           <ul className="mt-4 border-t border-borde">
-            {aliado.beneficios.map((beneficio) => (
+            {beneficios.map((beneficio) => (
               <li key={beneficio} className="border-b border-borde py-4 text-texto/85">
                 {beneficio}
               </li>
@@ -119,14 +142,15 @@ export default async function AliadoPage({ params }: { params: Promise<{ slug: s
         </section>
       )}
 
-      {aliado.cursos.length > 0 && (
+      {cursosVista.length > 0 && (
         <section className="mt-10" aria-labelledby="cursos">
           <h2 id="cursos" className="text-lg font-light text-titulo">
-            Cursos recomendados
+            {t.cursosRecomendados}
           </h2>
           <ListaCursos
+            idioma={idioma}
             campana={slugAliado}
-            cursos={aliado.cursos.map((curso) => ({
+            cursos={cursosVista.map((curso) => ({
               id: curso.id,
               slug: curso.slug,
               titulo: curso.titulo,
@@ -140,15 +164,15 @@ export default async function AliadoPage({ params }: { params: Promise<{ slug: s
 
       <section className="mt-10" aria-labelledby="becas">
         <h2 id="becas" className="text-lg font-light text-titulo">
-          Becas y sorteos
+          {t.becas}
         </h2>
-        {aliado.becas.length > 0 ? (
+        {becasVista.length > 0 ? (
           <ul className="mt-4 border-t border-borde">
-            {aliado.becas.map((beca) => (
+            {becasVista.map((beca) => (
               <li key={beca.id} className="border-b border-borde py-4">
                 <p className="text-sm text-texto/70">
-                  {beca.estado === "PROXIMA" ? "Próximo" : "Realizado"}
-                  {beca.fecha ? ` · ${formatearFecha(beca.fecha)}` : ""}
+                  {beca.estado === "PROXIMA" ? t.proximo : t.realizado}
+                  {beca.fecha ? ` · ${formatearFecha(beca.fecha, idioma)}` : ""}
                 </p>
                 <h3 className="mt-1 font-medium text-titulo">{beca.titulo}</h3>
                 <p className="mt-2 max-w-prose text-sm leading-relaxed text-texto/80">{beca.descripcion}</p>
@@ -157,11 +181,11 @@ export default async function AliadoPage({ params }: { params: Promise<{ slug: s
           </ul>
         ) : (
           <p className="mt-3 max-w-prose text-texto/75">
-            Todavía no hay un sorteo anunciado. El aviso sale por el canal de WhatsApp.
+            {t.sinSorteoAliado}
           </p>
         )}
         <a href={contacto.whatsappUrl} target="_blank" rel="noopener" className="boton mt-6">
-          Enterarme de las becas
+          {t.enterarmeBecas}
         </a>
       </section>
     </article>

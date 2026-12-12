@@ -1,20 +1,35 @@
 import type { Metadata } from "next";
 import { EventoDestacado, LineaEvento } from "@/components/EventoCard";
 import { JsonLd } from "@/components/JsonLd";
+import { ui } from "@/i18n/interfaz";
 import { fechaISOLima } from "@/lib/formato";
+import { idiomaDe, type ParamsIdioma } from "@/lib/idioma";
+import { metas } from "@/lib/metas";
 import { SITIO } from "@/lib/sitio";
 import { listarProximosEventos } from "@/services/eventos";
+import { traducirCampos, traducirTexto } from "@/services/traduccion";
 
-export const metadata: Metadata = {
-  title: "Eventos",
-  description:
-    "Próximos eventos de Talks Portuarios: encuentros presenciales, visitas y actividades para la comunidad marítimo-portuaria. Inscríbete por WhatsApp.",
-  alternates: { canonical: "/eventos" },
-  openGraph: { url: "/eventos" },
-};
+export const instant = false;
 
-export default async function EventosPage() {
-  const eventos = await listarProximosEventos();
+export async function generateMetadata({ params }: ParamsIdioma): Promise<Metadata> {
+  const idioma = idiomaDe((await params).idioma);
+  const t = ui(idioma);
+  return metas(idioma, "/eventos", t.eventos, t.descripcionEventos);
+}
+
+export default async function EventosPage({ params }: ParamsIdioma) {
+  const idioma = idiomaDe((await params).idioma);
+  const t = ui(idioma);
+  const publicados = await listarProximosEventos();
+  const eventos = await Promise.all(
+    publicados.map(async (evento) => {
+      const traducido = await traducirCampos(evento, idioma, ["titulo", "descripcion"]);
+      return {
+        ...traducido,
+        lugar: traducido.lugar ? await traducirTexto(idioma, traducido.lugar) : traducido.lugar,
+      };
+    }),
+  );
 
   const datosEstructurados = eventos.map((e) => ({
     "@context": "https://schema.org",
@@ -42,30 +57,25 @@ export default async function EventosPage() {
       {datosEstructurados.length > 0 && <JsonLd datos={datosEstructurados} />}
 
       <header className="mb-8">
-        <h1 className="text-2xl font-light text-titulo sm:text-3xl">Próximos eventos</h1>
-        <p className="mt-3 max-w-prose text-texto/80">
-          Una visita a bordo y el primer encuentro presencial, ambos con cupo por WhatsApp.
-        </p>
+        <h1 className="text-2xl font-light text-titulo sm:text-3xl">{t.proximosEventos}</h1>
+        <p className="mt-3 max-w-prose text-texto/80">{t.eventosBajada}</p>
       </header>
 
       {eventos.length > 0 ? (
         <div>
-          <EventoDestacado evento={eventos[0]} />
+          <EventoDestacado evento={eventos[0]} idioma={idioma} />
           {eventos.length > 1 && (
             <ul className="mt-8 border-t border-borde">
               {eventos.slice(1).map((evento) => (
                 <li key={evento.id} className="border-b border-borde">
-                  <LineaEvento evento={evento} />
+                  <LineaEvento evento={evento} idioma={idioma} />
                 </li>
               ))}
             </ul>
           )}
         </div>
       ) : (
-        <p className="text-texto/75">
-          Pronto anunciaremos nuevos eventos. Síguenos en LinkedIn o escríbenos por WhatsApp
-          para enterarte primero.
-        </p>
+        <p className="text-texto/75">{t.eventosVacio}</p>
       )}
     </div>
   );

@@ -1,32 +1,51 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CarruselNoticias } from "@/components/CarruselNoticias";
+import { ui } from "@/i18n/interfaz";
 import { formatearFecha } from "@/lib/formato";
+import { idiomaDe, localizarHref, type ParamsIdioma } from "@/lib/idioma";
 import { TITULO_HERO_NOTICIAS } from "@/lib/marca";
+import { metas } from "@/lib/metas";
 import { listarCarruselPublico } from "@/services/carrusel";
 import { obtenerMarca } from "@/services/configuracion";
 import { listarNoticiasPublicadas, portadaDe } from "@/services/noticias";
+import { traducirTexto } from "@/services/traduccion";
 
-export const metadata: Metadata = {
-  title: "Noticias",
-  description:
-    "Notas de Talks Portuarios sobre el sector marítimo-portuario peruano: visitas, encuentros y lo que ocurre en la comunidad.",
-  alternates: { canonical: "/noticias" },
-  openGraph: { url: "/noticias" },
-};
+export const instant = false;
 
-export default async function PaginaNoticias() {
+export async function generateMetadata({ params }: ParamsIdioma): Promise<Metadata> {
+  const idioma = idiomaDe((await params).idioma);
+  const t = ui(idioma);
+  return metas(idioma, "/noticias", t.noticias, t.descripcionNoticias);
+}
+
+export default async function PaginaNoticias({ params }: ParamsIdioma) {
+  const idioma = idiomaDe((await params).idioma);
+  const t = ui(idioma);
   const [slides, noticias, marca] = await Promise.all([
     listarCarruselPublico(),
     listarNoticiasPublicadas(),
     obtenerMarca(),
   ]);
 
+  const [tituloHero, noticiasVista, slidesVista] = await Promise.all([
+    traducirTexto(idioma, marca.heroNoticiasTitulo ?? TITULO_HERO_NOTICIAS),
+    Promise.all(noticias.map(async (noticia) => ({ ...noticia, titulo: await traducirTexto(idioma, noticia.titulo) }))),
+    Promise.all(
+      slides.map(async (slide) => ({
+        ...slide,
+        titulo: await traducirTexto(idioma, slide.titulo),
+        href: slide.href ? localizarHref(idioma, slide.href) : slide.href,
+      })),
+    ),
+  ]);
+
   return (
     <>
       <CarruselNoticias
-        titulo={marca.heroNoticiasTitulo ?? TITULO_HERO_NOTICIAS}
-        noticias={slides.map((slide) => ({
+        titulo={tituloHero}
+        etiquetaImagen={idioma === "en" ? "Image" : "Imagen"}
+        noticias={slidesVista.map((slide) => ({
           id: slide.id,
           href: slide.href,
           titulo: slide.titulo,
@@ -94,15 +113,15 @@ export default async function PaginaNoticias() {
             color: var(--color-magenta);
           }
         `}</style>
-        {noticias.length === 0 ? (
-          <p className="text-texto/70">Todavía no hay notas publicadas.</p>
+        {noticiasVista.length === 0 ? (
+          <p className="text-texto/70">{t.vacioNoticias}</p>
         ) : (
           <ul className="noticias-cuadros">
-            {noticias.map((noticia) => {
+            {noticiasVista.map((noticia) => {
               const portada = portadaDe(noticia.imagenes);
               return (
                 <li key={noticia.id}>
-                  <Link href={`/noticias/${noticia.slug}`}>
+                  <Link href={localizarHref(idioma, `/noticias/${noticia.slug}`)}>
                     {portada ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={portada} alt="" />
@@ -110,10 +129,10 @@ export default async function PaginaNoticias() {
                       <span className="noticias-hueco" />
                     )}
                     <time dateTime={noticia.fechaPublicacion.toISOString()}>
-                      {formatearFecha(noticia.fechaPublicacion)}
+                      {formatearFecha(noticia.fechaPublicacion, idioma)}
                     </time>
                     <h2>{noticia.titulo}</h2>
-                    {noticia.patrocinado ? <span className="noticias-patrocinado">Contenido patrocinado</span> : null}
+                    {noticia.patrocinado ? <span className="noticias-patrocinado">{t.contenidoPatrocinado}</span> : null}
                   </Link>
                 </li>
               );

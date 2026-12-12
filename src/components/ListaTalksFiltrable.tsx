@@ -3,18 +3,15 @@
 import { useDeferredValue, useEffect, useState } from "react";
 import { Buscador } from "@/components/Buscador";
 import { SelectorMarca } from "@/components/SelectorMarca";
-import { TalkCard, type TalkResumen } from "./TalkCard";
+import { ui } from "@/i18n/interfaz";
 import { ETIQUETA_SERIE } from "@/lib/formato";
+import type { Idioma } from "@/lib/idioma";
+import { TalkCard, type TalkResumen } from "./TalkCard";
 import type { Serie } from "@/generated/prisma/enums";
 
 const POR_PAGINA = 12;
 
 type Orden = "recientes" | "antiguos";
-
-const OPCIONES_ORDEN: { valor: Orden; texto: string }[] = [
-  { valor: "recientes", texto: "Más recientes" },
-  { valor: "antiguos", texto: "Más antiguos" },
-];
 
 function normalizar(texto: string) {
   return texto
@@ -45,7 +42,12 @@ function anioDe(talk: TalkResumen) {
 
 // Todos los Talks llegan renderizados en el HTML (SEO); el filtro solo oculta/muestra en el navegador.
 // Un enlace /talks#TALKS (o la otra serie) deja esa serie activa al abrir la página.
-export function ListaTalksFiltrable({ talks }: { talks: TalkResumen[] }) {
+export function ListaTalksFiltrable({ talks, idioma }: { talks: TalkResumen[]; idioma: Idioma }) {
+  const t = ui(idioma);
+  const opcionesOrden = [
+    { valor: "recientes" as const, texto: t.masRecientes },
+    { valor: "antiguos" as const, texto: t.masAntiguos },
+  ];
   const [serie, setSerie] = useState<Serie | "TODAS">("TODAS");
   const [orden, setOrden] = useState<Orden>("recientes");
   const [busqueda, setBusqueda] = useState("");
@@ -78,10 +80,10 @@ export function ListaTalksFiltrable({ talks }: { talks: TalkResumen[] }) {
   const porBusqueda = talks.filter((t) => coincideBusqueda(t, busquedaDiferida));
 
   const opciones: { valor: Serie | "TODAS"; texto: string; cantidad: number }[] = [
-    { valor: "TODAS", texto: "Todas", cantidad: porBusqueda.length },
+    { valor: "TODAS" as const, texto: t.todas, cantidad: porBusqueda.length },
     ...seriesPresentes.map((s) => ({
       valor: s,
-      texto: ETIQUETA_SERIE[s],
+      texto: t.serie(s),
       cantidad: porBusqueda.filter((t) => t.serie === s).length,
     })),
   ];
@@ -235,26 +237,26 @@ export function ListaTalksFiltrable({ talks }: { talks: TalkResumen[] }) {
       `}</style>
 
       <div className="lista-talks-encabezado">
-        <h1>Talks</h1>
+        <h1>{t.talks}</h1>
         <div className="lista-talks-controles">
           <Buscador
             clase="lista-talks-buscar"
             value={busqueda}
             onChange={setBusqueda}
-            placeholder="Título o invitado"
-            etiqueta="Buscar"
+            placeholder={t.tituloOInvitado}
+            etiqueta={t.buscar}
           />
           <SelectorMarca
-            etiqueta="Orden"
+            etiqueta={t.orden}
             clase="lista-talks-orden"
             valor={orden}
             onChange={(siguiente) => setOrden(siguiente as Orden)}
-            opciones={OPCIONES_ORDEN}
+            opciones={opcionesOrden}
           />
         </div>
       </div>
 
-      <div role="group" aria-label="Filtrar por serie" className="flex flex-wrap gap-x-6 gap-y-1 border-b border-borde">
+      <div role="group" aria-label={t.filtrarSerie} className="flex flex-wrap gap-x-6 gap-y-1 border-b border-borde">
         {opciones.map((o) => {
           const activa = serie === o.valor;
           return (
@@ -275,7 +277,7 @@ export function ListaTalksFiltrable({ talks }: { talks: TalkResumen[] }) {
       </div>
 
       {filtrados.length === 0 ? (
-        <p className="text-texto/75">No hay Talks con esos criterios.</p>
+        <p className="text-texto/75">{t.sinTalks}</p>
       ) : null}
 
       <div>
@@ -288,7 +290,7 @@ export function ListaTalksFiltrable({ talks }: { talks: TalkResumen[] }) {
               <ul className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {delAnio.map((talk, i) => (
                   <li key={talk.slug} hidden={!visiblesSlug.has(talk.slug)} className="flex">
-                    <TalkCard talk={talk} prioridad={anio === anios[0] && i < 3} />
+                    <TalkCard talk={talk} idioma={idioma} prioridad={anio === anios[0] && i < 3} />
                   </li>
                 ))}
               </ul>
@@ -303,7 +305,7 @@ export function ListaTalksFiltrable({ talks }: { talks: TalkResumen[] }) {
           className="boton lista-talks-mas"
           onClick={() => setLimite((n) => n + POR_PAGINA)}
         >
-          Ver más
+          {t.verMas}
         </button>
       ) : null}
     </div>

@@ -1,11 +1,16 @@
 // Utilidades de formato (sin dependencias de servidor: usables en cliente y servidor).
 
 import type { Serie, NivelPartner, Modalidad, TipoDestacado } from "@/generated/prisma/enums";
+import type { Idioma } from "@/lib/idioma";
 
 const ZONA = "America/Lima";
 
-export function formatearFecha(fecha: Date): string {
-  return new Intl.DateTimeFormat("es-PE", {
+function localeDe(idioma: Idioma = "es") {
+  return idioma === "en" ? "en-US" : "es-PE";
+}
+
+export function formatearFecha(fecha: Date, idioma: Idioma = "es"): string {
+  return new Intl.DateTimeFormat(localeDe(idioma), {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -26,9 +31,10 @@ export function formatearFechaHora(fecha: Date): string {
 }
 
 /** Partes de la fecha para tarjetas de evento: { dia: "29", mes: "nov" } */
-export function partesFecha(fecha: Date): { dia: string; mes: string; diaSemana: string } {
+export function partesFecha(fecha: Date, idioma: Idioma = "es"): { dia: string; mes: string; diaSemana: string } {
+  const loc = localeDe(idioma);
   const f = (o: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat("es-PE", { ...o, timeZone: ZONA }).format(fecha);
+    new Intl.DateTimeFormat(loc, { ...o, timeZone: ZONA }).format(fecha);
   return {
     dia: f({ day: "numeric" }),
     mes: f({ month: "short" }).replace(".", ""),
@@ -37,11 +43,12 @@ export function partesFecha(fecha: Date): { dia: string; mes: string; diaSemana:
 }
 
 /** 67 → "1 h 07 min" */
-export function formatearDuracion(minutos: number): string {
+export function formatearDuracion(minutos: number, idioma: Idioma = "es"): string {
   const h = Math.floor(minutos / 60);
   const m = minutos % 60;
+  const hora = idioma === "en" ? "hr" : "h";
   if (h === 0) return `${m} min`;
-  return `${h} h ${String(m).padStart(2, "0")} min`;
+  return `${h} ${hora} ${String(m).padStart(2, "0")} min`;
 }
 
 /** 67 → "PT1H7M" (formato ISO 8601 para JSON-LD) */
@@ -61,9 +68,30 @@ export const ETIQUETA_SERIE: Record<Serie, string> = {
   EDICION_ESPECIAL: "Edición Especial",
 };
 
+export function etiquetaSerie(serie: Serie, idioma: Idioma = "es"): string {
+  if (idioma === "en" && serie === "EDICION_ESPECIAL") return "Special Edition";
+  return ETIQUETA_SERIE[serie];
+}
+
 /** ("TALKS", 25) → "Talks, 25.ª edición"; sin edición → "Talks" */
-export function etiquetaSerieEdicion(serie: Serie, edicion: number | null): string {
-  return edicion ? `${ETIQUETA_SERIE[serie]}, ${edicion}.ª edición` : ETIQUETA_SERIE[serie];
+export function etiquetaSerieEdicion(serie: Serie, edicion: number | null, idioma: Idioma = "es"): string {
+  const nombre = etiquetaSerie(serie, idioma);
+  if (!edicion) return nombre;
+  if (idioma === "en") {
+    const resto = edicion % 100;
+    const sufijo =
+      resto >= 11 && resto <= 13
+        ? "th"
+        : edicion % 10 === 1
+          ? "st"
+          : edicion % 10 === 2
+            ? "nd"
+            : edicion % 10 === 3
+              ? "rd"
+              : "th";
+    return `${nombre}, ${edicion}${sufijo} edition`;
+  }
+  return `${nombre}, ${edicion}.ª edición`;
 }
 
 /** Fecha en Lima como "AAAA-MM-DD" (para JSON-LD cuando la hora no está confirmada). */

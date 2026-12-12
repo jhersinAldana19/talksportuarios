@@ -1,14 +1,18 @@
-import { ETIQUETA_MODALIDAD, partesFecha } from "@/lib/formato";
+import { ui } from "@/i18n/interfaz";
+import { partesFecha } from "@/lib/formato";
+import type { Idioma } from "@/lib/idioma";
 import type { EventoConRelaciones } from "@/services/eventos";
 
 const ZONA = "America/Lima";
 
-export function EventoDestacado({ evento }: { evento: EventoConRelaciones }) {
-  const { dia } = partesFecha(evento.fecha);
-  const mes = new Intl.DateTimeFormat("es-PE", { month: "long", timeZone: ZONA })
+export function EventoDestacado({ evento, idioma }: { evento: EventoConRelaciones; idioma: Idioma }) {
+  const t = ui(idioma);
+  const { dia } = partesFecha(evento.fecha, idioma);
+  const mes = new Intl.DateTimeFormat(idioma === "en" ? "en-US" : "es-PE", { month: "long", timeZone: ZONA })
     .format(evento.fecha)
-    .toLocaleLowerCase("es-PE");
-  const lugar = [evento.lugar, ETIQUETA_MODALIDAD[evento.modalidad]].filter(Boolean).join(", ");
+    .toLocaleLowerCase(idioma === "en" ? "en-US" : "es-PE");
+  const modalidad = evento.modalidad === "PRESENCIAL" ? t.presencial : t.virtual;
+  const lugar = [evento.lugar, modalidad].filter(Boolean).join(", ");
 
   return (
     <article className="flex items-start gap-4 sm:gap-6">
@@ -19,11 +23,11 @@ export function EventoDestacado({ evento }: { evento: EventoConRelaciones }) {
       <div className="min-w-0">
         <h2 className="text-2xl font-light leading-snug text-titulo sm:text-3xl">{evento.titulo}</h2>
         {lugar && <p className="mt-3 text-sm text-texto/75">{lugar}</p>}
-        {evento.cupoLimitado && <p className="mt-1 text-sm text-texto/75">Cupo limitado</p>}
+        {evento.cupoLimitado && <p className="mt-1 text-sm text-texto/75">{t.cupoLimitado}</p>}
         <p className="mt-3 max-w-prose text-sm leading-relaxed text-texto/85">{evento.descripcion}</p>
         {evento.linkInscripcion && (
           <a href={evento.linkInscripcion} target="_blank" rel="noopener" className="boton mt-6">
-            Inscribirme
+            {t.inscribirme}
           </a>
         )}
       </div>
@@ -31,8 +35,8 @@ export function EventoDestacado({ evento }: { evento: EventoConRelaciones }) {
   );
 }
 
-export function LineaEvento({ evento }: { evento: EventoConRelaciones }) {
-  const { dia, mes } = partesFecha(evento.fecha);
+export function LineaEvento({ evento, idioma }: { evento: EventoConRelaciones; idioma: Idioma }) {
+  const { dia, mes } = partesFecha(evento.fecha, idioma);
   const detalle = [evento.aliado?.nombre, ...evento.ponentes.map((ponente) => ponente.nombre)]
     .filter((parte) => parte)
     .join(", ");
@@ -40,7 +44,7 @@ export function LineaEvento({ evento }: { evento: EventoConRelaciones }) {
     <>
       <span className="shrink-0 text-titulo">
         <span className="block text-lg font-medium leading-none">{dia}</span>
-        <span className="mt-1 block text-sm">{mes.toLocaleLowerCase("es-PE")}</span>
+        <span className="mt-1 block text-sm">{idioma === "en" ? mes : mes.toLocaleLowerCase("es-PE")}</span>
       </span>
       <span className="min-w-0">
         <span className="block font-medium leading-snug text-titulo group-hover:text-magenta">{evento.titulo}</span>

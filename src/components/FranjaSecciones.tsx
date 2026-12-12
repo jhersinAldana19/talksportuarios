@@ -1,22 +1,28 @@
 import Link from "next/link";
+import { ui } from "@/i18n/interfaz";
+import { ruta, type Idioma } from "@/lib/idioma";
 
-const secciones = [
-  { texto: "Noticias y Análisis", href: "/noticias", icono: IconoNoticias },
-  { texto: "Entrevistas y Talks", href: "/talks", icono: IconoTalks },
-  { texto: "Eventos y Encuentros", href: "/eventos", icono: IconoEventos },
-  { texto: "Comunidad Profesional", icono: IconoComunidad, proximamente: true },
-  { texto: "Formación y Talento", href: "/formacion", icono: IconoFormacion },
-  { texto: "Directorio de Empresas", icono: IconoDirectorio, proximamente: true },
-];
-
-// Pegada al hero: sin margen superior. Las secciones sin página todavía no enlazan.
-export function FranjaSecciones() {
+/** Franja del inicio: cada campo es un recuadro, con ícono, y el hover pinta la celda. */
+export function FranjaSecciones({ idioma }: { idioma: Idioma }) {
+  const t = ui(idioma);
+  const secciones = [
+    { texto: t.franjaNoticias, href: "/noticias", icono: IconoNoticias },
+    { texto: t.franjaTalks, href: "/talks", icono: IconoTalks },
+    { texto: t.franjaEventos, href: "/eventos", icono: IconoEventos },
+    { texto: t.franjaComunidad, icono: IconoComunidad, proximamente: true },
+    { texto: t.franjaFormacion, href: "/formacion", icono: IconoFormacion },
+    { texto: t.franjaDirectorio, icono: IconoDirectorio, proximamente: true },
+  ];
   return (
-    <nav aria-label="Secciones" className="bg-marino text-claro">
+    <nav aria-label={t.secciones} className="bg-marino text-claro">
       <style>{`
         .franja-secciones { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
         .franja-secciones::-webkit-scrollbar { display: none; }
         .franja-secciones > li { flex: 0 0 11rem; width: 11rem; }
+        .franja-secciones a:focus-visible {
+          outline: 2px solid var(--color-claro);
+          outline-offset: -2px;
+        }
         @media (min-width: 48rem) {
           .franja-secciones { overflow: visible; }
           .franja-secciones > li { flex: 1 1 0%; width: auto; min-width: 0; }
@@ -33,7 +39,7 @@ export function FranjaSecciones() {
               <span className="min-w-0">
                 {seccion.texto}
                 {"proximamente" in seccion && seccion.proximamente && (
-                  <span className="block font-medium text-claro/55">Próximamente</span>
+                  <span className="block font-medium text-claro/55">{t.proximamente}</span>
                 )}
               </span>
             </>
@@ -41,7 +47,7 @@ export function FranjaSecciones() {
           return (
             <li key={seccion.texto}>
               {seccion.href ? (
-                <Link href={seccion.href} className={`${clase} transition-colors hover:bg-white/10 hover:text-claro`}>
+                <Link href={ruta(idioma, seccion.href)} className={`${clase} transition-colors hover:bg-white/10 hover:text-claro`}>
                   {contenido}
                 </Link>
               ) : (

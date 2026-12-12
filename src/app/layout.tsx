@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
-import { JsonLd } from "@/components/JsonLd";
 import { variablesCssMarca } from "@/lib/marca";
 import { SITIO } from "@/lib/sitio";
 import { SCRIPT_TEMA } from "@/lib/tema";
-import { obtenerContacto, obtenerMarca } from "@/services/configuracion";
+import { obtenerMarca } from "@/services/configuracion";
 import "./globals.css";
 
 const inter = Inter({
@@ -29,21 +28,7 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const [marca, contacto] = await Promise.all([obtenerMarca(), obtenerContacto()]);
-  const organizacion = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: SITIO.nombre,
-    alternateName: "Portal del sector marítimo-portuario peruano",
-    url: SITIO.url,
-    slogan: SITIO.lema,
-    description: SITIO.descripcion,
-    foundingDate: SITIO.fundacion,
-    founder: { "@type": "Person", name: SITIO.fundadora },
-    telephone: contacto.whatsappNumero,
-    address: { "@type": "PostalAddress", addressLocality: SITIO.ciudad, addressCountry: SITIO.pais },
-    sameAs: [contacto.youtubeUrl, contacto.linkedinUrl],
-  };
+  const marca = await obtenerMarca();
   const vars = variablesCssMarca(marca);
   const cssMarca = Object.entries(vars)
     .map(([clave, valor]) => `${clave}:${valor}`)
@@ -91,7 +76,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full min-w-0 flex-col overflow-x-clip font-sans">
         {/* beforeInteractive: aplica el tema antes de hidratar, sin <script> crudo en el árbol React. */}
         <Script id="tema" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
-        <JsonLd datos={organizacion} />
         {children}
       </body>
     </html>

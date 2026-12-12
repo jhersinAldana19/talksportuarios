@@ -2,18 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ui } from "@/i18n/interfaz";
+import { ruta as rutaDe, sinPrefijo, type Idioma } from "@/lib/idioma";
 import { BotonTema } from "./BotonTema";
 import { Logo } from "./Logo";
-
-const enlaces = [
-  { href: "/", texto: "Inicio" },
-  { href: "/talks", texto: "Talks" },
-  { href: "/noticias", texto: "Noticias" },
-  { href: "/eventos", texto: "Eventos" },
-  { href: "/aliados", texto: "Aliados" },
-  { href: "/contacto", texto: "Contacto" },
-];
+import { IconoWhatsapp } from "./WhatsAppFlotante";
 
 function rutaActiva(href: string, ruta: string) {
   if (href === "/") return ruta === "/";
@@ -22,21 +16,33 @@ function rutaActiva(href: string, ruta: string) {
 
 // Menú móvil con <details>: funciona sin JavaScript.
 export function Header({
+  idioma,
   logoContrasteUrl = null,
   youtubeUrl,
   linkedinUrl,
   whatsappUrl,
 }: {
+  idioma: Idioma;
   logoContrasteUrl?: string | null;
   youtubeUrl: string;
   linkedinUrl: string;
   whatsappUrl: string;
 }) {
+  const t = ui(idioma);
   const ruta = usePathname();
+  const base = sinPrefijo(ruta);
   const menu = useRef<HTMLDetailsElement>(null);
+  const enlaces = [
+    { href: "/", texto: t.inicio },
+    { href: "/talks", texto: t.talks },
+    { href: "/noticias", texto: t.noticias },
+    { href: "/eventos", texto: t.eventos },
+    { href: "/aliados", texto: t.aliados },
+    { href: "/contacto", texto: t.contacto },
+  ];
   const redes = [
-    { href: youtubeUrl, texto: "YouTube", icono: IconoYoutube },
-    { href: linkedinUrl, texto: "LinkedIn", icono: IconoLinkedin },
+    { href: youtubeUrl, texto: "YouTube" },
+    { href: linkedinUrl, texto: "LinkedIn" },
   ];
 
   function cerrarMenu() {
@@ -47,11 +53,21 @@ export function Header({
     cerrarMenu();
   }, [ruta]);
 
+  useEffect(() => {
+    document.documentElement.lang = idioma === "en" ? "en" : "es-PE";
+  }, [idioma]);
+
   return (
     <header className="cabecera sticky top-0 z-40 bg-marino text-claro">
       <style>{`
         .cabecera {
           border-bottom: 1px solid rgb(254 253 253 / 0.15);
+        }
+        .cabecera a:focus-visible,
+        .cabecera summary:focus-visible,
+        .cabecera button:focus-visible {
+          outline: 2px solid var(--color-claro);
+          outline-offset: 3px;
         }
         .cabecera-barra {
           position: relative;
@@ -89,7 +105,7 @@ export function Header({
           display: flex;
           align-items: flex-end;
           height: 100%;
-          padding: 0 0.85rem 1.05rem;
+          padding: 0 0.7rem 1.05rem;
           border-bottom: 3px solid transparent;
           color: #ffffff;
           font-family: var(--font-inter), Inter, sans-serif;
@@ -110,41 +126,113 @@ export function Header({
         .cabecera-util {
           display: flex;
           align-items: center;
-          gap: 0.15rem;
+          gap: 0.35rem;
         }
         .cabecera-cta {
           display: none;
+          flex: none;
           margin-bottom: 0.7rem;
+          white-space: nowrap;
+        }
+        .cabecera-unete { gap: 0.45rem; }
+        .cabecera-unete svg { width: 1.05rem; height: 1.05rem; flex: none; }
+        .cabecera-panel {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          height: 2.5rem;
+          padding: 0 0.2rem;
+          color: #ffffff;
+          font-size: 13px;
+          font-weight: 500;
+          line-height: 16px;
+          text-decoration: none;
+          white-space: nowrap;
+        }
+        .cabecera-panel svg { width: 1.05rem; height: 1.05rem; flex: none; }
+        .cabecera-panel:hover { color: var(--color-magenta); }
+        .cabecera-idioma { position: relative; display: flex; align-items: center; height: 2.5rem; }
+        .cabecera-idioma-boton {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.35rem;
+          height: 2.5rem;
+          padding: 0 0.35rem;
+          border: 0;
+          border-radius: 8px;
+          background: transparent;
+          color: #ffffff;
+          cursor: pointer;
+          font-family: inherit;
+          font-size: 13px;
+          font-weight: 500;
+          line-height: 16px;
+        }
+        .cabecera-idioma-boton:hover,
+        .cabecera-idioma-boton[aria-expanded="true"] { color: var(--color-magenta); }
+        .cabecera-idioma-boton svg { width: 1.15rem; height: 1.15rem; }
+        .cabecera-idioma-lista {
+          position: absolute;
+          top: calc(100% + 0.35rem);
+          right: 0;
+          z-index: 50;
+          min-width: 9.5rem;
+          margin: 0;
+          padding: 0.35rem;
+          list-style: none;
+          background: var(--superficie);
+          border: 1px solid var(--borde);
+          border-radius: 8px;
+        }
+        .cabecera-idioma-lista a {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.75rem;
+          padding: 0.45rem 0.65rem;
+          border-radius: 4px;
+          color: var(--titulo);
+          font-size: 13px;
+          font-weight: 500;
+          line-height: 16px;
+          text-decoration: none;
+        }
+        .cabecera-idioma-lista a:hover { background: var(--suave); }
+        .cabecera-idioma-lista a[aria-current="true"] { background: var(--suave); }
+        .cabecera-idioma-lista a:focus-visible {
+          outline: 2px solid var(--color-marino);
+          outline-offset: 2px;
         }
         .cabecera-movil-enlace[aria-current="page"] {
           box-shadow: inset 3px 0 0 var(--color-claro);
           background: rgb(254 253 253 / 0.08);
         }
         @media (min-width: 1024px) {
-          .cabecera-barra { min-height: 5.75rem; }
+          .cabecera-barra { min-height: 5.15rem; }
           .cabecera-acciones {
             align-items: flex-end;
-            gap: 1.1rem;
+            gap: 1.15rem;
           }
           .cabecera-nav { display: block; height: 100%; }
-          .cabecera-util { align-items: flex-end; padding-bottom: 0.85rem; }
+          .cabecera-util { align-items: flex-end; gap: 1rem; padding-bottom: 0.85rem; }
           .cabecera-cta { display: inline-flex; }
           .cabecera-hamburguesa { display: none; }
         }
       `}</style>
       <div className="cabecera-barra">
-        <Link href="/" aria-label="Talks Portuarios — inicio" className="cabecera-marca">
+        <Link href={rutaDe(idioma, "/")} aria-label={t.logoInicio} className="cabecera-marca">
           <Logo claro logoContrasteUrl={logoContrasteUrl} />
         </Link>
 
         <div className="cabecera-acciones">
-          <nav aria-label="Principal" className="cabecera-nav">
+          <nav aria-label={t.menuPrincipal} className="cabecera-nav">
             <ul>
               {enlaces.map((e) => {
-                const activa = rutaActiva(e.href, ruta);
+                const activa = rutaActiva(e.href, base);
                 return (
                   <li key={e.href}>
-                    <Link href={e.href} aria-current={activa ? "page" : undefined}>
+                    <Link href={rutaDe(idioma, e.href)} aria-current={activa ? "page" : undefined}>
                       {e.texto}
                     </Link>
                   </li>
@@ -154,37 +242,26 @@ export function Header({
           </nav>
 
           <div className="cabecera-util">
-            <ul className="hidden items-center gap-1 lg:flex">
-              {redes.map((red) => (
-                <li key={red.texto}>
-                  <EnlaceRed {...red} />
-                </li>
-              ))}
-            </ul>
-
-            <Link
-              href="/admin"
-              aria-label="Entrar al panel"
-              title="Entrar al panel"
-              className="flex h-10 w-10 items-center justify-center transition-colors hover:text-magenta"
-            >
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <SelectorIdioma idioma={idioma} base={base} etiqueta={t.idioma} />
+            <Link href="/admin" className="cabecera-panel">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                 <circle cx="12" cy="8" r="3.2" />
                 <path d="M5.5 19.2v-.6a4.2 4.2 0 0 1 4.2-4.2h4.6a4.2 4.2 0 0 1 4.2 4.2v.6" strokeLinecap="round" />
               </svg>
+              {t.panel}
             </Link>
-
             <BotonTema sobreOscuro />
           </div>
 
-          <a href={whatsappUrl} target="_blank" rel="noopener" className="boton cabecera-cta">
-            Únete a la comunidad
+          <a href={whatsappUrl} target="_blank" rel="noopener" className="boton cabecera-cta cabecera-unete">
+            <span>{t.unete}</span>
+            <IconoWhatsapp />
           </a>
 
           <details ref={menu} className="group cabecera-hamburguesa self-center">
             <summary
               className="flex h-10 w-10 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden"
-              aria-label="Abrir menú"
+              aria-label={t.abrirMenu}
             >
               <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path className="group-open:hidden" d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
@@ -192,7 +269,7 @@ export function Header({
               </svg>
             </summary>
             <nav
-              aria-label="Principal (móvil)"
+              aria-label={t.menuMovil}
               className="hidden border-t border-white/15 px-3 pt-2 pb-3 group-open:block"
               style={{
                 position: "absolute",
@@ -207,11 +284,11 @@ export function Header({
             >
               <ul className="flex flex-col text-sm">
                 {enlaces.map((e) => {
-                  const activa = rutaActiva(e.href, ruta);
+                  const activa = rutaActiva(e.href, base);
                   return (
                     <li key={e.href}>
                       <Link
-                        href={e.href}
+                        href={rutaDe(idioma, e.href)}
                         aria-current={activa ? "page" : undefined}
                         onClick={cerrarMenu}
                         className="cabecera-movil-enlace block px-3 py-3 text-sm font-medium hover:bg-white/10"
@@ -229,8 +306,9 @@ export function Header({
                   </li>
                 ))}
                 <li className="px-1 py-3">
-                  <a href={whatsappUrl} target="_blank" rel="noopener" onClick={cerrarMenu} className="boton w-full">
-                    Únete a la comunidad
+                  <a href={whatsappUrl} target="_blank" rel="noopener" onClick={cerrarMenu} className="boton cabecera-unete w-full">
+                    <span>{t.unete}</span>
+                    <IconoWhatsapp />
                   </a>
                 </li>
               </ul>
@@ -242,41 +320,74 @@ export function Header({
   );
 }
 
-function EnlaceRed({
-  href,
-  texto,
-  icono: Icono,
-}: {
-  href: string;
-  texto: string;
-  icono: () => React.ReactElement;
-}) {
+const OPCIONES_IDIOMA = [
+  { id: "es", texto: "Español" },
+  { id: "en", texto: "English" },
+] as const;
+
+function SelectorIdioma({ idioma, base, etiqueta }: { idioma: Idioma; base: string; etiqueta: string }) {
+  const [abierto, setAbierto] = useState(false);
+  const caja = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setAbierto(false);
+  }, [base, idioma]);
+
+  useEffect(() => {
+    if (!abierto) return;
+    function cerrar(evento: MouseEvent) {
+      if (!caja.current?.contains(evento.target as Node)) setAbierto(false);
+    }
+    function tecla(evento: KeyboardEvent) {
+      if (evento.key === "Escape") setAbierto(false);
+    }
+    document.addEventListener("mousedown", cerrar);
+    document.addEventListener("keydown", tecla);
+    return () => {
+      document.removeEventListener("mousedown", cerrar);
+      document.removeEventListener("keydown", tecla);
+    };
+  }, [abierto]);
+
+  const actual = OPCIONES_IDIOMA.find((opcion) => opcion.id === idioma) ?? OPCIONES_IDIOMA[0];
+
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener"
-      aria-label={`${texto} de Talks Portuarios`}
-      title={texto}
-      className="flex h-10 w-10 items-center justify-center transition-colors hover:text-magenta"
-    >
-      <Icono />
-    </a>
+    <div className="cabecera-idioma" ref={caja}>
+      <button
+        type="button"
+        className="cabecera-idioma-boton"
+        aria-label={`${etiqueta}: ${actual.texto}`}
+        aria-expanded={abierto}
+        aria-haspopup="menu"
+        onClick={() => setAbierto((valor) => !valor)}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18" strokeLinecap="round" />
+          <path d="M12 3c2.4 2.7 3.6 5.7 3.6 9s-1.2 6.3-3.6 9c-2.4-2.7-3.6-5.7-3.6-9s1.2-6.3 3.6-9z" />
+        </svg>
+        <span>{actual.id === "en" ? "EN" : "ES"}</span>
+      </button>
+      {abierto ? (
+        <ul className="cabecera-idioma-lista" role="menu">
+          {OPCIONES_IDIOMA.map((opcion) => (
+            <li key={opcion.id} role="none">
+              <Link
+                role="menuitem"
+                href={rutaDe(opcion.id, base)}
+                hrefLang={opcion.id}
+                lang={opcion.id}
+                aria-current={idioma === opcion.id ? "true" : undefined}
+                onClick={() => setAbierto(false)}
+              >
+                {opcion.texto}
+                {idioma === opcion.id ? <span aria-hidden="true">✓</span> : null}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
   );
 }
 
-function IconoYoutube() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
-      <path d="M23 12.2s0-3.2-.4-4.6c-.2-.9-.9-1.6-1.8-1.8C19.2 5.4 12 5.4 12 5.4s-7.2 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 9 1 12.2 1 12.2s0 3.2.4 4.6c.2.9.9 1.6 1.8 1.8 1.6.4 8.8.4 8.8.4s7.2 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.4.4-4.6.4-4.6zM9.8 15.5v-6.6l6.2 3.3-6.2 3.3z" />
-    </svg>
-  );
-}
-
-function IconoLinkedin() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
-      <path d="M4.7 3.3A2.2 2.2 0 1 0 4.7 7.7 2.2 2.2 0 0 0 4.7 3.3zM3 9h3.4v12H3zM9.3 9h3.3v1.6h.1c.5-.9 1.6-1.8 3.3-1.8 3.5 0 4.2 2.3 4.2 5.3V21H16.8v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21H9.3z" />
-    </svg>
-  );
-}

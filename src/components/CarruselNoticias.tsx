@@ -14,7 +14,15 @@ export type TarjetaNoticia = {
 };
 
 /** Hero de /noticias. Imágenes del panel y un texto centrado, también editable. */
-export function CarruselNoticias({ noticias, titulo }: { noticias: TarjetaNoticia[]; titulo: string }) {
+export function CarruselNoticias({
+  noticias,
+  titulo,
+  etiquetaImagen,
+}: {
+  noticias: TarjetaNoticia[];
+  titulo: string;
+  etiquetaImagen: string;
+}) {
   const [indice, setIndice] = useState(0);
   const conFoto = noticias.filter((noticia) => noticia.portada);
   const actual = conFoto.length === 0 ? 0 : Math.min(indice, conFoto.length - 1);
@@ -126,7 +134,7 @@ export function CarruselNoticias({ noticias, titulo }: { noticias: TarjetaNotici
                 key={noticia.id}
                 type="button"
                 className={i === actual ? "es-activo" : undefined}
-                aria-label={`Imagen ${i + 1}`}
+                aria-label={`${etiquetaImagen} ${i + 1}`}
                 onClick={() => setIndice(i)}
               />
             ))}

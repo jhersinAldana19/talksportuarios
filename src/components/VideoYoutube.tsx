@@ -7,7 +7,15 @@ import { miniaturaYoutube } from "@/lib/formato";
 // Carga diferida: primero la miniatura (ligera); el iframe de YouTube solo al hacer clic.
 // Con Cache Components (Activity) la ruta anterior puede quedar montada pero oculta:
 // el cleanup del efecto se ejecuta al ocultarla y quitamos el iframe para cortar el audio.
-export function VideoYoutube({ youtubeId, titulo }: { youtubeId: string; titulo: string }) {
+export function VideoYoutube({
+  youtubeId,
+  titulo,
+  reproducir,
+}: {
+  youtubeId: string;
+  titulo: string;
+  reproducir: string;
+}) {
   const [activo, setActivo] = useState(false);
 
   useEffect(() => {
@@ -35,7 +43,7 @@ export function VideoYoutube({ youtubeId, titulo }: { youtubeId: string; titulo:
       type="button"
       onClick={() => setActivo(true)}
       className="group relative block aspect-video w-full overflow-hidden bg-marino focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta"
-      aria-label={`Reproducir video: ${titulo}`}
+      aria-label={reproducir}
     >
       <Image
         src={miniaturaYoutube(youtubeId)}

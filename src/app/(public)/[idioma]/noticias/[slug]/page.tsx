@@ -4,8 +4,12 @@ import { notFound } from "next/navigation";
 import { GaleriaNota } from "@/components/GaleriaNota";
 import { RegistrarVisitaNoticia } from "@/components/RegistrarVisitaNoticia";
 import { JsonLd } from "@/components/JsonLd";
+import { ui } from "@/i18n/interfaz";
 import { formatearFecha } from "@/lib/formato";
+import { idiomaDe, ruta, type ParamsIdiomaSlug } from "@/lib/idioma";
+import { metas } from "@/lib/metas";
 import { SITIO } from "@/lib/sitio";
+import { traducirTexto } from "@/services/traduccion";
 import { medidasDeUrls } from "@/services/imagenes";
 import { extractoDe, listarNoticiasPublicadas, listarSlugsNoticias, obtenerNoticiaPorSlug, portadaDe } from "@/services/noticias";
 
@@ -17,22 +21,25 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/noticias/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
+export const instant = false;
+
+export async function generateMetadata({ params }: ParamsIdiomaSlug): Promise<Metadata> {
+  const { slug, idioma: idiomaParam } = await params;
+  const idioma = idiomaDe(idiomaParam);
   const noticia = await obtenerNoticiaPorSlug(slug);
   if (!noticia) return {};
 
-  const url = `/noticias/${noticia.slug}`;
+  const [titulo, description] = await Promise.all([
+    traducirTexto(idioma, noticia.titulo),
+    traducirTexto(idioma, extractoDe(noticia)),
+  ]);
+  const base = metas(idioma, `/noticias/${noticia.slug}`, titulo, description);
   const portada = portadaDe(noticia.imagenes);
   return {
-    title: noticia.titulo,
-    description: extractoDe(noticia),
-    alternates: { canonical: url },
+    ...base,
     openGraph: {
+      ...base.openGraph,
       type: "article",
-      url,
-      title: noticia.titulo,
-      description: extractoDe(noticia),
       images: portada ? [{ url: portada }] : undefined,
     },
   };
@@ -45,33 +52,45 @@ function parrafos(texto: string) {
     .filter(Boolean);
 }
 
-export default async function PaginaNoticia({ params }: PageProps<"/noticias/[slug]">) {
-  const { slug } = await params;
+export default async function PaginaNoticia({ params }: ParamsIdiomaSlug) {
+  const { slug, idioma: idiomaParam } = await params;
+  const idioma = idiomaDe(idiomaParam);
+  const t = ui(idioma);
   const [noticia, todas] = await Promise.all([obtenerNoticiaPorSlug(slug), listarNoticiasPublicadas()]);
   if (!noticia) {
     if (slug === "sin-noticias") {
       return (
         <article className="mx-auto max-w-3xl px-4 py-16">
-          <h1 className="text-3xl font-light text-titulo">Sin notas publicadas</h1>
+          <h1 className="text-3xl font-light text-titulo">{t.sinNotas}</h1>
         </article>
       );
     }
     notFound();
   }
+  const [titulo, ...cuerpo] = await Promise.all([
+    traducirTexto(idioma, noticia.titulo),
+    ...parrafos(noticia.contenido).map((parrafo) => traducirTexto(idioma, parrafo)),
+  ]);
+  const otras = await Promise.all(
+    todas
+      .filter((otra) => otra.slug !== noticia.slug)
+      .slice(0, 3)
+      .map(async (otra) => ({ ...otra, titulo: await traducirTexto(idioma, otra.titulo) })),
+  );
 
   const portada = portadaDe(noticia.imagenes);
   const fotos = await medidasDeUrls(noticia.imagenes.filter((img) => img.url !== portada).map((img) => img.url));
-  const relacionadas = todas.filter((otra) => otra.slug !== noticia.slug).slice(0, 3);
-  const url = `${SITIO.url}/noticias/${noticia.slug}`;
+  const relacionadas = otras;
+  const url = `${SITIO.url}${ruta(idioma, `/noticias/${noticia.slug}`)}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
-    headline: noticia.titulo,
+    headline: titulo,
     datePublished: noticia.fechaPublicacion.toISOString(),
     dateModified: noticia.updatedAt.toISOString(),
-    description: extractoDe(noticia),
-    inLanguage: "es-PE",
+    description: cuerpo[0] ?? extractoDe(noticia),
+    inLanguage: idioma === "en" ? "en" : "es-PE",
     mainEntityOfPage: url,
     author: { "@type": "Organization", name: noticia.autor, url: SITIO.url },
     publisher: { "@type": "Organization", name: SITIO.nombre, url: SITIO.url },
@@ -135,18 +154,18 @@ export default async function PaginaNoticia({ params }: PageProps<"/noticias/[sl
       `}</style>
       <JsonLd datos={jsonLd} />
       <p className="nota-meta">
-        <time dateTime={noticia.fechaPublicacion.toISOString()}>{formatearFecha(noticia.fechaPublicacion)}</time>
+        <time dateTime={noticia.fechaPublicacion.toISOString()}>{formatearFecha(noticia.fechaPublicacion, idioma)}</time>
         <span> · {noticia.autor}</span>
       </p>
-      <h1 className="nota-titulo">{noticia.titulo}</h1>
-      {noticia.patrocinado ? <p className="mt-3 text-sm font-medium text-magenta">Contenido patrocinado</p> : null}
+      <h1 className="nota-titulo">{titulo}</h1>
+      {noticia.patrocinado ? <p className="mt-3 text-sm font-medium text-magenta">{t.contenidoPatrocinado}</p> : null}
 
       <div className="nota-texto">
         {portada ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={portada} alt="" className="nota-portada" />
         ) : null}
-        {parrafos(noticia.contenido).map((parrafo) => (
+        {cuerpo.map((parrafo) => (
           <p key={parrafo.slice(0, 48)}>{parrafo}</p>
         ))}
       </div>
@@ -155,11 +174,11 @@ export default async function PaginaNoticia({ params }: PageProps<"/noticias/[sl
 
       {relacionadas.length > 0 ? (
         <aside className="nota-otras">
-          <h2>Otras notas</h2>
+          <h2>{t.otrasNotas}</h2>
           <ul>
             {relacionadas.map((otra) => (
               <li key={otra.id}>
-                <Link href={`/noticias/${otra.slug}`}>{otra.titulo}</Link>
+                <Link href={ruta(idioma, `/noticias/${otra.slug}`)}>{otra.titulo}</Link>
               </li>
             ))}
           </ul>

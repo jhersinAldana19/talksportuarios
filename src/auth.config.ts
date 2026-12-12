@@ -9,7 +9,10 @@ export const authConfig = {
   providers: [],
   callbacks: {
     authorized({ auth, request }) {
-      if (request.nextUrl.pathname === "/admin/login") return true;
+      const { pathname } = request.nextUrl;
+      // El proxy también reescribe el idioma del sitio público. Esa parte no pide sesión.
+      if (!pathname.startsWith("/admin")) return true;
+      if (pathname === "/admin/login") return true;
       return !!auth?.user;
     },
   },
