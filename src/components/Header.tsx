@@ -72,12 +72,12 @@ export function Header({
         .cabecera-barra {
           position: relative;
           display: flex;
-          align-items: stretch;
+          align-items: center;
           justify-content: space-between;
           gap: 1rem;
           margin: 0 auto;
           max-width: 72rem;
-          min-height: 4.75rem;
+          min-height: 4rem;
           padding: 0 1rem;
         }
         .cabecera-marca {
@@ -97,15 +97,15 @@ export function Header({
         }
         .cabecera-nav ul {
           display: flex;
-          align-items: flex-end;
+          align-items: center;
           gap: 0;
-          height: 100%;
+          height: auto;
         }
         .cabecera-nav a {
           display: flex;
-          align-items: flex-end;
-          height: 100%;
-          padding: 0 0.7rem 1.05rem;
+          align-items: center;
+          height: auto;
+          padding: 0.35rem 0.7rem;
           border-bottom: 3px solid transparent;
           color: #ffffff;
           font-family: var(--font-inter), Inter, sans-serif;
@@ -131,7 +131,6 @@ export function Header({
         .cabecera-cta {
           display: none;
           flex: none;
-          margin-bottom: 0.7rem;
           white-space: nowrap;
         }
         .cabecera-unete { gap: 0.45rem; }
@@ -209,13 +208,13 @@ export function Header({
           background: rgb(254 253 253 / 0.08);
         }
         @media (min-width: 1024px) {
-          .cabecera-barra { min-height: 5.15rem; }
+          .cabecera-barra { min-height: 4.25rem; }
           .cabecera-acciones {
-            align-items: flex-end;
+            align-items: center;
             gap: 1.15rem;
           }
-          .cabecera-nav { display: block; height: 100%; }
-          .cabecera-util { align-items: flex-end; gap: 1rem; padding-bottom: 0.85rem; }
+          .cabecera-nav { display: block; height: auto; }
+          .cabecera-util { align-items: center; gap: 1rem; padding-bottom: 0; }
           .cabecera-cta { display: inline-flex; }
           .cabecera-hamburguesa { display: none; }
         }

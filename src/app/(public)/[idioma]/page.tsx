@@ -72,7 +72,7 @@ export default async function InicioPage({ params }: ParamsIdioma) {
           isPartOf: { "@type": "WebSite", name: SITIO.nombre, url: SITIO.url },
         }}
       />
-      <section className="relative isolate flex min-h-[20rem] w-full min-w-0 items-center py-8 sm:min-h-[22rem] lg:min-h-[24rem]">
+      <section className="relative isolate flex w-full min-w-0 items-center py-8 sm:py-10">
         <Image
           src={marca.heroUrl}
           alt=""
@@ -99,7 +99,7 @@ export default async function InicioPage({ params }: ParamsIdioma) {
           }
         `}</style>
         <div className="relative mx-auto flex w-full min-w-0 max-w-6xl flex-col px-4">
-          <h1 className="max-w-xl text-pretty text-3xl font-medium leading-[1.17] text-claro sm:text-5xl">
+          <h1 className="max-w-3xl text-pretty text-[1.75rem] font-medium leading-snug text-claro sm:text-4xl sm:leading-[1.22]">
             {titulo}
           </h1>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-claro/85 sm:mt-5 sm:text-base">
@@ -133,16 +133,26 @@ export default async function InicioPage({ params }: ParamsIdioma) {
               flex-direction: column;
               gap: 2.5rem;
             }
+            .inicio-columna { display: contents; }
+            .inicio-bloque-noticias { order: 1; }
+            .inicio-bloque-eventos { order: 2; }
+            .inicio-bloque-destacados { order: 3; }
             @media (min-width: 1024px) {
               .inicio-marco-grid {
                 display: grid;
                 grid-template-columns: minmax(0, 1fr) minmax(18rem, 20rem);
-                gap: 2.5rem 2rem;
+                gap: 2rem;
                 align-items: start;
               }
-              .inicio-bloque-noticias { grid-column: 1; grid-row: 1; min-width: 0; }
-              .inicio-bloque-destacados { grid-column: 1; grid-row: 2; min-width: 0; }
-              .inicio-bloque-eventos { grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
+              .inicio-columna {
+                display: flex;
+                flex-direction: column;
+                gap: 2.25rem;
+                min-width: 0;
+              }
+              .inicio-bloque-noticias,
+              .inicio-bloque-eventos,
+              .inicio-bloque-destacados { order: 0; }
             }
             .inicio-cabeza {
               display: flex;
@@ -204,6 +214,7 @@ export default async function InicioPage({ params }: ParamsIdioma) {
             .inicio-noticias a:hover h3 { color: var(--color-magenta); }
           `}</style>
           <div className="inicio-marco-grid">
+          <div className="inicio-columna">
           <div className="inicio-bloque-noticias">
           {noticiasVista.length > 0 ? (
           <>
@@ -239,6 +250,10 @@ export default async function InicioPage({ params }: ParamsIdioma) {
           <h2 id="inicio-noticias-titulo" className="sr-only">{t.proximosEventos}</h2>
           )}
           </div>
+          <div className="inicio-bloque-destacados">
+            <DestacadosCarrusel slides={slides} idioma={idioma} />
+          </div>
+          </div>
           <div className="inicio-bloque-eventos">
             <div className="inicio-cabeza">
               <h2 className="text-titulo">{t.proximosEventos}</h2>
@@ -255,9 +270,6 @@ export default async function InicioPage({ params }: ParamsIdioma) {
             <Link href={ruta(idioma, "/eventos")} className="enlace mt-6">
               {t.todosLosEventos}
             </Link>
-          </div>
-          <div className="inicio-bloque-destacados">
-            <DestacadosCarrusel slides={slides} idioma={idioma} />
           </div>
           </div>
         </section>
