@@ -95,7 +95,7 @@ export default async function InicioPage({ params }: ParamsIdioma) {
           .hero-velo {
             position: absolute;
             inset: 0;
-            background: rgb(37 40 117 / 0.72);
+            background: rgb(37 40 117 / 0.86);
           }
           .hero-texto {
             position: relative;

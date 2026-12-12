@@ -18,7 +18,7 @@ export function FranjaSecciones({ idioma }: { idioma: Idioma }) {
       <style>{`
         .franja-secciones { width: 100%; min-width: 0; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
         .franja-secciones::-webkit-scrollbar { display: none; }
-        .franja-secciones > li { flex: 0 0 11rem; width: 11rem; }
+        .franja-secciones > li { display: flex; flex: 0 0 11rem; width: 11rem; }
         .franja-secciones a:focus-visible {
           outline: 2px solid var(--color-claro);
           outline-offset: -2px;
@@ -30,7 +30,7 @@ export function FranjaSecciones({ idioma }: { idioma: Idioma }) {
       `}</style>
       <ul className="franja-secciones mx-auto flex w-full max-w-6xl">
         {secciones.map((seccion, indice) => {
-          const clase = `flex h-full items-center gap-1.5 px-3 py-2 text-left text-xs leading-tight font-medium text-claro/90 ${
+          const clase = `flex h-full w-full items-center justify-center gap-1.5 px-3 py-2 text-center text-xs leading-tight font-medium text-claro/90 ${
             indice > 0 ? "border-l border-white/15" : ""
           }`;
           const contenido = (
