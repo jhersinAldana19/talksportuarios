@@ -5,6 +5,7 @@ import { authConfig } from "@/auth.config";
 // En Next 16 el antiguo middleware.ts se llama proxy.ts.
 // El panel sigue protegido por la cookie JWT. El sitio público no la mira:
 // el español se reescribe a /es por dentro (la URL visible no cambia) y el inglés es /en.
+// /es no se redirige a /: en producción esa vuelta se sumaba a la reescritura y el navegador entraba en bucle.
 const { auth } = NextAuth(authConfig);
 
 function esArchivo(pathname: string) {
@@ -27,14 +28,8 @@ export const proxy = auth((req) => {
     return NextResponse.next();
   }
 
-  if (pathname === "/en" || pathname.startsWith("/en/")) {
+  if (pathname === "/en" || pathname.startsWith("/en/") || pathname === "/es" || pathname.startsWith("/es/")) {
     return NextResponse.next();
-  }
-
-  if (pathname === "/es" || pathname.startsWith("/es/")) {
-    const url = req.nextUrl.clone();
-    url.pathname = pathname.replace(/^\/es/, "") || "/";
-    return NextResponse.redirect(url);
   }
 
   const url = req.nextUrl.clone();
