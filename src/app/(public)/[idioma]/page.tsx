@@ -383,7 +383,10 @@ function FilaAliados({ logos, idioma }: { logos: LogoAliado[]; idioma: Idioma })
           max-width: 100%;
           height: 2.75rem;
           object-fit: contain;
+          transform-origin: center;
+          transition: transform 0.28s ease;
         }
+        .fila-aliados li:hover img { transform: scale(1.18); }
         .fila-aliados a:focus-visible {
           outline: 2px solid var(--color-magenta);
           outline-offset: 4px;

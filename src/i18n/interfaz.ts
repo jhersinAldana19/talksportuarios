@@ -59,7 +59,7 @@ const es = {
   descripcionSitio:
     "Portal del sector marítimo-portuario peruano. Talks, noticias y eventos de la comunidad, desde el Callao.",
   heroPortal: "Portal del sector marítimo-portuario",
-  tituloDocumento: "Portal del sector marítimo-portuario | Talks Portuarios",
+  tituloDocumento: "Talks Portuarios | Portal del sector marítimo-portuario",
   heroTitulo: "Charlas para la comunidad marítimo-portuaria del Callao",
   heroSubtitulo: "Espacios para aprender, compartir y conectar",
   peru: "Perú",
@@ -225,7 +225,7 @@ const en: typeof es = {
   descripcionSitio:
     "Portal of the Peruvian maritime and port sector. Talks, news and community events, from Callao.",
   heroPortal: "Portal of the maritime and port sector",
-  tituloDocumento: "Portal of the maritime and port sector | Talks Portuarios",
+  tituloDocumento: "Talks Portuarios | Portal of the maritime and port sector",
   heroTitulo: "Talks for the maritime and port community of Callao",
   heroSubtitulo: "Spaces to learn, share and connect",
   peru: "Peru",

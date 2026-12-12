@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: ParamsIdiomaSlug): Promise<Me
 
   const crudo = aliado.frase ?? aliado.descripcion ?? `Alianza de Talks Portuarios con ${aliado.nombre}.`;
   const description = await traducirTexto(idioma, crudo);
-  return metas(idioma, `/aliados/${aliado.slug}`, `${SITIO.nombre} × ${aliado.nombre}`, description);
+  return metas(idioma, `/aliados/${aliado.slug}`, aliado.nombre, description);
 }
 
 export default async function AliadoPage({ params }: ParamsIdiomaSlug) {

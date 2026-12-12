@@ -82,11 +82,6 @@ export function Header({
           align-self: center;
           flex: none;
         }
-        .cabecera-marca img {
-          transform-origin: center;
-          transition: transform 0.28s ease;
-        }
-        .cabecera-marca:hover img { transform: scale(1.22); }
         .cabecera-acciones {
           display: flex;
           align-items: center;

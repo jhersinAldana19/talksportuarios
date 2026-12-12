@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITIO.url),
   title: {
     default: `${SITIO.nombre} — ${SITIO.lema}`,
-    template: `%s | ${SITIO.nombre}`,
+    template: `${SITIO.nombre} | %s`,
   },
   description: SITIO.descripcion,
   openGraph: {
