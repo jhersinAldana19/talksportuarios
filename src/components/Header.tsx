@@ -77,7 +77,7 @@ export function Header({
           gap: 1rem;
           margin: 0 auto;
           max-width: 72rem;
-          min-height: 4rem;
+          min-height: 4.5rem;
           padding: 0 1rem;
         }
         .cabecera-marca {
@@ -208,7 +208,7 @@ export function Header({
           background: rgb(254 253 253 / 0.08);
         }
         @media (min-width: 1024px) {
-          .cabecera-barra { min-height: 4.25rem; }
+          .cabecera-barra { min-height: 4.75rem; }
           .cabecera-acciones {
             align-items: center;
             gap: 1.15rem;

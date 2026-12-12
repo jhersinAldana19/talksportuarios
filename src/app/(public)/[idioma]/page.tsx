@@ -72,7 +72,7 @@ export default async function InicioPage({ params }: ParamsIdioma) {
           isPartOf: { "@type": "WebSite", name: SITIO.nombre, url: SITIO.url },
         }}
       />
-      <section className="relative isolate flex w-full min-w-0 items-center py-8 sm:py-10">
+      <section className="relative isolate flex w-full min-w-0 items-center py-10 sm:py-12">
         <Image
           src={marca.heroUrl}
           alt=""
@@ -82,7 +82,7 @@ export default async function InicioPage({ params }: ParamsIdioma) {
           className="object-cover object-[64%_center] md:object-[72%_center]"
           unoptimized={marca.heroUrl.startsWith("http")}
         />
-        <div aria-hidden className="absolute inset-0" style={{ background: "rgb(8 9 29 / 0.34)" }} />
+        <div aria-hidden className="absolute inset-0" style={{ background: "rgb(8 9 29 / 0.56)" }} />
         <style>{`
           .hero-enlace {
             align-self: center;
@@ -99,7 +99,7 @@ export default async function InicioPage({ params }: ParamsIdioma) {
           }
         `}</style>
         <div className="relative mx-auto flex w-full min-w-0 max-w-6xl flex-col px-4">
-          <h1 className="max-w-3xl text-pretty text-[1.75rem] font-medium leading-snug text-claro sm:text-4xl sm:leading-[1.22]">
+          <h1 className="max-w-3xl text-pretty text-3xl font-medium leading-snug text-claro sm:text-[2.625rem] sm:leading-[1.2]">
             {titulo}
           </h1>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-claro/85 sm:mt-5 sm:text-base">
