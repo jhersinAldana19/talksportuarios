@@ -6,6 +6,9 @@ export type MarcaSitio = {
   logoUrl: string | null;
   /** Logo de contraste (barra, pie, modo oscuro). Null = oficial. */
   logoContrasteUrl: string | null;
+  /** Círculo grande del inicio. Null = foto oficial. */
+  heroPrincipalUrl: string | null;
+  /** Círculo del puerto, junto al principal. */
   heroUrl: string;
   /** Título grande (h1) del inicio. Null = TITULO_HERO_OFICIAL. */
   heroTitulo: string | null;
@@ -21,14 +24,17 @@ export const TITULO_HERO_NOTICIAS = "Noticias";
 export const MAX_TITULO_HERO_NOTICIAS = 40;
 export const SUBTITULO_HERO_OFICIAL = "Espacios para aprender, compartir y conectar";
 export const MAX_SUBTITULO_HERO = 200;
+/** Foto del círculo grande cuando el panel no ha subido otra. */
+export const HERO_PRINCIPAL_OFICIAL = "/hero-videollamada.webp";
 
 /** Imágenes de la marca que se suben desde el panel. */
-export type CampoImagenMarca = "heroUrl" | "logoUrl" | "logoContrasteUrl";
+export type CampoImagenMarca = "heroPrincipalUrl" | "heroUrl" | "logoUrl" | "logoContrasteUrl";
 
-export const CAMPOS_IMAGEN_MARCA: CampoImagenMarca[] = ["heroUrl", "logoUrl", "logoContrasteUrl"];
+export const CAMPOS_IMAGEN_MARCA: CampoImagenMarca[] = ["heroPrincipalUrl", "heroUrl", "logoUrl", "logoContrasteUrl"];
 
 /** Archivos oficiales que se ven cuando el campo está en su valor original. */
 export const ARCHIVO_OFICIAL: Record<CampoImagenMarca, string> = {
+  heroPrincipalUrl: HERO_PRINCIPAL_OFICIAL,
   heroUrl: "/hero-puerto-2880.webp",
   logoUrl: "/marca/logo-positivo.png",
   logoContrasteUrl: "/marca/logo-contraste.png",
@@ -46,6 +52,7 @@ export const MARCA_OFICIAL: MarcaSitio = {
   colorTerciario: "#FFFFFF",
   logoUrl: null,
   logoContrasteUrl: null,
+  heroPrincipalUrl: null,
   heroUrl: "/hero-puerto-2880.webp",
   heroTitulo: null,
   heroSubtitulo: null,

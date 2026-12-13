@@ -67,50 +67,137 @@ export default async function FormacionPage({ params }: ParamsIdioma) {
   }));
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
+    <div className="formacion">
+      <style>{`
+        .formacion {
+          width: min(72rem, 100%);
+          margin: 0 auto;
+          padding: 2.75rem 1rem 3.5rem;
+        }
+        .formacion-hoja {
+          display: grid;
+          gap: 2.5rem;
+        }
+        .formacion h1 {
+          margin: 0;
+          font-size: 1.75rem;
+          font-weight: 500;
+          line-height: 1.15;
+          letter-spacing: -0.02em;
+          color: var(--titulo);
+        }
+        .formacion-bajada {
+          margin: 1rem 0 0;
+          max-width: 28rem;
+          font-size: 0.875rem;
+          line-height: 1.5;
+          color: var(--texto);
+        }
+        .formacion h2 {
+          margin: 0;
+          font-size: 1rem;
+          font-weight: 500;
+          line-height: 1.3;
+          color: var(--titulo);
+        }
+        .formacion-vivo p,
+        .formacion-seccion p {
+          margin: 0.65rem 0 0;
+          font-size: 0.875rem;
+          line-height: 1.5;
+          color: var(--texto);
+        }
+        .formacion-vivo .fecha {
+          margin-top: 1rem;
+          font-size: 0.8125rem;
+          color: color-mix(in srgb, var(--texto) 62%, transparent);
+        }
+        .formacion-vivo .titulo-sesion {
+          margin-top: 0.25rem;
+          font-size: 0.9375rem;
+          font-weight: 500;
+          line-height: 1.35;
+          color: var(--titulo);
+        }
+        .formacion-vivo .boton,
+        .formacion-seccion .boton { margin-top: 1.25rem; }
+        .formacion-seccion h3 {
+          margin: 0.4rem 0 0;
+          font-size: 0.9375rem;
+          font-weight: 500;
+          line-height: 1.35;
+          color: var(--titulo);
+        }
+        .formacion-cabeza {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 1rem;
+        }
+        .formacion-lista { margin: 0.85rem 0 0; }
+        .formacion-lista a {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 1.5rem;
+          padding: 0.7rem 0;
+          border-bottom: 1px solid var(--borde);
+          font-size: 0.875rem;
+          line-height: 1.4;
+          color: var(--titulo);
+          text-decoration: none;
+        }
+        .formacion-lista time {
+          flex: none;
+          font-size: 0.8125rem;
+          color: color-mix(in srgb, var(--texto) 62%, transparent);
+        }
+        @media (min-width: 800px) {
+          .formacion-hoja {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+            column-gap: 3rem;
+            row-gap: 2.75rem;
+            align-items: start;
+          }
+          .formacion-seccion,
+          .formacion-lista { grid-column: 1 / -1; }
+        }
+      `}</style>
       {datosCursos.length > 0 && <JsonLd datos={datosCursos} />}
 
-      <header className="max-w-2xl">
-        <h1 className="text-3xl font-light text-titulo sm:text-4xl">{t.formacionTitulo}</h1>
-        <p className="mt-4 max-w-prose text-lg leading-relaxed text-texto/80">{t.formacionBajada}</p>
+      <div className="formacion-hoja">
+      <header>
+        <h1>{t.formacionTitulo}</h1>
+        <p className="formacion-bajada">{t.formacionBajada}</p>
       </header>
 
-      <section className="mt-12 bg-marino px-6 py-12 text-claro sm:px-10" aria-labelledby="talks">
-        <div className="max-w-2xl">
-          <h2 id="talks" className="text-2xl font-light sm:text-3xl">
-            {t.talksVivo}
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-claro/85">{t.certificado}</p>
-          {proximo ? (
-            <>
-              <p className="mt-8 text-sm text-claro/70">{formatearFecha(proximo.fecha, idioma)}</p>
-              <p className="mt-2 text-xl font-light leading-snug sm:text-2xl">{proximo.titulo}</p>
-              <a href={contacto.whatsappUrl} target="_blank" rel="noopener" className="boton mt-8">
-                {t.pedirEnlace}
-              </a>
-            </>
-          ) : (
-            <>
-              <p className="mt-8 text-lg leading-relaxed">
-                {t.prontoTalkVivo}
-              </p>
-              <a href={contacto.whatsappUrl} target="_blank" rel="noopener" className="boton mt-8">
-                {t.unirmeWhatsapp}
-              </a>
-            </>
-          )}
-        </div>
+      <section className="formacion-vivo" aria-labelledby="talks">
+        <h2 id="talks">{t.talksVivo}</h2>
+        <p>{t.certificado}</p>
+        {proximo ? (
+          <>
+            <p className="fecha">{formatearFecha(proximo.fecha, idioma)}</p>
+            <p className="titulo-sesion">{proximo.titulo}</p>
+            <a href={contacto.whatsappUrl} target="_blank" rel="noopener" className="boton">
+              {t.pedirEnlace}
+            </a>
+          </>
+        ) : (
+          <>
+            <p>{t.prontoTalkVivo}</p>
+            <a href={contacto.whatsappUrl} target="_blank" rel="noopener" className="boton">
+              {t.unirmeWhatsapp}
+            </a>
+          </>
+        )}
       </section>
 
-      <section className="max-w-3xl py-12" aria-labelledby="cursos">
-        <h2 id="cursos" className="text-2xl font-light text-titulo">
-          {t.cursosRecomendados}
-        </h2>
+      <section className="formacion-seccion" aria-labelledby="cursos">
+        <h2 id="cursos">{t.cursosRecomendados}</h2>
         {cursosVista.length > 0 ? (
           <ListaCursos
             idioma={idioma}
             campana="formacion"
-            programa
             cursos={cursosVista.flatMap((curso) =>
               curso.partner.slug
                 ? [
@@ -129,42 +216,36 @@ export default async function FormacionPage({ params }: ParamsIdioma) {
             )}
           />
         ) : (
-          <p className="mt-6 text-texto/75">{t.prontoCursos}</p>
+          <p className="mt-3 text-texto/75">{t.prontoCursos}</p>
         )}
       </section>
 
-      <section className="max-w-2xl py-12" aria-labelledby="becas">
-        <h2 id="becas" className="text-2xl font-light text-titulo">
-          {t.becas}
-        </h2>
+      <section className="formacion-seccion" aria-labelledby="becas">
+        <h2 id="becas">{t.becas}</h2>
         <ListaBecas becas={becasVista} whatsappUrl={contacto.whatsappUrl} idioma={idioma} />
       </section>
 
-      <section className="border-t border-borde py-12" aria-labelledby="revive">
-        <div className="flex items-baseline justify-between gap-6">
-          <h2 id="revive" className="text-2xl font-light text-titulo">
-            {t.reviveTalks}
-          </h2>
-          <Link href={ruta(idioma, "/talks")} className="enlace shrink-0">
+      <section className="formacion-lista" aria-labelledby="revive">
+        <div className="formacion-cabeza">
+          <h2 id="revive">{t.reviveTalks}</h2>
+          <Link href={ruta(idioma, "/talks")} className="enlace">
             {t.verTodosTalks}
           </Link>
         </div>
         {recientes.length > 0 && (
-          <ul className="mt-6 border-t border-borde">
+          <ul>
             {recientes.map((talk) => (
-              <li key={talk.id} className="border-b border-borde">
-                <Link
-                  href={ruta(idioma, `/talks/${talk.slug}`)}
-                  className="flex items-baseline justify-between gap-6 py-5"
-                >
-                  <span className="font-medium leading-snug text-titulo">{talk.titulo}</span>
-                  <span className="shrink-0 text-sm text-texto/60">{formatearFecha(talk.fechaPublicacion, idioma)}</span>
+              <li key={talk.id}>
+                <Link href={ruta(idioma, `/talks/${talk.slug}`)}>
+                  <span>{talk.titulo}</span>
+                  <time dateTime={talk.fechaPublicacion.toISOString()}>{formatearFecha(talk.fechaPublicacion, idioma)}</time>
                 </Link>
               </li>
             ))}
           </ul>
         )}
       </section>
+      </div>
     </div>
   );
 }
@@ -194,10 +275,10 @@ function ListaBecas({
 
   return (
     <>
-      <article className="mt-8">
+      <article className="mt-4">
         <p className="text-sm text-texto/70">{lineaBeca(destacada, idioma)}</p>
-        <h3 className="mt-2 text-xl font-light leading-snug text-titulo">{destacada.titulo}</h3>
-        <p className="mt-4 max-w-prose leading-relaxed text-texto/80">{destacada.descripcion}</p>
+        <h3>{destacada.titulo}</h3>
+        <p className="mt-2 text-texto/80">{destacada.descripcion}</p>
       </article>
       {resto.length > 0 && (
         <ul className="mt-4 border-t border-borde">
@@ -209,7 +290,7 @@ function ListaBecas({
           ))}
         </ul>
       )}
-      <a href={whatsappUrl} target="_blank" rel="noopener" className="boton mt-8">
+      <a href={whatsappUrl} target="_blank" rel="noopener" className="boton mt-5">
         {ui(idioma).enterarmeBecas}
       </a>
     </>

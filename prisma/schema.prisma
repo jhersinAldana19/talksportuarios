@@ -352,7 +352,9 @@ model ConfiguracionSitio {
   logoUrl         String?
   /// Logo de contraste (barra, pie y modo oscuro). Null = logo oficial 2026.
   logoContrasteUrl String?
-  /// Imagen hero del inicio.
+  /// Imagen principal del inicio: el círculo grande. Null = foto oficial.
+  heroPrincipalUrl String?
+  /// Imagen secundaria del inicio: el círculo del puerto.
   heroUrl         String
   /// Título grande (h1) del inicio. Null = texto oficial.
   heroTitulo      String?

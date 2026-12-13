@@ -5,7 +5,7 @@ import { FormularioMarca } from "@/components/admin/FormularioMarca";
 import { SECCIONES_CONFIGURACION } from "@/components/admin/secciones-configuracion";
 import { TarjetaImagenMarca } from "@/components/admin/TarjetaImagenMarca";
 import { TarjetaTextosInicio } from "@/components/admin/TarjetaTextosInicio";
-import { ARCHIVO_OFICIAL, MARCA_OFICIAL } from "@/lib/marca";
+import { ARCHIVO_OFICIAL, HERO_PRINCIPAL_OFICIAL, MARCA_OFICIAL } from "@/lib/marca";
 import { obtenerMarcaAdmin } from "@/services/configuracion";
 import { MAX_MB_IMAGEN } from "@/services/imagenes";
 
@@ -41,15 +41,29 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ ok?: string
       <div className="mt-6 flex flex-col gap-6">
         <TarjetaTextosInicio tituloActual={marca.heroTitulo} subtituloActual={marca.heroSubtitulo} />
         <TarjetaImagenMarca
-          campo="heroUrl"
-          titulo="Imagen principal (hero)"
-          urlActual={marca.heroUrl}
-          esOriginal={marca.heroUrl === MARCA_OFICIAL.heroUrl}
+          campo="heroPrincipalUrl"
+          titulo="Imagen principal"
+          urlActual={marca.heroPrincipalUrl ?? HERO_PRINCIPAL_OFICIAL}
+          esOriginal={marca.heroPrincipalUrl === null}
+          posicion="50% 36%"
           indicaciones={
             <>
-              Medida recomendada <strong>2880 × 960 px</strong> (mínimo 1280 px de ancho), JPG, PNG o WebP de hasta{" "}
-              {MAX_MB_IMAGEN} MB. El título va sobre el <strong>lado izquierdo</strong>: déjalo más limpio. En celulares
-              solo se ve la zona del recuadro punteado.
+              El círculo grande del inicio, junto al título. JPG, PNG o WebP de al menos <strong>800 px</strong> de
+              ancho y hasta {MAX_MB_IMAGEN} MB. En el celular no se muestra.
+            </>
+          }
+        />
+        <TarjetaImagenMarca
+          campo="heroUrl"
+          titulo="Imagen secundaria"
+          urlActual={marca.heroUrl}
+          esOriginal={marca.heroUrl === MARCA_OFICIAL.heroUrl}
+          posicion="72% 42%"
+          indicaciones={
+            <>
+              El círculo más chico, pegado al principal. Es la foto del puerto. Medida recomendada{" "}
+              <strong>2880 × 960 px</strong> (mínimo 1280 px de ancho), JPG, PNG o WebP de hasta {MAX_MB_IMAGEN} MB.
+              En el celular no se muestra.
             </>
           }
         />

@@ -54,6 +54,7 @@ export function Footer({
             <li><Link href={ruta(idioma, "/talks")} className="hover:text-white">{t.talks}</Link></li>
             <li><Link href={ruta(idioma, "/noticias")} className="hover:text-white">{t.noticias}</Link></li>
             <li><Link href={ruta(idioma, "/eventos")} className="hover:text-white">{t.eventos}</Link></li>
+            <li><Link href={ruta(idioma, "/formacion")} className="hover:text-white">{t.formacion}</Link></li>
             <li><Link href={ruta(idioma, "/aliados")} className="hover:text-white">{t.aliados}</Link></li>
             <li><Link href={ruta(idioma, "/contacto")} className="hover:text-white">{t.contacto}</Link></li>
           </ul>

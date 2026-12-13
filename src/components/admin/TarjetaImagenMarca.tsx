@@ -12,11 +12,6 @@ import type { CampoImagenMarca } from "@/lib/marca";
 
 const MAX_MB = 10;
 
-// Encuadre del hero en el inicio (src/app/(public)/page.tsx): en celular se ve una franja
-// de ~390 × 320 px con object-position 64 %; en computadora, 72 %.
-const PROPORCION_CELULAR = 390 / 320;
-const POSICION_CELULAR = 0.64;
-
 /**
  * Una imagen de la marca (hero o logo): vista previa, elegir archivo, publicar y restaurar.
  * La imagen elegida solo se ve aquí hasta pulsar «Publicar imagen».
@@ -28,6 +23,7 @@ export function TarjetaImagenMarca({
   urlActual,
   esOriginal,
   fondo = "claro",
+  posicion = "50% 50%",
 }: {
   campo: CampoImagenMarca;
   titulo: string;
@@ -37,12 +33,13 @@ export function TarjetaImagenMarca({
   esOriginal: boolean;
   /** Fondo de la vista previa de un logo. */
   fondo?: "claro" | "oscuro";
+  /** Encuadre dentro del círculo del inicio. */
+  posicion?: string;
 }) {
   const [estadoSubir, subir, subiendo] = useActionState(subirImagenMarca, {} as EstadoImagen);
   const [estadoRestaurar, restaurar, restaurando] = useActionState(restaurarImagenOriginal, {} as EstadoImagen);
   const [elegida, setElegida] = useState<{ url: string; nombre: string } | null>(null);
   const [errorLocal, setErrorLocal] = useState<string | null>(null);
-  const [proporcion, setProporcion] = useState(3);
   const [ultimo, setUltimo] = useState<"subir" | "restaurar">("subir");
   const [arrastrando, setArrastrando] = useState(false);
   const entrada = useRef<HTMLInputElement>(null);
@@ -62,11 +59,8 @@ export function TarjetaImagenMarca({
   }, [elegida]);
 
   const vista = elegida?.url ?? urlActual;
-  const esHero = campo === "heroUrl";
+  const esCirculo = campo === "heroPrincipalUrl" || campo === "heroUrl";
   const ocupado = subiendo || restaurando;
-
-  // El error local (formato o peso) manda; si no, el resultado de la última acción.
-  const mensaje: EstadoImagen = errorLocal ? { error: errorLocal } : ultimo === "subir" ? estadoSubir : estadoRestaurar;
 
   function usarArchivo(archivo: File) {
     const tipoOk = /^image\/(jpeg|png|webp)$/.test(archivo.type) || /\.(jpe?g|png|webp)$/i.test(archivo.name);
@@ -120,57 +114,37 @@ export function TarjetaImagenMarca({
     if (archivo) usarArchivo(archivo);
   }
 
-  const visibleCelular = Math.min(1, PROPORCION_CELULAR / proporcion);
-  const izquierdaCelular = POSICION_CELULAR * (1 - visibleCelular);
+  const mensaje: EstadoImagen = errorLocal ? { error: errorLocal } : ultimo === "subir" ? estadoSubir : estadoRestaurar;
 
   return (
     <section className="border border-borde bg-superficie p-5 sm:p-6">
       <h3 className="text-sm font-semibold uppercase tracking-wide text-titulo">{titulo}</h3>
       <div className={`${ayuda} max-w-prose`}>{indicaciones}</div>
 
-      {esHero ? (
-        <div className="mt-5 flex flex-wrap items-end gap-4">
-          <figure className="min-w-0 flex-1 basis-80">
-            <button
-              type="button"
-              aria-label={`Cambiar ${titulo}. Arrastra una imagen o ábrela desde tus archivos.`}
-              onClick={() => entrada.current?.click()}
-              onDragEnter={alEntrar}
-              onDragOver={(e) => {
-                e.preventDefault();
-                e.dataTransfer.dropEffect = "copy";
-              }}
-              onDragLeave={alSalir}
-              onDrop={alSoltar}
-              className={`relative block w-full cursor-pointer overflow-hidden rounded-lg border-0 bg-suave p-0 ${arrastrando ? "ring-2 ring-marino" : ""}`}
-              style={{ aspectRatio: proporcion }}
-            >
-              <img
-                src={vista}
-                alt=""
-                className="absolute inset-0 h-full w-full object-cover"
-                onLoad={(e) => {
-                  const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
-                  if (w && h) setProporcion(w / h);
-                }}
-              />
-              <div
-                aria-hidden
-                className="absolute inset-y-[6%] rounded-md border-2 border-dashed border-white/90 shadow-[0_0_0_1px_rgb(0_0_0/0.25)]"
-                style={{ left: `${izquierdaCelular * 100}%`, width: `${visibleCelular * 100}%` }}
-              />
-              {arrastrando ? <CapaSoltar /> : null}
-            </button>
-            <figcaption className="mt-2 text-xs text-texto/70">
-              Computadora. El recuadro punteado es la zona que también se ve en celulares.
-            </figcaption>
-          </figure>
-          <figure className="w-28 shrink-0">
-            <div className="relative overflow-hidden rounded-lg bg-suave" style={{ aspectRatio: PROPORCION_CELULAR }}>
-              <img src={vista} alt="" className="absolute inset-0 h-full w-full object-cover object-[64%_center]" />
-            </div>
-            <figcaption className="mt-2 text-center text-xs text-texto/70">Celular</figcaption>
-          </figure>
+      {esCirculo ? (
+        <div className="mt-5">
+          <button
+            type="button"
+            aria-label={`Cambiar ${titulo}. Arrastra una imagen o ábrela desde tus archivos.`}
+            onClick={() => entrada.current?.click()}
+            onDragEnter={alEntrar}
+            onDragOver={(e) => {
+              e.preventDefault();
+              e.dataTransfer.dropEffect = "copy";
+            }}
+            onDragLeave={alSalir}
+            onDrop={alSoltar}
+            className={`relative block size-52 cursor-pointer overflow-hidden rounded-full border-0 bg-suave p-0 ${arrastrando ? "ring-2 ring-marino" : ""}`}
+          >
+            <img
+              src={vista}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{ objectPosition: posicion }}
+            />
+            {arrastrando ? <CapaSoltar /> : null}
+          </button>
+          <p className="mt-2 text-xs text-texto/70">Así se ve en el inicio.</p>
         </div>
       ) : (
         <button

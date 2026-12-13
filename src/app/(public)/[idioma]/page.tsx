@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { DestacadosCarrusel } from "@/components/DestacadosCarrusel";
-import { FranjaSecciones } from "@/components/FranjaSecciones";
 import { JsonLd } from "@/components/JsonLd";
 import { ui } from "@/i18n/interfaz";
 import { formatearFecha, partesFecha } from "@/lib/formato";
 import { idiomaDe, localizarHref, ruta, type Idioma, type ParamsIdioma } from "@/lib/idioma";
-import { SUBTITULO_HERO_OFICIAL, TITULO_HERO_OFICIAL } from "@/lib/marca";
+import { HERO_PRINCIPAL_OFICIAL, SUBTITULO_HERO_OFICIAL, TITULO_HERO_OFICIAL } from "@/lib/marca";
 import { metas } from "@/lib/metas";
 import { SITIO } from "@/lib/sitio";
 import { obtenerContacto, obtenerMarca } from "@/services/configuracion";
@@ -249,7 +248,7 @@ export default async function InicioPage({ params }: ParamsIdioma) {
         <div className="hero-fotos" aria-hidden>
           <div className="hero-circulo">
             <Image
-              src="/hero-videollamada.webp"
+              src={marca.heroPrincipalUrl ?? HERO_PRINCIPAL_OFICIAL}
               alt=""
               fill
               priority
@@ -257,6 +256,7 @@ export default async function InicioPage({ params }: ParamsIdioma) {
               quality={85}
               className="object-cover"
               style={{ objectPosition: "50% 36%" }}
+              unoptimized={(marca.heroPrincipalUrl ?? HERO_PRINCIPAL_OFICIAL).startsWith("http")}
             />
           </div>
           <div className="hero-puerto">
@@ -274,8 +274,6 @@ export default async function InicioPage({ params }: ParamsIdioma) {
         </div>
         </div>
       </section>
-
-      <FranjaSecciones idioma={idioma} />
 
       {logos.length > 0 && <FilaAliados logos={logos} idioma={idioma} />}
 

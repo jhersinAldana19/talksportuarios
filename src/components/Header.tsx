@@ -37,6 +37,7 @@ export function Header({
     { href: "/talks", texto: t.talks },
     { href: "/noticias", texto: t.noticias },
     { href: "/eventos", texto: t.eventos },
+    { href: "/formacion", texto: t.formacion },
     { href: "/aliados", texto: t.aliados },
     { href: "/contacto", texto: t.contacto },
   ];
@@ -73,14 +74,18 @@ export function Header({
           gap: 1rem;
           margin: 0 auto;
           max-width: 72rem;
-          min-height: 4.5rem;
-          padding: 0 1rem;
+          min-height: 88px;
+          padding: 20px;
         }
         .cabecera-marca {
           display: flex;
           align-items: center;
           align-self: center;
           flex: none;
+        }
+        .cabecera-marca img {
+          height: 48px;
+          width: auto;
         }
         .cabecera-acciones {
           display: flex;
@@ -197,8 +202,8 @@ export function Header({
           right: 0;
           top: 100%;
           z-index: 40;
-          min-height: calc(100dvh - 4.5rem);
-          max-height: calc(100dvh - 4.5rem);
+          min-height: calc(100dvh - 88px);
+          max-height: calc(100dvh - 88px);
           overflow-y: auto;
           padding: 2.25rem 1.5rem 1.75rem;
           background: var(--color-marino);
@@ -289,7 +294,7 @@ export function Header({
           margin-top: 1.5rem;
         }
         @media (min-width: 1024px) {
-          .cabecera-barra { min-height: 4.75rem; }
+          .cabecera-barra { min-height: 4.75rem; padding: 0 1rem; }
           .cabecera-acciones {
             align-items: center;
             gap: 1.15rem;
@@ -298,6 +303,13 @@ export function Header({
           .cabecera-util { display: flex; align-items: center; gap: 1rem; padding-bottom: 0; }
           .cabecera-cta { display: inline-flex; }
           .cabecera-hamburguesa { display: none; }
+        }
+        @media (min-width: 1024px) and (max-width: 1200px) {
+          .cabecera-barra { gap: 0.65rem; }
+          .cabecera-acciones { gap: 0.6rem; }
+          .cabecera-nav a { padding-inline: 0.4rem; }
+          .cabecera-util { gap: 0.5rem; }
+          .cabecera-panel-texto { display: none; }
         }
       `}</style>
       <div className="cabecera-barra">
@@ -323,9 +335,9 @@ export function Header({
 
           <div className="cabecera-util">
             <SelectorIdioma idioma={idioma} base={base} etiqueta={t.idioma} />
-            <Link href="/admin" className="cabecera-panel">
+            <Link href="/admin" className="cabecera-panel" aria-label={t.panel}>
               <IconoPersona />
-              {t.panel}
+              <span className="cabecera-panel-texto">{t.panel}</span>
             </Link>
             <BotonTema sobreOscuro />
           </div>
