@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Montserrat, Roboto, Source_Serif_4 } from "next/font/google";
 import Script from "next/script";
 import { variablesCssMarca } from "@/lib/marca";
 import { SITIO } from "@/lib/sitio";
@@ -10,7 +10,30 @@ import "./globals.css";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "700"],
+  weight: ["300", "400", "500"],
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+});
+
+const roboto = Roboto({
+  variable: "--font-roboto",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
+
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif",
+  subsets: ["latin"],
+  weight: "600",
+  style: "italic",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -38,7 +61,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     // suppressHydrationWarning: SCRIPT_TEMA añade la clase "dark" antes de que React hidrate.
     <html
       lang="es-PE"
-      className={`${inter.variable} h-full antialiased`}
+      className={`${inter.variable} ${montserrat.variable} ${roboto.variable} ${sourceSerif.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -56,6 +79,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
                 color: var(--color-claro);
                 border: 0;
                 padding: 0.7rem 1.15rem;
+                font-family: var(--font-montserrat), sans-serif;
                 font-size: 0.875rem;
                 line-height: 1.25;
                 font-weight: 500;

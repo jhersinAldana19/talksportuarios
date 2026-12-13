@@ -19,6 +19,10 @@ export function FranjaSecciones({ idioma }: { idioma: Idioma }) {
         .franja-secciones { width: 100%; min-width: 0; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
         .franja-secciones::-webkit-scrollbar { display: none; }
         .franja-secciones > li { display: flex; flex: 0 0 11rem; width: 11rem; }
+        .franja-secciones a,
+        .franja-secciones > li > span {
+          font-family: var(--font-inter), Inter, sans-serif;
+        }
         .franja-secciones a:focus-visible {
           outline: 2px solid var(--color-claro);
           outline-offset: -2px;

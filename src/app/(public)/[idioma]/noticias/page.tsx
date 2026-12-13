@@ -78,6 +78,11 @@ export default async function PaginaNoticias({ params }: ParamsIdioma) {
           @media (max-width: 639px) {
             .noticias-cuadros li { flex-basis: 100%; width: 100%; }
           }
+          .noticias-cuadros,
+          .noticias-cuadros h2,
+          .noticias-patrocinado {
+            font-family: var(--font-inter), Inter, sans-serif;
+          }
           .noticias-cuadros a { color: inherit; text-decoration: none; }
           .noticias-cuadros img,
           .noticias-hueco {

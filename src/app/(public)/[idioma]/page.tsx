@@ -17,6 +17,15 @@ import { listarProximosEventos, type EventoConRelaciones } from "@/services/even
 import { listarNoticiasRecientes, portadaDe } from "@/services/noticias";
 import { listarPartnersActivos } from "@/services/partners";
 
+const ENFASIS_HERO = /(marítimo-portuari[oa]|maritime and port)/i;
+
+/** Deja en cursiva la palabra clave del título, en español o en inglés. */
+function tituloHero(titulo: string) {
+  return titulo.split(ENFASIS_HERO).map((parte, indice) =>
+    ENFASIS_HERO.test(parte) ? <em key={indice}>{parte}</em> : parte,
+  );
+}
+
 export const instant = false;
 
 export async function generateMetadata({ params }: ParamsIdioma): Promise<Metadata> {
@@ -73,16 +82,6 @@ export default async function InicioPage({ params }: ParamsIdioma) {
         }}
       />
       <section className="hero">
-        <Image
-          src={marca.heroUrl}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-          unoptimized={marca.heroUrl.startsWith("http")}
-        />
-        <div aria-hidden className="hero-velo" />
         <style>{`
           .hero {
             position: relative;
@@ -90,22 +89,62 @@ export default async function InicioPage({ params }: ParamsIdioma) {
             align-items: center;
             width: 100%;
             min-width: 0;
+            overflow: hidden;
+            min-height: 26rem;
             padding: 2.5rem 0 3rem;
+            background: linear-gradient(155deg, #252875 0%, #1a1c56 52%, #0d0e2d 100%);
           }
-          .hero-velo {
-            position: absolute;
-            inset: 0;
-            background: rgb(37 40 117 / 0.86);
-          }
-          .hero-texto {
+          .hero-fila {
             position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 2.25rem;
             width: min(72rem, 100%);
             margin: 0 auto;
             padding: 0 1rem;
           }
+          .hero-fotos {
+            display: flex;
+            align-items: center;
+            flex: none;
+          }
+          .hero-circulo,
+          .hero-puerto {
+            position: relative;
+            flex: none;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            overflow: hidden;
+          }
+          .hero-circulo { width: clamp(14rem, 22vw, 17.5rem); }
+          .hero-puerto {
+            z-index: 1;
+            width: clamp(8rem, 13vw, 10.25rem);
+            margin-left: -2.35rem;
+            box-shadow: 0 0 0 0.22rem #1a1c56;
+          }
+          .hero-texto {
+            position: relative;
+            flex: 1 1 auto;
+            min-width: 0;
+            max-width: 36rem;
+            margin: 0;
+            padding: 0;
+          }
+          @media (max-width: 1000px) {
+            .hero {
+              min-height: 0;
+              padding: 1.35rem 0 1.5rem;
+            }
+            .hero-fotos { display: none; }
+            .hero-texto > p { margin-top: 0.65rem; }
+            .hero .hero-acciones { margin-top: 0.9rem; gap: 0.65rem; }
+          }
           .hero-enlace {
             color: var(--color-claro);
-            font-size: 0.875rem;
+            font-family: var(--font-roboto), sans-serif;
+            font-size: 14px;
             font-weight: 500;
             line-height: 1.25;
             text-decoration: none;
@@ -115,22 +154,124 @@ export default async function InicioPage({ params }: ParamsIdioma) {
             outline: 2px solid var(--color-claro);
             outline-offset: 3px;
           }
+          .hero h1 {
+            max-width: 36rem;
+            font-family: var(--font-montserrat), sans-serif;
+            font-weight: 700;
+            font-size: clamp(1.75rem, 1.35rem + 1vw, 2.5rem);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: var(--color-claro);
+          }
+          .hero h1 em {
+            font-family: var(--font-source-serif), "Source Serif 4", serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 1em;
+            letter-spacing: 0;
+          }
+          .hero-texto > p {
+            font-family: var(--font-roboto), sans-serif;
+            font-weight: 400;
+            font-size: 0.875rem;
+            line-height: 1.45;
+            max-width: 46ch;
+          }
+          @media (min-width: 640px) {
+            .hero-enlace { font-size: 15px; }
+          }
+          .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--color-claro);
+            font-family: var(--font-montserrat), sans-serif;
+            font-size: 0.875rem;
+            font-weight: 500;
+            line-height: 1.25;
+            text-decoration: none;
+          }
+          .hero-cta-icono {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 50%;
+            background: var(--color-claro);
+            color: var(--color-marino);
+            flex: none;
+            transition: transform 0.28s ease, background-color 0.28s ease, color 0.28s ease;
+          }
+          .hero-cta-icono svg {
+            width: 1.05rem;
+            height: 1.05rem;
+            transition: transform 0.28s ease;
+          }
+          .hero-cta:hover .hero-cta-icono,
+          .hero-cta:focus-visible .hero-cta-icono {
+            transform: translateX(0.4rem);
+            background: var(--color-magenta);
+            color: var(--color-claro);
+          }
+          .hero-cta:hover .hero-cta-icono svg,
+          .hero-cta:focus-visible .hero-cta-icono svg {
+            transform: translateX(3px);
+          }
+          .hero-cta:focus-visible {
+            outline: 2px solid var(--color-claro);
+            outline-offset: 3px;
+            border-radius: 999px;
+          }
         `}</style>
+        <div className="hero-fila">
         <div className="hero-texto">
-          <h1 className="max-w-3xl text-pretty text-3xl font-medium leading-snug text-claro sm:text-[2.625rem] sm:leading-[1.2]">
-            {titulo}
+          <h1 className="text-pretty">
+            {tituloHero(titulo)}
           </h1>
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-claro/85 sm:mt-5 sm:text-base">
+          <p className="mt-4 text-claro/85 sm:mt-5">
             {descripcion}
           </p>
-          <div className="mt-6 flex flex-col items-start gap-4 sm:mt-8">
-            <Link href={ruta(idioma, "/talks")} className="boton">
-              {t.verUltimosTalks}
+          <div className="hero-acciones mt-6 flex flex-col items-start gap-4 sm:mt-8">
+            <Link href={ruta(idioma, "/talks")} className="hero-cta">
+              <span>{t.verUltimosTalks}</span>
+              <span className="hero-cta-icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
             </Link>
             <a href="https://tecportglobal.com/" target="_blank" rel="noopener" className="hero-enlace">
               {t.soluciones}
             </a>
           </div>
+        </div>
+        <div className="hero-fotos" aria-hidden>
+          <div className="hero-circulo">
+            <Image
+              src="/hero-videollamada.webp"
+              alt=""
+              fill
+              priority
+              sizes="640px"
+              quality={85}
+              className="object-cover"
+              style={{ objectPosition: "50% 36%" }}
+            />
+          </div>
+          <div className="hero-puerto">
+            <Image
+              src={marca.heroUrl}
+              alt=""
+              fill
+              sizes="320px"
+              quality={85}
+              className="object-cover"
+              style={{ objectPosition: "72% 42%" }}
+              unoptimized={marca.heroUrl.startsWith("http")}
+            />
+          </div>
+        </div>
         </div>
       </section>
 
@@ -214,6 +355,10 @@ export default async function InicioPage({ params }: ParamsIdioma) {
             .inicio-noticias li { flex: 0 1 15.5rem; width: min(100%, 15.5rem); min-width: 0; }
             @media (max-width: 639px) {
               .inicio-noticias li { flex-basis: 100%; width: 100%; }
+            }
+            .inicio-noticias,
+            .inicio-noticias h3 {
+              font-family: var(--font-inter), Inter, sans-serif;
             }
             .inicio-noticias a { color: inherit; text-decoration: none; }
             .inicio-noticias img {

@@ -107,6 +107,12 @@ export default async function PaginaNoticia({ params }: ParamsIdiomaSlug) {
           margin: 1.75rem auto 3.5rem;
           padding: 0 1rem;
         }
+        .nota-meta,
+        .nota-titulo,
+        .nota-texto,
+        .nota-otras a {
+          font-family: var(--font-inter), Inter, sans-serif;
+        }
         .nota-meta { margin: 0; font-size: 0.875rem; color: color-mix(in srgb, var(--texto) 70%, transparent); }
         .nota-titulo {
           margin: 0.55rem 0 0;

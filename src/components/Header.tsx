@@ -103,11 +103,11 @@ export function Header({
           height: auto;
           padding: 0.35rem 0.7rem;
           color: rgb(255 255 255 / 0.72);
-          font-family: var(--font-inter), Inter, sans-serif;
+          font-family: var(--font-roboto), sans-serif;
           font-style: normal;
           font-weight: 500;
-          font-size: 13px;
-          line-height: 16px;
+          font-size: 15px;
+          line-height: 1.25;
           letter-spacing: 0;
           text-transform: none;
           white-space: nowrap;
@@ -220,9 +220,10 @@ export function Header({
           display: block;
           padding: 0.15rem 0.75rem;
           color: var(--color-claro);
-          font-size: 13px;
+          font-family: var(--font-roboto), sans-serif;
+          font-size: 15px;
           font-weight: 500;
-          line-height: 16px;
+          line-height: 1.25;
           letter-spacing: 0.08em;
           text-align: center;
           text-decoration: none;

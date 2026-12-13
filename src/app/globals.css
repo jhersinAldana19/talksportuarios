@@ -55,15 +55,24 @@
   --color-suave: var(--suave);
   --color-panel: var(--panel);
 
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-roboto);
+  --font-display: var(--font-montserrat);
+  --font-serif: var(--font-source-serif);
 }
 
 body {
   background: var(--fondo);
   color: var(--texto);
+  font-family: var(--font-roboto), sans-serif;
   font-size: 1rem;
   line-height: 1.25;
   font-weight: 400;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-montserrat), sans-serif;
 }
 
 /* La familia se hereda; el tamaño lo pone cada rol (Tailwind o .boton). */
@@ -86,6 +95,7 @@ select {
   color: var(--color-claro);
   border: 0;
   padding: 0.7rem 1.15rem;
+  font-family: var(--font-montserrat), sans-serif;
   font-size: 0.875rem;
   line-height: 1.25;
   font-weight: 500;
@@ -119,6 +129,7 @@ select {
   color: var(--titulo);
   border: 1px solid color-mix(in srgb, var(--titulo) 30%, transparent);
   padding: 0.7rem 1.15rem;
+  font-family: var(--font-montserrat), sans-serif;
   font-size: 0.875rem;
   line-height: 1.25;
   font-weight: 500;
