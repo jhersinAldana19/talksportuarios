@@ -98,8 +98,7 @@ const es = {
   proximo: "Próximo",
   realizado: "Realizado",
   formacionTitulo: "Formación y talento",
-  formacionBajada: "Cursos de los aliados, becas para la comunidad y Talks en vivo con certificado.",
-  descripcionFormacion:
+  formacionBajada: "Cursos de los aliados, becas para la comunidad y Talks en vivo con certificado.",  descripcionFormacion:
     "Cursos recomendados por los aliados de Talks Portuarios, becas y sorteos, y Talks en vivo con certificado por asistir por Zoom.",
   talksVivo: "Talks en vivo con certificado",
   certificado: "El certificado es por asistir en vivo por Zoom. El enlace de la sesión se pide por WhatsApp.",
@@ -261,8 +260,7 @@ const en: typeof es = {
   proximo: "Upcoming",
   realizado: "Held",
   formacionTitulo: "Training and talent",
-  formacionBajada: "Partner courses, scholarships for the community and live Talks with a certificate.",
-  descripcionFormacion:
+  formacionBajada: "Partner courses, scholarships for the community and live Talks with a certificate.",  descripcionFormacion:
     "Courses recommended by Talks Portuarios partners, scholarships and draws, and live Talks with a certificate for attending on Zoom.",
   talksVivo: "Live Talks with a certificate",
   certificado: "The certificate is for attending live on Zoom. The session link is requested on WhatsApp.",

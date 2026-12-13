@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HeroPagina } from "@/components/HeroPagina";
 import { JsonLd } from "@/components/JsonLd";
 import { ListaCursos } from "@/components/ListaCursos";
 import { ui } from "@/i18n/interfaz";
 import { formatearFecha } from "@/lib/formato";
 import { idiomaDe, ruta, type Idioma, type ParamsIdioma } from "@/lib/idioma";
+import { HERO_FORMACION_OFICIAL } from "@/lib/marca";
 import { metas } from "@/lib/metas";
-import { obtenerContacto } from "@/services/configuracion";
+import { obtenerContacto, obtenerMarca } from "@/services/configuracion";
 import { listarBecasPublicas, listarCursosRecomendados } from "@/services/formacion";
 import { listarProximosEventos } from "@/services/eventos";
 import { listarTalksPublicados } from "@/services/talks";
@@ -23,12 +25,13 @@ export async function generateMetadata({ params }: ParamsIdioma): Promise<Metada
 export default async function FormacionPage({ params }: ParamsIdioma) {
   const idioma = idiomaDe((await params).idioma);
   const t = ui(idioma);
-  const [cursos, becas, talks, proximos, contacto] = await Promise.all([
+  const [cursos, becas, talks, proximos, contacto, marca] = await Promise.all([
     listarCursosRecomendados(),
     listarBecasPublicas(),
     listarTalksPublicados(),
     listarProximosEventos(),
     obtenerContacto(),
+    obtenerMarca(),
   ]);
   const recientes = await Promise.all(
     talks.slice(0, 6).map(async (talk) => ({ ...talk, titulo: await traducirTexto(idioma, talk.titulo) })),
@@ -67,186 +70,185 @@ export default async function FormacionPage({ params }: ParamsIdioma) {
   }));
 
   return (
-    <div className="formacion">
-      <style>{`
-        .formacion {
-          width: min(72rem, 100%);
-          margin: 0 auto;
-          padding: 2.75rem 1rem 3.5rem;
-        }
-        .formacion-hoja {
-          display: grid;
-          gap: 2.5rem;
-        }
-        .formacion h1 {
-          margin: 0;
-          font-size: 1.75rem;
-          font-weight: 500;
-          line-height: 1.15;
-          letter-spacing: -0.02em;
-          color: var(--titulo);
-        }
-        .formacion-bajada {
-          margin: 1rem 0 0;
-          max-width: 28rem;
-          font-size: 0.875rem;
-          line-height: 1.5;
-          color: var(--texto);
-        }
-        .formacion h2 {
-          margin: 0;
-          font-size: 1rem;
-          font-weight: 500;
-          line-height: 1.3;
-          color: var(--titulo);
-        }
-        .formacion-vivo p,
-        .formacion-seccion p {
-          margin: 0.65rem 0 0;
-          font-size: 0.875rem;
-          line-height: 1.5;
-          color: var(--texto);
-        }
-        .formacion-vivo .fecha {
-          margin-top: 1rem;
-          font-size: 0.8125rem;
-          color: color-mix(in srgb, var(--texto) 62%, transparent);
-        }
-        .formacion-vivo .titulo-sesion {
-          margin-top: 0.25rem;
-          font-size: 0.9375rem;
-          font-weight: 500;
-          line-height: 1.35;
-          color: var(--titulo);
-        }
-        .formacion-vivo .boton,
-        .formacion-seccion .boton { margin-top: 1.25rem; }
-        .formacion-seccion h3 {
-          margin: 0.4rem 0 0;
-          font-size: 0.9375rem;
-          font-weight: 500;
-          line-height: 1.35;
-          color: var(--titulo);
-        }
-        .formacion-cabeza {
-          display: flex;
-          align-items: baseline;
-          justify-content: space-between;
-          gap: 1rem;
-        }
-        .formacion-lista { margin: 0.85rem 0 0; }
-        .formacion-lista a {
-          display: flex;
-          align-items: baseline;
-          justify-content: space-between;
-          gap: 1.5rem;
-          padding: 0.7rem 0;
-          border-bottom: 1px solid var(--borde);
-          font-size: 0.875rem;
-          line-height: 1.4;
-          color: var(--titulo);
-          text-decoration: none;
-        }
-        .formacion-lista time {
-          flex: none;
-          font-size: 0.8125rem;
-          color: color-mix(in srgb, var(--texto) 62%, transparent);
-        }
-        @media (min-width: 800px) {
-          .formacion-hoja {
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-            column-gap: 3rem;
-            row-gap: 2.75rem;
-            align-items: start;
+    <>
+      <HeroPagina
+        titulo={t.formacion}
+        imagen={marca.heroFormacionUrl ?? HERO_FORMACION_OFICIAL}
+        posicion="50% 24%"
+      />
+      <div className="formacion">
+        <style>{`
+          .formacion {
+            width: min(72rem, 100%);
+            margin: 0 auto;
+            padding: 1.75rem 1rem 3.5rem;
           }
-          .formacion-seccion,
-          .formacion-lista { grid-column: 1 / -1; }
-        }
-      `}</style>
-      {datosCursos.length > 0 && <JsonLd datos={datosCursos} />}
+          .formacion-bajada {
+            margin: 0;
+            max-width: 36rem;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            color: var(--texto);
+          }
+          .formacion-dos {
+            display: grid;
+            gap: 2.5rem;
+            margin-top: 2.25rem;
+          }
+          .formacion h2 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.3;
+            color: var(--titulo);
+          }
+          .formacion-vivo p,
+          .formacion-seccion p {
+            margin: 0.65rem 0 0;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            color: var(--texto);
+          }
+          .formacion-vivo .fecha {
+            margin-top: 1rem;
+            font-size: 0.8125rem;
+            color: color-mix(in srgb, var(--texto) 62%, transparent);
+          }
+          .formacion-vivo .titulo-sesion {
+            margin-top: 0.25rem;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            line-height: 1.35;
+            color: var(--titulo);
+          }
+          .formacion-vivo .boton,
+          .formacion-seccion .boton { margin-top: 1.25rem; }
+          .formacion-seccion { margin-top: 2.75rem; }
+          .formacion-dos .formacion-seccion { margin-top: 0; }
+          .formacion-seccion h3 {
+            margin: 0.4rem 0 0;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            line-height: 1.35;
+            color: var(--titulo);
+          }
+          .formacion-cabeza {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1rem;
+          }
+          .formacion-lista { margin: 2.75rem 0 0; }
+          .formacion-lista ul { margin: 0.85rem 0 0; padding: 0; list-style: none; }
+          .formacion-lista a {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1.5rem;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--borde);
+            font-size: 0.875rem;
+            line-height: 1.4;
+            color: var(--titulo);
+            text-decoration: none;
+          }
+          .formacion-lista time {
+            flex: none;
+            font-size: 0.8125rem;
+            color: color-mix(in srgb, var(--texto) 62%, transparent);
+          }
+          @media (min-width: 800px) {
+            .formacion-dos {
+              grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+              column-gap: 4rem;
+              align-items: start;
+            }
+          }
+        `}</style>
+        {datosCursos.length > 0 && <JsonLd datos={datosCursos} />}
 
-      <div className="formacion-hoja">
-      <header>
-        <h1>{t.formacionTitulo}</h1>
         <p className="formacion-bajada">{t.formacionBajada}</p>
-      </header>
 
-      <section className="formacion-vivo" aria-labelledby="talks">
-        <h2 id="talks">{t.talksVivo}</h2>
-        <p>{t.certificado}</p>
-        {proximo ? (
-          <>
-            <p className="fecha">{formatearFecha(proximo.fecha, idioma)}</p>
-            <p className="titulo-sesion">{proximo.titulo}</p>
-            <a href={contacto.whatsappUrl} target="_blank" rel="noopener" className="boton">
-              {t.pedirEnlace}
-            </a>
-          </>
-        ) : (
-          <>
-            <p>{t.prontoTalkVivo}</p>
-            <a href={contacto.whatsappUrl} target="_blank" rel="noopener" className="boton">
-              {t.unirmeWhatsapp}
-            </a>
-          </>
-        )}
-      </section>
-
-      <section className="formacion-seccion" aria-labelledby="cursos">
-        <h2 id="cursos">{t.cursosRecomendados}</h2>
-        {cursosVista.length > 0 ? (
-          <ListaCursos
-            idioma={idioma}
-            campana="formacion"
-            cursos={cursosVista.flatMap((curso) =>
-              curso.partner.slug
-                ? [
-                    {
-                      id: curso.id,
-                      slug: curso.slug,
-                      titulo: curso.titulo,
-                      url: curso.url,
-                      resumen: curso.resumen,
-                      aliadoNombre: curso.partner.nombre,
-                      aliadoSlug: curso.partner.slug,
-                      relacionComercial: curso.partner.relacionComercial,
-                    },
-                  ]
-                : [],
+        <div className="formacion-dos">
+          <section className="formacion-vivo" aria-labelledby="talks">
+            <h2 id="talks">{t.talksVivo}</h2>
+            <p>{t.certificado}</p>
+            {proximo ? (
+              <>
+                <p className="fecha">{formatearFecha(proximo.fecha, idioma)}</p>
+                <p className="titulo-sesion">{proximo.titulo}</p>
+                <a href={contacto.whatsappUrl} target="_blank" rel="noopener" className="boton">
+                  {t.pedirEnlace}
+                </a>
+              </>
+            ) : (
+              <>
+                <p>{t.prontoTalkVivo}</p>
+                <a href={contacto.whatsappUrl} target="_blank" rel="noopener" className="boton">
+                  {t.unirmeWhatsapp}
+                </a>
+              </>
             )}
-          />
-        ) : (
-          <p className="mt-3 text-texto/75">{t.prontoCursos}</p>
-        )}
-      </section>
+          </section>
 
-      <section className="formacion-seccion" aria-labelledby="becas">
-        <h2 id="becas">{t.becas}</h2>
-        <ListaBecas becas={becasVista} whatsappUrl={contacto.whatsappUrl} idioma={idioma} />
-      </section>
-
-      <section className="formacion-lista" aria-labelledby="revive">
-        <div className="formacion-cabeza">
-          <h2 id="revive">{t.reviveTalks}</h2>
-          <Link href={ruta(idioma, "/talks")} className="enlace">
-            {t.verTodosTalks}
-          </Link>
+          <section className="formacion-seccion" aria-labelledby="becas">
+            <h2 id="becas">{t.becas}</h2>
+            <ListaBecas becas={becasVista} whatsappUrl={contacto.whatsappUrl} idioma={idioma} />
+          </section>
         </div>
-        {recientes.length > 0 && (
-          <ul>
-            {recientes.map((talk) => (
-              <li key={talk.id}>
-                <Link href={ruta(idioma, `/talks/${talk.slug}`)}>
-                  <span>{talk.titulo}</span>
-                  <time dateTime={talk.fechaPublicacion.toISOString()}>{formatearFecha(talk.fechaPublicacion, idioma)}</time>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+
+        <section className="formacion-seccion" aria-labelledby="cursos">
+          <h2 id="cursos">{t.cursosRecomendados}</h2>
+          {cursosVista.length > 0 ? (
+            <ListaCursos
+              idioma={idioma}
+              campana="formacion"
+              cursos={cursosVista.flatMap((curso) =>
+                curso.partner.slug
+                  ? [
+                      {
+                        id: curso.id,
+                        slug: curso.slug,
+                        titulo: curso.titulo,
+                        url: curso.url,
+                        resumen: curso.resumen,
+                        aliadoNombre: curso.partner.nombre,
+                        aliadoSlug: curso.partner.slug,
+                        relacionComercial: curso.partner.relacionComercial,
+                      },
+                    ]
+                  : [],
+              )}
+            />
+          ) : (
+            <p className="mt-3 text-texto/75">{t.prontoCursos}</p>
+          )}
+        </section>
+
+        <section className="formacion-lista" aria-labelledby="revive">
+          <div className="formacion-cabeza">
+            <h2 id="revive">{t.reviveTalks}</h2>
+            <Link href={ruta(idioma, "/talks")} className="enlace">
+              {t.verTodosTalks}
+            </Link>
+          </div>
+          {recientes.length > 0 && (
+            <ul>
+              {recientes.map((talk) => (
+                <li key={talk.id}>
+                  <Link href={ruta(idioma, `/talks/${talk.slug}`)}>
+                    <span>{talk.titulo}</span>
+                    <time dateTime={talk.fechaPublicacion.toISOString()}>
+                      {formatearFecha(talk.fechaPublicacion, idioma)}
+                    </time>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       </div>
-    </div>
+    </>
   );
 }
 

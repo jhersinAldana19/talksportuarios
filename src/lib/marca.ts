@@ -10,6 +10,12 @@ export type MarcaSitio = {
   heroPrincipalUrl: string | null;
   /** Círculo del puerto, junto al principal. */
   heroUrl: string;
+  /** Foto del hero de /formacion. Null = HERO_FORMACION_OFICIAL. */
+  heroFormacionUrl: string | null;
+  /** Foto del hero de /eventos. Null = HERO_EVENTOS_OFICIAL. */
+  heroEventosUrl: string | null;
+  /** Foto del hero de /aliados. Null = HERO_ALIADOS_OFICIAL. */
+  heroAliadosUrl: string | null;
   /** Título grande (h1) del inicio. Null = TITULO_HERO_OFICIAL. */
   heroTitulo: string | null;
   /** Frase bajo el título del inicio. Null = SUBTITULO_HERO_OFICIAL. */
@@ -26,16 +32,40 @@ export const SUBTITULO_HERO_OFICIAL = "Espacios para aprender, compartir y conec
 export const MAX_SUBTITULO_HERO = 200;
 /** Foto del círculo grande cuando el panel no ha subido otra. */
 export const HERO_PRINCIPAL_OFICIAL = "/hero-videollamada.webp";
+/** Foto del banner de /formacion cuando el panel no ha subido otra. */
+export const HERO_FORMACION_OFICIAL = "/formacion-talks.webp";
+/** Foto del banner de /eventos cuando el panel no ha subido otra. */
+export const HERO_EVENTOS_OFICIAL = "/hero-eventos.webp";
+/** Foto del banner de /aliados cuando el panel no ha subido otra. */
+export const HERO_ALIADOS_OFICIAL = "/hero-aliados.webp";
 
 /** Imágenes de la marca que se suben desde el panel. */
-export type CampoImagenMarca = "heroPrincipalUrl" | "heroUrl" | "logoUrl" | "logoContrasteUrl";
+export type CampoImagenMarca =
+  | "heroPrincipalUrl"
+  | "heroUrl"
+  | "heroFormacionUrl"
+  | "heroEventosUrl"
+  | "heroAliadosUrl"
+  | "logoUrl"
+  | "logoContrasteUrl";
 
-export const CAMPOS_IMAGEN_MARCA: CampoImagenMarca[] = ["heroPrincipalUrl", "heroUrl", "logoUrl", "logoContrasteUrl"];
+export const CAMPOS_IMAGEN_MARCA: CampoImagenMarca[] = [
+  "heroPrincipalUrl",
+  "heroUrl",
+  "heroFormacionUrl",
+  "heroEventosUrl",
+  "heroAliadosUrl",
+  "logoUrl",
+  "logoContrasteUrl",
+];
 
 /** Archivos oficiales que se ven cuando el campo está en su valor original. */
 export const ARCHIVO_OFICIAL: Record<CampoImagenMarca, string> = {
   heroPrincipalUrl: HERO_PRINCIPAL_OFICIAL,
   heroUrl: "/hero-puerto-2880.webp",
+  heroFormacionUrl: HERO_FORMACION_OFICIAL,
+  heroEventosUrl: HERO_EVENTOS_OFICIAL,
+  heroAliadosUrl: HERO_ALIADOS_OFICIAL,
   logoUrl: "/marca/logo-positivo.png",
   logoContrasteUrl: "/marca/logo-contraste.png",
 };
@@ -54,6 +84,9 @@ export const MARCA_OFICIAL: MarcaSitio = {
   logoContrasteUrl: null,
   heroPrincipalUrl: null,
   heroUrl: "/hero-puerto-2880.webp",
+  heroFormacionUrl: null,
+  heroEventosUrl: null,
+  heroAliadosUrl: null,
   heroTitulo: null,
   heroSubtitulo: null,
   heroNoticiasTitulo: null,

@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HeroPagina } from "@/components/HeroPagina";
 import { JsonLd } from "@/components/JsonLd";
 import { ui } from "@/i18n/interfaz";
 import { idiomaDe, ruta, type Idioma, type ParamsIdioma } from "@/lib/idioma";
+import { HERO_ALIADOS_OFICIAL } from "@/lib/marca";
 import { metas } from "@/lib/metas";
 import { SITIO } from "@/lib/sitio";
 import { listarAliadosPublicados } from "@/services/aliados";
+import { obtenerMarca } from "@/services/configuracion";
 import { traducirTexto } from "@/services/traduccion";
 
 export const instant = false;
@@ -19,7 +22,7 @@ export async function generateMetadata({ params }: ParamsIdioma): Promise<Metada
 export default async function AliadosPage({ params }: ParamsIdioma) {
   const idioma = idiomaDe((await params).idioma);
   const t = ui(idioma);
-  const publicados = await listarAliadosPublicados();
+  const [publicados, marca] = await Promise.all([listarAliadosPublicados(), obtenerMarca()]);
   const aliados = await Promise.all(
     publicados.map(async (aliado) => ({
       ...aliado,
@@ -49,32 +52,28 @@ export default async function AliadosPage({ params }: ParamsIdioma) {
   };
 
   return (
-    <div className="pagina-aliados mx-auto max-w-4xl px-4">
+    <>
+      <HeroPagina titulo={t.aliados} imagen={marca.heroAliadosUrl ?? HERO_ALIADOS_OFICIAL} />
+      <div className="pagina-aliados">
       <style>{`
         .pagina-aliados {
-          padding-top: 3.25rem;
-          padding-bottom: 4.5rem;
+          width: min(72rem, 100%);
+          margin: 0 auto;
+          padding: 1.75rem 1rem 3.5rem;
         }
-        .pagina-aliados > header {
-          margin-bottom: 2.75rem;
-        }
-        .pagina-aliados > header h1 {
-          font-size: 2rem;
-          line-height: 1.15;
-          letter-spacing: -0.02em;
-        }
-        .pagina-aliados > header p {
-          margin-top: 1rem;
+        .pagina-aliados .aliados-bajada {
+          margin: 0 0 1.75rem;
           max-width: 36rem;
-          line-height: 1.65;
+          font-size: 0.875rem;
+          line-height: 1.6;
         }
         .aliado-destacado {
           display: flex;
           flex-direction: column;
           align-items: flex-start;
-          gap: 1.75rem;
+          gap: 1.25rem;
           background: var(--panel);
-          padding: 2rem 1.5rem;
+          padding: 1.5rem 1.25rem;
           color: inherit;
           text-decoration: none;
         }
@@ -83,14 +82,14 @@ export default async function AliadosPage({ params }: ParamsIdioma) {
           outline-offset: 4px;
         }
         .aliado-destacado img {
-          height: 4.5rem;
+          height: 3.5rem;
           width: auto;
-          max-width: 14rem;
+          max-width: 12rem;
           object-fit: contain;
         }
         .aliado-destacado .nombre {
           display: block;
-          font-size: 1.5rem;
+          font-size: 1.125rem;
           font-weight: 500;
           line-height: 1.25;
           letter-spacing: -0.02em;
@@ -100,7 +99,7 @@ export default async function AliadosPage({ params }: ParamsIdioma) {
           display: block;
           margin-top: 0.45rem;
           max-width: 34rem;
-          font-size: 1rem;
+          font-size: 0.875rem;
           font-weight: 400;
           line-height: 1.5;
           letter-spacing: 0;
@@ -112,7 +111,7 @@ export default async function AliadosPage({ params }: ParamsIdioma) {
         }
         .aliado-destacado .titulo {
           display: block;
-          font-size: 1.35rem;
+          font-size: 1.125rem;
           font-weight: 500;
           line-height: 1.45;
           letter-spacing: -0.02em;
@@ -132,38 +131,29 @@ export default async function AliadosPage({ params }: ParamsIdioma) {
           list-style: none;
         }
         @media (min-width: 640px) {
-          .pagina-aliados {
-            padding-top: 4rem;
-            padding-bottom: 5.5rem;
-          }
-          .pagina-aliados > header h1 { font-size: 2.35rem; }
           .aliado-destacado {
             flex-direction: row;
             align-items: center;
-            gap: 2.5rem;
-            padding: 2.5rem 2.25rem;
+            gap: 2rem;
+            padding: 1.5rem 1.75rem;
           }
           .aliado-destacado img {
-            height: 5.5rem;
-            max-width: 16rem;
+            height: 4rem;
+            max-width: 14rem;
           }
-          .aliado-destacado .nombre,
-          .aliado-destacado .titulo { font-size: 1.85rem; }
         }
       `}</style>
       {aliados.length > 0 && <JsonLd datos={listado} />}
 
-      <header>
-        <h1 className="font-light text-titulo">{t.aliados}</h1>
-        <p className="text-texto/80">{t.aliadosBajada}</p>
-      </header>
+      <p className="aliados-bajada text-texto/80">{t.aliadosBajada}</p>
 
       {aliados.length > 0 ? (
         <Listado aliados={aliados} idioma={idioma} />
       ) : (
         <p className="text-texto/75">{t.aliadosVacio}</p>
       )}
-    </div>
+      </div>
+    </>
   );
 }
 

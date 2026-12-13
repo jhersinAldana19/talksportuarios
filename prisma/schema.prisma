@@ -356,6 +356,12 @@ model ConfiguracionSitio {
   heroPrincipalUrl String?
   /// Imagen secundaria del inicio: el círculo del puerto.
   heroUrl         String
+  /// Foto del hero de /formacion (banner como el de Noticias). Null = foto oficial.
+  heroFormacionUrl String?
+  /// Foto del hero de /eventos (banner como el de Noticias). Null = foto oficial.
+  heroEventosUrl   String?
+  /// Foto del hero de /aliados (banner como el de Noticias). Null = foto oficial.
+  heroAliadosUrl   String?
   /// Título grande (h1) del inicio. Null = texto oficial.
   heroTitulo      String?
   /// Frase bajo el título del inicio. Null = lema oficial.

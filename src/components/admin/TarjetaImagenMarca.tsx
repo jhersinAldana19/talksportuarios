@@ -24,6 +24,7 @@ export function TarjetaImagenMarca({
   esOriginal,
   fondo = "claro",
   posicion = "50% 50%",
+  textoBanner,
 }: {
   campo: CampoImagenMarca;
   titulo: string;
@@ -33,8 +34,10 @@ export function TarjetaImagenMarca({
   esOriginal: boolean;
   /** Fondo de la vista previa de un logo. */
   fondo?: "claro" | "oscuro";
-  /** Encuadre dentro del círculo del inicio. */
+  /** Encuadre dentro del círculo del inicio o del banner. */
   posicion?: string;
+  /** Título que se ve sobre el banner (solo en la imagen de una página interior). */
+  textoBanner?: string;
 }) {
   const [estadoSubir, subir, subiendo] = useActionState(subirImagenMarca, {} as EstadoImagen);
   const [estadoRestaurar, restaurar, restaurando] = useActionState(restaurarImagenOriginal, {} as EstadoImagen);
@@ -60,6 +63,8 @@ export function TarjetaImagenMarca({
 
   const vista = elegida?.url ?? urlActual;
   const esCirculo = campo === "heroPrincipalUrl" || campo === "heroUrl";
+  const esBanner =
+    campo === "heroFormacionUrl" || campo === "heroEventosUrl" || campo === "heroAliadosUrl";
   const ocupado = subiendo || restaurando;
 
   function usarArchivo(archivo: File) {
@@ -145,6 +150,37 @@ export function TarjetaImagenMarca({
             {arrastrando ? <CapaSoltar /> : null}
           </button>
           <p className="mt-2 text-xs text-texto/70">Así se ve en el inicio.</p>
+        </div>
+      ) : esBanner ? (
+        <div className="mt-5">
+          <button
+            type="button"
+            aria-label={`Cambiar ${titulo}. Arrastra una imagen o ábrela desde tus archivos.`}
+            onClick={() => entrada.current?.click()}
+            onDragEnter={alEntrar}
+            onDragOver={(e) => {
+              e.preventDefault();
+              e.dataTransfer.dropEffect = "copy";
+            }}
+            onDragLeave={alSalir}
+            onDrop={alSoltar}
+            className={`relative block h-32 w-full cursor-pointer overflow-hidden rounded-[3px] border-0 bg-suave p-0 sm:h-40 ${arrastrando ? "ring-2 ring-marino" : ""}`}
+          >
+            <img
+              src={vista}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{ objectPosition: posicion }}
+            />
+            <span className="absolute inset-0 bg-[rgb(8_9_29/0.45)]" aria-hidden />
+            {textoBanner ? (
+              <span className="absolute inset-0 flex items-center justify-center text-2xl font-light text-white">
+                {textoBanner}
+              </span>
+            ) : null}
+            {arrastrando ? <CapaSoltar /> : null}
+          </button>
+          <p className="mt-2 text-xs text-texto/70">Así se ve el banner de la página, con el velo azul y el título.</p>
         </div>
       ) : (
         <button

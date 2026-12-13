@@ -35,6 +35,9 @@ function aMarca(fila: {
   logoContrasteUrl?: string | null;
   heroPrincipalUrl?: string | null;
   heroUrl: string;
+  heroFormacionUrl?: string | null;
+  heroEventosUrl?: string | null;
+  heroAliadosUrl?: string | null;
   heroTitulo?: string | null;
   heroSubtitulo?: string | null;
   heroNoticiasTitulo?: string | null;
@@ -47,6 +50,9 @@ function aMarca(fila: {
     logoContrasteUrl: fila.logoContrasteUrl ?? null,
     heroPrincipalUrl: fila.heroPrincipalUrl ?? null,
     heroUrl: fila.heroUrl,
+    heroFormacionUrl: fila.heroFormacionUrl ?? null,
+    heroEventosUrl: fila.heroEventosUrl ?? null,
+    heroAliadosUrl: fila.heroAliadosUrl ?? null,
     heroTitulo: fila.heroTitulo ?? null,
     heroSubtitulo: fila.heroSubtitulo ?? null,
     heroNoticiasTitulo: fila.heroNoticiasTitulo ?? null,
@@ -112,7 +118,16 @@ function validar(marca: MarcaSitio): string | null {
   if (!esHexColor(marca.colorPrimario)) return "El color primario debe ser un hex #RRGGBB.";
   if (!esHexColor(marca.colorSecundario)) return "El color secundario debe ser un hex #RRGGBB.";
   if (!esHexColor(marca.colorTerciario)) return "El color terciario debe ser un hex #RRGGBB.";
-  if (!rutaValida(marca.logoUrl) || !rutaValida(marca.logoContrasteUrl) || !rutaValida(marca.heroUrl) || !rutaValida(marca.heroPrincipalUrl)) {
+  const imagenes = [
+    marca.logoUrl,
+    marca.logoContrasteUrl,
+    marca.heroUrl,
+    marca.heroPrincipalUrl,
+    marca.heroFormacionUrl,
+    marca.heroEventosUrl,
+    marca.heroAliadosUrl,
+  ];
+  if (!imagenes.every(rutaValida)) {
     return "Imagen no válida.";
   }
   if (marca.heroTitulo !== null) {
@@ -137,7 +152,15 @@ function idsImagenes(...marcas: (MarcaSitio | null)[]): Set<string> {
   const ids = new Set<string>();
   for (const marca of marcas) {
     if (!marca) continue;
-    for (const url of [marca.logoUrl, marca.logoContrasteUrl, marca.heroUrl, marca.heroPrincipalUrl]) {
+    for (const url of [
+      marca.logoUrl,
+      marca.logoContrasteUrl,
+      marca.heroUrl,
+      marca.heroPrincipalUrl,
+      marca.heroFormacionUrl,
+      marca.heroEventosUrl,
+      marca.heroAliadosUrl,
+    ]) {
       const id = idImagenDeUrl(url);
       if (id) ids.add(id);
     }
@@ -214,7 +237,8 @@ export async function cambiarImagenMarca(
   campo: CampoImagenMarca,
   archivo: File | null,
 ): Promise<Resultado<{ id: string }>> {
-  const subida = await guardarImagenSubida(archivo, campo === "heroUrl" ? "hero" : campo === "heroPrincipalUrl" ? "ancha" : "logo");
+  const uso = campo === "heroUrl" ? "hero" : campo === "logoUrl" || campo === "logoContrasteUrl" ? "logo" : "ancha";
+  const subida = await guardarImagenSubida(archivo, uso);
   if (!subida.ok) return subida;
   const actual = aMarca(await asegurarFila());
   const resultado = await escribir({ ...actual, [campo]: subida.url });

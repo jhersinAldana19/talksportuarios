@@ -5,7 +5,14 @@ import { FormularioMarca } from "@/components/admin/FormularioMarca";
 import { SECCIONES_CONFIGURACION } from "@/components/admin/secciones-configuracion";
 import { TarjetaImagenMarca } from "@/components/admin/TarjetaImagenMarca";
 import { TarjetaTextosInicio } from "@/components/admin/TarjetaTextosInicio";
-import { ARCHIVO_OFICIAL, HERO_PRINCIPAL_OFICIAL, MARCA_OFICIAL } from "@/lib/marca";
+import {
+  ARCHIVO_OFICIAL,
+  HERO_ALIADOS_OFICIAL,
+  HERO_EVENTOS_OFICIAL,
+  HERO_FORMACION_OFICIAL,
+  HERO_PRINCIPAL_OFICIAL,
+  MARCA_OFICIAL,
+} from "@/lib/marca";
 import { obtenerMarcaAdmin } from "@/services/configuracion";
 import { MAX_MB_IMAGEN } from "@/services/imagenes";
 
@@ -64,6 +71,51 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ ok?: string
               El círculo más chico, pegado al principal. Es la foto del puerto. Medida recomendada{" "}
               <strong>2880 × 960 px</strong> (mínimo 1280 px de ancho), JPG, PNG o WebP de hasta {MAX_MB_IMAGEN} MB.
               En el celular no se muestra.
+            </>
+          }
+        />
+        <TarjetaImagenMarca
+          campo="heroFormacionUrl"
+          titulo="Imagen de Formación"
+          urlActual={marca.heroFormacionUrl ?? HERO_FORMACION_OFICIAL}
+          esOriginal={marca.heroFormacionUrl === null}
+          posicion="50% 24%"
+          textoBanner="Formación"
+          indicaciones={
+            <>
+              El banner de la página Formación, con el mismo alto y el mismo velo azul que el de Noticias. Mejor una
+              foto <strong>horizontal</strong> de al menos <strong>1600 px</strong> de ancho (mínimo 400 px), JPG, PNG o
+              WebP de hasta {MAX_MB_IMAGEN} MB. Se recorta al centro, así que deja lo importante en el medio.
+            </>
+          }
+        />
+        <TarjetaImagenMarca
+          campo="heroEventosUrl"
+          titulo="Imagen de Eventos"
+          urlActual={marca.heroEventosUrl ?? HERO_EVENTOS_OFICIAL}
+          esOriginal={marca.heroEventosUrl === null}
+          posicion="50% 58%"
+          textoBanner="Eventos"
+          indicaciones={
+            <>
+              El banner de la página Eventos, con el mismo alto y el mismo velo azul que el de Noticias. Mejor una
+              foto <strong>horizontal</strong> de al menos <strong>1600 px</strong> de ancho (mínimo 400 px), JPG, PNG o
+              WebP de hasta {MAX_MB_IMAGEN} MB. Se recorta al centro, así que deja lo importante en el medio.
+            </>
+          }
+        />
+        <TarjetaImagenMarca
+          campo="heroAliadosUrl"
+          titulo="Imagen de Aliados"
+          urlActual={marca.heroAliadosUrl ?? HERO_ALIADOS_OFICIAL}
+          esOriginal={marca.heroAliadosUrl === null}
+          posicion="50% 50%"
+          textoBanner="Aliados"
+          indicaciones={
+            <>
+              El banner de la página Aliados, con el mismo alto y el mismo velo azul que el de Noticias. Mejor una
+              foto <strong>horizontal</strong> de al menos <strong>1600 px</strong> de ancho (mínimo 400 px), JPG, PNG o
+              WebP de hasta {MAX_MB_IMAGEN} MB. Se recorta al centro, así que deja lo importante en el medio.
             </>
           }
         />
