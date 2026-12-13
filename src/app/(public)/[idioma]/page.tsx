@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { AnimacionHero } from "@/components/AnimacionHero";
 import { DestacadosCarrusel } from "@/components/DestacadosCarrusel";
 import { JsonLd } from "@/components/JsonLd";
 import { ui } from "@/i18n/interfaz";
@@ -80,8 +81,21 @@ export default async function InicioPage({ params }: ParamsIdioma) {
           isPartOf: { "@type": "WebSite", name: SITIO.nombre, url: SITIO.url },
         }}
       />
-      <section className="hero">
+      <section className="hero" data-anim="">
+        <AnimacionHero />
         <style>{`
+          /* Oculto hasta que GSAP arranca la entrada (AnimacionHero). Si el JS no
+             corre, a los 3 s se muestra igual. */
+          .hero[data-anim] .hero-texto > *,
+          .hero[data-anim] .hero-circulo,
+          .hero[data-anim] .hero-puerto {
+            opacity: 0;
+            visibility: hidden;
+            animation: hero-respaldo 0s 3s forwards;
+          }
+          @keyframes hero-respaldo {
+            to { opacity: 1; visibility: visible; }
+          }
           .hero {
             position: relative;
             display: flex;

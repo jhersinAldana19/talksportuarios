@@ -38,7 +38,10 @@ export function Footer({
         .pie-nota { max-width: 22rem; margin-top: 1.1rem; line-height: 1.65; }
         .pie-legal { padding: 1.35rem 1.25rem; }
         @media (min-width: 640px) {
-          .pie { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+          .pie { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (min-width: 960px) {
+          .pie { grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr)); }
         }
       `}</style>
       <div className="pie mx-auto max-w-6xl">
@@ -88,17 +91,17 @@ export function Footer({
             </li>
           </ul>
         </div>
+
+        <nav aria-label={t.legal}>
+          <h2 className="text-sm font-medium text-white">{t.legal}</h2>
+          <ul className="text-sm">
+            <li><Link href={ruta(idioma, "/terminos")} className="hover:text-white">{t.terminos}</Link></li>
+            <li><Link href={ruta(idioma, "/politica-de-seguridad")} className="hover:text-white">{t.politica}</Link></li>
+          </ul>
+        </nav>
       </div>
       <div className="pie-legal border-t border-white/10 text-center text-xs text-white/50">
         <p>© {SITIO.nombre}.</p>
-        <nav aria-label={t.legal} className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1">
-          <Link href={ruta(idioma, "/terminos")} className="hover:text-white">
-            {t.terminos}
-          </Link>
-          <Link href={ruta(idioma, "/politica-de-seguridad")} className="hover:text-white">
-            {t.politica}
-          </Link>
-        </nav>
       </div>
     </footer>
   );
