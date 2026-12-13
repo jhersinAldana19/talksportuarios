@@ -136,7 +136,7 @@ export function Header({
           text-decoration: none;
           white-space: nowrap;
         }
-        .cabecera-panel svg { width: 1.05rem; height: 1.05rem; flex: none; }
+        .cabecera-panel svg { width: 1.35rem; height: 1.35rem; flex: none; }
         .cabecera-panel:hover { color: var(--color-magenta); }
         .cabecera-idioma { position: relative; display: flex; align-items: center; height: 2.5rem; }
         .cabecera-idioma-boton {
@@ -323,10 +323,7 @@ export function Header({
           <div className="cabecera-util">
             <SelectorIdioma idioma={idioma} base={base} etiqueta={t.idioma} />
             <Link href="/admin" className="cabecera-panel">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                <circle cx="12" cy="8" r="3.2" />
-                <path d="M5.5 19.2v-.6a4.2 4.2 0 0 1 4.2-4.2h4.6a4.2 4.2 0 0 1 4.2 4.2v.6" strokeLinecap="round" />
-              </svg>
+              <IconoPersona />
               {t.panel}
             </Link>
             <BotonTema sobreOscuro />
@@ -421,8 +418,9 @@ export function Header({
 function IconoPersona() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <circle cx="12" cy="8" r="3.2" />
-      <path d="M5.5 19.2v-.6a4.2 4.2 0 0 1 4.2-4.2h4.6a4.2 4.2 0 0 1 4.2 4.2v.6" strokeLinecap="round" />
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="10" r="2.35" />
+      <path d="M8.15 16.7v-.3a2.55 2.55 0 0 1 2.55-2.55h2.6a2.55 2.55 0 0 1 2.55 2.55v.3" strokeLinecap="round" />
     </svg>
   );
 }
