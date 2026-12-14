@@ -38,7 +38,12 @@ async function Editar({ params }: { params: Promise<{ id: string }> }) {
           autor: noticia.autor,
           estado: noticia.estado,
           patrocinado: noticia.patrocinado,
-          imagenes: noticia.imagenes.map((img) => ({ url: img.url, esPortada: img.esPortada })),
+          imagenes: noticia.imagenes.map((img) => ({
+            url: img.url,
+            esPortada: img.esPortada,
+            leyenda: img.leyenda,
+            alt: img.alt,
+          })),
         }}
       />
     </div>

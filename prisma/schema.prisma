@@ -155,6 +155,10 @@ model NoticiaImagen {
   url       String
   orden     Int     @default(0)
   esPortada Boolean @default(false)
+  /// Texto bajo la foto en la nota. Vacío si no hay leyenda.
+  leyenda   String  @default("")
+  /// Texto alternativo. Vacío: la nota pública usa la leyenda.
+  alt       String  @default("")
 
   @@index([noticiaId, orden])
 }

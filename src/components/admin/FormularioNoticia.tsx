@@ -18,8 +18,12 @@ export type ValoresNoticia = {
   autor: string;
   estado: "BORRADOR" | "PUBLICADO";
   patrocinado: boolean;
-  imagenes: { url: string; esPortada: boolean }[];
+  imagenes: { url: string; esPortada: boolean; leyenda: string; alt: string }[];
 };
+
+function idFoto(url: string) {
+  return url.match(/^\/imagenes\/([a-z0-9]{20,40})\.webp$/)?.[1] ?? "";
+}
 
 const vacio: EstadoFormulario = {};
 
@@ -50,16 +54,16 @@ export function FormularioNoticia({ noticia }: { noticia: ValoresNoticia }) {
           display: grid;
           grid-template-columns: 7.5rem minmax(0, 1fr);
           gap: 0.85rem;
-          align-items: center;
+          align-items: start;
           padding-top: 0.85rem;
           border-top: 1px solid #e4e4e4;
         }
         .noticia-foto img { width: 7.5rem; height: 5rem; object-fit: cover; border-radius: 3px; }
         .noticia-foto label { display: flex; align-items: center; gap: 0.4rem; font-size: 0.875rem; }
+        .noticia-foto-textos { display: flex; flex-direction: column; gap: 0.55rem; min-width: 0; }
         @media (min-width: 720px) {
           .noticia-fila.duo { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
           .noticia-fila.fecha { grid-template-columns: 11rem minmax(0, 18rem) auto; align-items: end; }
-          .noticia-fotos { grid-template-columns: 1fr 1fr; }
         }
       `}</style>
 
@@ -142,7 +146,7 @@ export function FormularioNoticia({ noticia }: { noticia: ValoresNoticia }) {
       <section className="noticia-seccion">
         <h2>Fotos</h2>
         <p className={ayuda}>
-          La portada es la foto de la nota. Si no eliges una, queda la primera. El hero de Noticias usa otras imágenes, las del{" "}
+          La portada abre la galería de la nota. La leyenda se ve debajo de la foto; si el texto alternativo queda vacío, se usa la leyenda. Las fotos nuevas se guardan sin leyenda: vuelve a editar la nota para escribirla. El hero de Noticias usa otras imágenes, las del{" "}
           <Link href="/admin/noticias/carrusel" className="font-medium text-magenta">
             hero
           </Link>
@@ -150,23 +154,46 @@ export function FormularioNoticia({ noticia }: { noticia: ValoresNoticia }) {
         </p>
         {noticia.imagenes.length > 0 ? (
           <div className="noticia-fotos" style={{ marginTop: "0.9rem" }}>
-            {noticia.imagenes.map((img) => (
-              <div key={img.url} className="noticia-foto">
-                <input type="hidden" name="imagenUrl" value={img.url} />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={img.url} alt="" />
-                <div className="flex flex-col gap-2">
-                  <label>
-                    <input type="radio" name="portada" value={img.url} defaultChecked={img.url === portada} />
-                    Portada
-                  </label>
-                  <label>
-                    <input type="checkbox" name="quitar" value={img.url} />
-                    Quitar
-                  </label>
+            {noticia.imagenes.map((img) => {
+              const id = idFoto(img.url);
+              return (
+                <div key={img.url} className="noticia-foto">
+                  <input type="hidden" name="imagenUrl" value={img.url} />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={img.url} alt="" />
+                  <div className="noticia-foto-textos">
+                    <div className="flex flex-col gap-2">
+                      <label>
+                        <input type="radio" name="portada" value={img.url} defaultChecked={img.url === portada} />
+                        Portada
+                      </label>
+                      <label>
+                        <input type="checkbox" name="quitar" value={img.url} />
+                        Quitar
+                      </label>
+                    </div>
+                    {id ? (
+                      <>
+                        <label className="block">
+                          <span className={etiqueta}>Leyenda</span>
+                          <input name={`leyenda_${id}`} defaultValue={img.leyenda} maxLength={300} className={campo} />
+                        </label>
+                        <label className="block">
+                          <span className={etiqueta}>Texto alternativo</span>
+                          <input
+                            name={`alt_${id}`}
+                            defaultValue={img.alt}
+                            maxLength={180}
+                            placeholder="Si queda vacío, se usa la leyenda"
+                            className={campo}
+                          />
+                        </label>
+                      </>
+                    ) : null}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         ) : null}
         <div className="mt-4">

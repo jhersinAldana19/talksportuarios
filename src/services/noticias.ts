@@ -6,11 +6,16 @@ import { slugify, slugValido } from "@/lib/slug";
 import { borrarImagenSiQuedaLibre } from "@/services/imagenes";
 import type { Resultado } from "@/services/talks";
 
-const incluirImagenes = { imagenes: { orderBy: { orden: "asc" as const } } };
+const incluirImagenes = {
+  imagenes: {
+    orderBy: { orden: "asc" as const },
+    select: { url: true, orden: true, esPortada: true, leyenda: true, alt: true },
+  },
+};
 
 export type NoticiaConImagenes = Awaited<ReturnType<typeof listarNoticiasAdmin>>[number];
 
-export type ImagenNoticia = { url: string; esPortada: boolean };
+export type ImagenNoticia = { url: string; esPortada: boolean; leyenda: string; alt: string };
 
 export type EntradaNoticia = {
   titulo: string;
@@ -65,7 +70,15 @@ function preparar(entrada: EntradaNoticia) {
     return { ok: false as const, error: "El estado no es válido." };
   }
 
-  const imagenes = entrada.imagenes.filter((img) => img.url.startsWith("/imagenes/"));
+  const imagenes: ImagenNoticia[] = [];
+  for (const img of entrada.imagenes) {
+    if (!img.url.startsWith("/imagenes/")) continue;
+    const leyenda = img.leyenda.trim();
+    const alt = img.alt.trim();
+    if (leyenda.length > 300) return { ok: false as const, error: "La leyenda de una foto es demasiado larga." };
+    if (alt.length > 180) return { ok: false as const, error: "El texto alternativo de una foto es demasiado largo." };
+    imagenes.push({ url: img.url, esPortada: img.esPortada, leyenda, alt });
+  }
   if (imagenes.length > 0 && !imagenes.some((img) => img.esPortada)) imagenes[0].esPortada = true;
 
   return {
@@ -135,7 +148,13 @@ async function slugLibre(slug: string, id?: string) {
 }
 
 function datosImagenes(imagenes: ImagenNoticia[]) {
-  return imagenes.map((img, orden) => ({ url: img.url, orden, esPortada: img.esPortada }));
+  return imagenes.map((img, orden) => ({
+    url: img.url,
+    orden,
+    esPortada: img.esPortada,
+    leyenda: img.leyenda,
+    alt: img.alt,
+  }));
 }
 
 export async function crearNoticia(entrada: EntradaNoticia): Promise<Resultado<{ id: string }>> {

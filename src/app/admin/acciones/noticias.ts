@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { texto, type EstadoFormulario } from "@/lib/formulario";
 import { exigirAdmin } from "@/lib/sesion";
-import { borrarImagenSubida, guardarImagenSubida } from "@/services/imagenes";
+import { borrarImagenSubida, guardarImagenSubida, idImagenDeUrl } from "@/services/imagenes";
 import {
   actualizarNoticia,
   cambiarEstadoNoticia as cambiarEstadoEnServicio,
@@ -23,7 +23,7 @@ async function imagenesDelFormulario(
   const portada = texto(formData, "portada");
   const imagenes = actuales
     .filter((url) => !quitar.has(url))
-    .map((url) => ({ url, esPortada: url === portada }));
+    .map((url) => ({ url, esPortada: url === portada, ...textosDeFoto(formData, url) }));
   const nuevas: string[] = [];
 
   for (const archivo of formData.getAll("fotos")) {
@@ -34,11 +34,17 @@ async function imagenesDelFormulario(
       return subida;
     }
     nuevas.push(subida.url);
-    imagenes.push({ url: subida.url, esPortada: false });
+    imagenes.push({ url: subida.url, esPortada: false, leyenda: "", alt: "" });
   }
 
   if (imagenes.length > 0 && !imagenes.some((img) => img.esPortada)) imagenes[0].esPortada = true;
   return { ok: true, imagenes, nuevas };
+}
+
+function textosDeFoto(formData: FormData, url: string) {
+  const id = idImagenDeUrl(url);
+  if (!id) return { leyenda: "", alt: "" };
+  return { leyenda: texto(formData, `leyenda_${id}`), alt: texto(formData, `alt_${id}`) };
 }
 
 function leer(formData: FormData, imagenes: ImagenNoticia[]): EntradaNoticia {
