@@ -8,6 +8,7 @@ import { TarjetaTextosInicio } from "@/components/admin/TarjetaTextosInicio";
 import {
   ARCHIVO_OFICIAL,
   HERO_ALIADOS_OFICIAL,
+  HERO_VOCES_OFICIAL,
   HERO_EVENTOS_OFICIAL,
   HERO_FORMACION_OFICIAL,
   HERO_PRINCIPAL_OFICIAL,
@@ -116,6 +117,21 @@ async function Contenido({ searchParams }: { searchParams: Promise<{ ok?: string
               El banner de la página Aliados, con el mismo alto y el mismo velo azul que el de Noticias. Mejor una
               foto <strong>horizontal</strong> de al menos <strong>1600 px</strong> de ancho (mínimo 400 px), JPG, PNG o
               WebP de hasta {MAX_MB_IMAGEN} MB. Se recorta al centro, así que deja lo importante en el medio.
+            </>
+          }
+        />
+        <TarjetaImagenMarca
+          campo="heroVocesUrl"
+          titulo="Imagen de Voces del sector"
+          urlActual={marca.heroVocesUrl ?? HERO_VOCES_OFICIAL}
+          esOriginal={marca.heroVocesUrl === null}
+          posicion="50% 42%"
+          textoBanner="Voces del sector"
+          indicaciones={
+            <>
+              El banner de la página Voces del sector, con el mismo alto y el mismo velo azul que el de Noticias. Mejor
+              una foto <strong>horizontal</strong> de al menos <strong>1600 px</strong> de ancho (mínimo 400 px), JPG,
+              PNG o WebP de hasta {MAX_MB_IMAGEN} MB. Se recorta al centro, así que deja lo importante en el medio.
             </>
           }
         />

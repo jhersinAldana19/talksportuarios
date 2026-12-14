@@ -116,12 +116,13 @@ export async function borrarImagenSubida(url: string | null | undefined) {
 export async function borrarImagenSiQuedaLibre(url: string | null | undefined) {
   const id = idImagenDeUrl(url);
   if (!id || !url) return;
-  const [enNotas, enCarrusel, enDestacados] = await Promise.all([
+  const [enNotas, enCarrusel, enDestacados, enArticulos] = await Promise.all([
     prisma.noticiaImagen.count({ where: { url } }),
     prisma.slideCarrusel.count({ where: { imagenUrl: url } }),
     prisma.destacado.count({ where: { imagenUrl: url } }),
+    prisma.articuloImagen.count({ where: { url } }),
   ]);
-  if (enNotas + enCarrusel + enDestacados === 0) await borrarImagenes([id]);
+  if (enNotas + enCarrusel + enDestacados + enArticulos === 0) await borrarImagenes([id]);
 }
 
 /** Tras guardar una ficha: si la imagen cambió, se borra la anterior subida al panel. */

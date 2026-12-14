@@ -55,17 +55,26 @@ export function Footer({
           <h2 className="text-sm font-medium text-white">{t.secciones}</h2>
           <ul className="text-sm">
             <li><Link href={ruta(idioma, "/talks")} className="hover:text-white">{t.talks}</Link></li>
+            <li><Link href={ruta(idioma, "/voces")} className="hover:text-white">{t.voces}</Link></li>
             <li><Link href={ruta(idioma, "/noticias")} className="hover:text-white">{t.noticias}</Link></li>
             <li><Link href={ruta(idioma, "/eventos")} className="hover:text-white">{t.eventos}</Link></li>
             <li><Link href={ruta(idioma, "/formacion")} className="hover:text-white">{t.formacion}</Link></li>
             <li><Link href={ruta(idioma, "/aliados")} className="hover:text-white">{t.aliados}</Link></li>
-            <li><Link href={ruta(idioma, "/contacto")} className="hover:text-white">{t.contacto}</Link></li>
           </ul>
         </nav>
 
         <div>
           <h2 className="text-sm font-medium text-white">{t.siguenos}</h2>
           <ul className="text-sm">
+            <li>
+              <Link href={ruta(idioma, "/contacto")} className="pie-red hover:text-white">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M4 6.5h16v11H4z" />
+                  <path d="M4 7l8 6 8-6" />
+                </svg>
+                {t.contacto}
+              </Link>
+            </li>
             <li>
               <a href={youtubeUrl} target="_blank" rel="noopener" className="pie-red hover:text-white">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">

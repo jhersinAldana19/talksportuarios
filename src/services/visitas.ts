@@ -61,6 +61,7 @@ const PAGINAS_FIJAS: Record<string, string> = {
   "/": "Inicio",
   "/talks": "Talks",
   "/noticias": "Noticias",
+  "/voces": "Voces del sector",
   "/eventos": "Eventos",
   "/aliados": "Aliados",
   "/contacto": "Contacto",
@@ -82,16 +83,23 @@ export async function visitasPorPagina() {
   const slugsNota = lista.flatMap((item) =>
     item.ruta.startsWith("/noticias/") ? [item.ruta.slice("/noticias/".length)] : [],
   );
-  const [talks, notas] = await Promise.all([
+  const slugsVoz = lista.flatMap((item) =>
+    item.ruta.startsWith("/voces/") ? [item.ruta.slice("/voces/".length)] : [],
+  );
+  const [talks, notas, voces] = await Promise.all([
     slugsTalk.length
       ? prisma.talk.findMany({ where: { slug: { in: slugsTalk } }, select: { slug: true, titulo: true } })
       : [],
     slugsNota.length
       ? prisma.noticia.findMany({ where: { slug: { in: slugsNota } }, select: { slug: true, titulo: true } })
       : [],
+    slugsVoz.length
+      ? prisma.articulo.findMany({ where: { slug: { in: slugsVoz } }, select: { slug: true, titulo: true } })
+      : [],
   ]);
   const tituloTalk = new Map(talks.map((talk) => [talk.slug, talk.titulo]));
   const tituloNota = new Map(notas.map((nota) => [nota.slug, nota.titulo]));
+  const tituloVoz = new Map(voces.map((voz) => [voz.slug, voz.titulo]));
 
   return lista.map((item) => {
     const fija = PAGINAS_FIJAS[item.ruta];
@@ -99,6 +107,7 @@ export async function visitasPorPagina() {
       fija ??
       (item.ruta.startsWith("/talks/") ? tituloTalk.get(item.ruta.slice("/talks/".length)) : undefined) ??
       (item.ruta.startsWith("/noticias/") ? tituloNota.get(item.ruta.slice("/noticias/".length)) : undefined) ??
+      (item.ruta.startsWith("/voces/") ? tituloVoz.get(item.ruta.slice("/voces/".length)) : undefined) ??
       item.ruta;
     return { ...item, titulo };
   });

@@ -9,6 +9,7 @@ const es = {
   aliados: "Aliados",
   contacto: "Contacto",
   formacion: "Formación",
+  voces: "Voces del sector",
   panel: "Ingresar",
   unete: "Únete a la comunidad",
   abrirMenu: "Abrir menú",
@@ -77,6 +78,14 @@ const es = {
   imagenDe: (n: number) => `Imagen ${n}`,
   descripcionNoticias:
     "Notas de Talks Portuarios sobre el sector marítimo-portuario peruano: visitas, encuentros y lo que ocurre en la comunidad.",
+  vocesBajada: "Artículos técnicos del sector portuario y logístico.",
+  vocesVacio: "Todavía no hay artículos publicados.",
+  imprimir: "Imprimir",
+  copiarEnlace: "Copiar enlace",
+  descargarTexto: "Descargar texto",
+  copiado: "Copiado",
+  descripcionVoces:
+    "Artículos técnicos de Talks Portuarios sobre el sector portuario y logístico: mantenimiento, operaciones y gestión de activos.",
   descripcionTalks:
     "Charlas con expertos del sector marítimo-portuario peruano: agenciamiento, comercio exterior, logística, liderazgo y más. Series Talks, Next Generation y Ediciones Especiales.",
   descripcionEventos:
@@ -167,6 +176,7 @@ const en: typeof es = {
   aliados: "Partners",
   contacto: "Contact",
   formacion: "Training",
+  voces: "Sector voices",
   panel: "Sign in",
   unete: "Join the community",
   abrirMenu: "Open menu",
@@ -240,6 +250,14 @@ const en: typeof es = {
   imagenDe: (n: number) => `Image ${n}`,
   descripcionNoticias:
     "Stories from Talks Portuarios on the Peruvian maritime and port sector: visits, meetings and what is happening in the community.",
+  vocesBajada: "Technical articles on the port and logistics sector.",
+  vocesVacio: "No articles have been published yet.",
+  imprimir: "Print",
+  copiarEnlace: "Copy link",
+  descargarTexto: "Download text",
+  copiado: "Copied",
+  descripcionVoces:
+    "Technical articles from Talks Portuarios on the port and logistics sector: maintenance, operations and asset management.",
   descripcionTalks:
     "Talks with experts from the Peruvian maritime and port sector: agency, foreign trade, logistics, leadership and more. Talks, Next Generation and Special Editions.",
   descripcionEventos:

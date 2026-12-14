@@ -1,20 +1,23 @@
 import type { MetadataRoute } from "next";
 import { SITIO } from "@/lib/sitio";
 import { listarSlugsAliados } from "@/services/aliados";
+import { listarSlugsArticulos } from "@/services/articulos";
 import { listarSlugsNoticias } from "@/services/noticias";
 import { listarSlugsTalks } from "@/services/talks";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [talks, aliados, noticias] = await Promise.all([
+  const [talks, aliados, noticias, voces] = await Promise.all([
     listarSlugsTalks(),
     listarSlugsAliados(),
     listarSlugsNoticias(),
+    listarSlugsArticulos(),
   ]);
 
   const fijas = [
     "",
     "/talks",
     "/noticias",
+    "/voces",
     "/eventos",
     "/formacion",
     "/aliados",
@@ -23,6 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/politica-de-seguridad",
     ...talks.map((slug) => `/talks/${slug}`),
     ...noticias.map((slug) => `/noticias/${slug}`),
+    ...voces.map((slug) => `/voces/${slug}`),
     ...aliados.map((slug) => `/aliados/${slug}`),
   ];
 

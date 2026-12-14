@@ -64,7 +64,10 @@ export function TarjetaImagenMarca({
   const vista = elegida?.url ?? urlActual;
   const esCirculo = campo === "heroPrincipalUrl" || campo === "heroUrl";
   const esBanner =
-    campo === "heroFormacionUrl" || campo === "heroEventosUrl" || campo === "heroAliadosUrl";
+    campo === "heroFormacionUrl" ||
+    campo === "heroEventosUrl" ||
+    campo === "heroAliadosUrl" ||
+    campo === "heroVocesUrl";
   const ocupado = subiendo || restaurando;
 
   function usarArchivo(archivo: File) {

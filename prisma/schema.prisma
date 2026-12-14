@@ -159,6 +159,39 @@ model NoticiaImagen {
   @@index([noticiaId, orden])
 }
 
+/// Artículo técnico de Voces del sector. El texto y la foto se administran en el panel.
+model Articulo {
+  id               String           @id @default(cuid())
+  slug             String           @unique
+  titulo           String
+  /// Una o dos frases para el listado. Vacío: se usa el primer párrafo.
+  extracto         String?          @db.Text
+  /// Párrafos separados por una línea en blanco. ## subtítulo. Líneas «- » lista. «1. » pasos.
+  contenido        String           @db.Text
+  fechaPublicacion DateTime
+  autor            String           @default("Talks Portuarios")
+  estado           Estado           @default(BORRADOR)
+  /// Contenido patrocinado: se muestra con etiqueta visible (D.Leg. 1044).
+  patrocinado      Boolean          @default(false)
+  imagenes         ArticuloImagen[]
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([estado, fechaPublicacion])
+}
+
+model ArticuloImagen {
+  id         String   @id @default(cuid())
+  articuloId String
+  articulo   Articulo @relation(fields: [articuloId], references: [id], onDelete: Cascade)
+  /// Ruta /imagenes/<id>.webp o una foto de /voces/ que viene con el sitio.
+  url        String
+  orden      Int      @default(0)
+  esPortada  Boolean  @default(false)
+
+  @@index([articuloId, orden])
+}
+
 /// Imagen de la franja de Noticias. Se carga desde el panel, aparte de las fotos de la nota.
 model SlideCarrusel {
   id        String   @id @default(cuid())
@@ -362,6 +395,8 @@ model ConfiguracionSitio {
   heroEventosUrl   String?
   /// Foto del hero de /aliados (banner como el de Noticias). Null = foto oficial.
   heroAliadosUrl   String?
+  /// Foto del hero de /voces (banner como el de Noticias). Null = foto oficial.
+  heroVocesUrl     String?
   /// Título grande (h1) del inicio. Null = texto oficial.
   heroTitulo      String?
   /// Frase bajo el título del inicio. Null = lema oficial.

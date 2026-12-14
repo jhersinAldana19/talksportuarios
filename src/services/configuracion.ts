@@ -38,6 +38,7 @@ function aMarca(fila: {
   heroFormacionUrl?: string | null;
   heroEventosUrl?: string | null;
   heroAliadosUrl?: string | null;
+  heroVocesUrl?: string | null;
   heroTitulo?: string | null;
   heroSubtitulo?: string | null;
   heroNoticiasTitulo?: string | null;
@@ -53,6 +54,7 @@ function aMarca(fila: {
     heroFormacionUrl: fila.heroFormacionUrl ?? null,
     heroEventosUrl: fila.heroEventosUrl ?? null,
     heroAliadosUrl: fila.heroAliadosUrl ?? null,
+    heroVocesUrl: fila.heroVocesUrl ?? null,
     heroTitulo: fila.heroTitulo ?? null,
     heroSubtitulo: fila.heroSubtitulo ?? null,
     heroNoticiasTitulo: fila.heroNoticiasTitulo ?? null,
@@ -126,6 +128,7 @@ function validar(marca: MarcaSitio): string | null {
     marca.heroFormacionUrl,
     marca.heroEventosUrl,
     marca.heroAliadosUrl,
+    marca.heroVocesUrl,
   ];
   if (!imagenes.every(rutaValida)) {
     return "Imagen no válida.";
@@ -160,6 +163,7 @@ function idsImagenes(...marcas: (MarcaSitio | null)[]): Set<string> {
       marca.heroFormacionUrl,
       marca.heroEventosUrl,
       marca.heroAliadosUrl,
+      marca.heroVocesUrl,
     ]) {
       const id = idImagenDeUrl(url);
       if (id) ids.add(id);

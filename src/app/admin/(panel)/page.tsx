@@ -14,12 +14,14 @@ import {
   IconoInvitados,
   IconoNoticias,
   IconoPartners,
+  IconoVoces,
   IconoTalks,
 } from "@/components/admin/iconos-panel";
 import { contarConsultasPendientes } from "@/services/consultas";
 import { resumenVisitasSitio, visitasPorDia, visitasPorPagina, visitasPorPais } from "@/services/visitas";
 import { contarInvitadosAdmin } from "@/services/invitados";
 import { contarEventosAdmin } from "@/services/eventos";
+import { contarArticulosAdmin } from "@/services/articulos";
 import { contarNoticiasAdmin, visitasNoticiasPorAnioAdmin } from "@/services/noticias";
 import { contarPartnersAdmin } from "@/services/partners";
 import { contarTalksAdmin, visitasPorAnioAdmin } from "@/services/talks";
@@ -42,7 +44,7 @@ async function Inicio({ searchParams }: { searchParams: Promise<{ vista?: string
   await connection();
   const { vista } = await searchParams;
   const audiencia = vista === "audiencia";
-  const [talks, eventos, invitados, partners, visitas, noticias, visitasNoticias, pendientes, visitasSitio, paises, dias, paginas] =
+  const [talks, eventos, invitados, partners, visitas, noticias, voces, visitasNoticias, pendientes, visitasSitio, paises, dias, paginas] =
     await Promise.all([
       contarTalksAdmin(),
       contarEventosAdmin(),
@@ -50,6 +52,7 @@ async function Inicio({ searchParams }: { searchParams: Promise<{ vista?: string
       contarPartnersAdmin(),
       visitasPorAnioAdmin(),
       contarNoticiasAdmin(),
+      contarArticulosAdmin(),
       visitasNoticiasPorAnioAdmin(),
       contarConsultasPendientes(),
       resumenVisitasSitio(),
@@ -90,6 +93,14 @@ async function Inicio({ searchParams }: { searchParams: Promise<{ vista?: string
       unidad: noticias.publicados === 1 ? "publicada" : "publicadas",
       detalle: `${noticias.borradores} en borrador`,
       Icono: IconoNoticias,
+    },
+    {
+      href: "/admin/voces",
+      nombre: "Voces",
+      numero: voces.publicados,
+      unidad: voces.publicados === 1 ? "publicado" : "publicados",
+      detalle: `${voces.borradores} en borrador`,
+      Icono: IconoVoces,
     },
     {
       href: "/admin/invitados",

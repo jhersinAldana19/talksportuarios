@@ -16,6 +16,8 @@ export type MarcaSitio = {
   heroEventosUrl: string | null;
   /** Foto del hero de /aliados. Null = HERO_ALIADOS_OFICIAL. */
   heroAliadosUrl: string | null;
+  /** Foto del hero de /voces. Null = HERO_VOCES_OFICIAL. */
+  heroVocesUrl: string | null;
   /** Título grande (h1) del inicio. Null = TITULO_HERO_OFICIAL. */
   heroTitulo: string | null;
   /** Frase bajo el título del inicio. Null = SUBTITULO_HERO_OFICIAL. */
@@ -38,6 +40,8 @@ export const HERO_FORMACION_OFICIAL = "/formacion-talks.webp";
 export const HERO_EVENTOS_OFICIAL = "/hero-eventos.webp";
 /** Foto del banner de /aliados cuando el panel no ha subido otra. */
 export const HERO_ALIADOS_OFICIAL = "/hero-aliados.webp";
+/** Foto del banner de /voces cuando el panel no ha subido otra. */
+export const HERO_VOCES_OFICIAL = "/hero-voces.webp";
 
 /** Imágenes de la marca que se suben desde el panel. */
 export type CampoImagenMarca =
@@ -46,6 +50,7 @@ export type CampoImagenMarca =
   | "heroFormacionUrl"
   | "heroEventosUrl"
   | "heroAliadosUrl"
+  | "heroVocesUrl"
   | "logoUrl"
   | "logoContrasteUrl";
 
@@ -55,6 +60,7 @@ export const CAMPOS_IMAGEN_MARCA: CampoImagenMarca[] = [
   "heroFormacionUrl",
   "heroEventosUrl",
   "heroAliadosUrl",
+  "heroVocesUrl",
   "logoUrl",
   "logoContrasteUrl",
 ];
@@ -66,6 +72,7 @@ export const ARCHIVO_OFICIAL: Record<CampoImagenMarca, string> = {
   heroFormacionUrl: HERO_FORMACION_OFICIAL,
   heroEventosUrl: HERO_EVENTOS_OFICIAL,
   heroAliadosUrl: HERO_ALIADOS_OFICIAL,
+  heroVocesUrl: HERO_VOCES_OFICIAL,
   logoUrl: "/marca/logo-positivo.png",
   logoContrasteUrl: "/marca/logo-contraste.png",
 };
@@ -87,6 +94,7 @@ export const MARCA_OFICIAL: MarcaSitio = {
   heroFormacionUrl: null,
   heroEventosUrl: null,
   heroAliadosUrl: null,
+  heroVocesUrl: null,
   heroTitulo: null,
   heroSubtitulo: null,
   heroNoticiasTitulo: null,

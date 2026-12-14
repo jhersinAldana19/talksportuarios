@@ -32,14 +32,14 @@ export function Header({
   const ruta = usePathname();
   const base = sinPrefijo(ruta);
   const menu = useRef<HTMLDetailsElement>(null);
-  const enlaces = [
+  const secciones = [
     { href: "/", texto: t.inicio },
     { href: "/talks", texto: t.talks },
+    { href: "/voces", texto: t.voces },
     { href: "/noticias", texto: t.noticias },
     { href: "/eventos", texto: t.eventos },
     { href: "/formacion", texto: t.formacion },
     { href: "/aliados", texto: t.aliados },
-    { href: "/contacto", texto: t.contacto },
   ];
 
   function cerrarMenu() {
@@ -304,7 +304,7 @@ export function Header({
           .cabecera-cta { display: inline-flex; }
           .cabecera-hamburguesa { display: none; }
         }
-        @media (min-width: 1024px) and (max-width: 1200px) {
+        @media (min-width: 1024px) and (max-width: 1400px) {
           .cabecera-barra { gap: 0.65rem; }
           .cabecera-acciones { gap: 0.6rem; }
           .cabecera-nav a { padding-inline: 0.4rem; }
@@ -320,7 +320,7 @@ export function Header({
         <div className="cabecera-acciones">
           <nav aria-label={t.menuPrincipal} className="cabecera-nav">
             <ul>
-              {enlaces.map((e) => {
+              {secciones.map((e) => {
                 const activa = rutaActiva(e.href, base);
                 return (
                   <li key={e.href}>
@@ -359,7 +359,7 @@ export function Header({
             </summary>
             <nav aria-label={t.menuMovil} className="cabecera-movil hidden group-open:block">
               <ul className="cabecera-movil-lista">
-                {enlaces.map((e) => {
+                {secciones.map((e) => {
                   const activa = rutaActiva(e.href, base);
                   return (
                     <li key={e.href}>
