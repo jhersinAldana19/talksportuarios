@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { guardarArticulo } from "@/app/admin/acciones/articulos";
 import { CampoImagenes } from "@/components/admin/CampoImagen";
+import { EditorArticulo } from "@/components/admin/EditorArticulo";
 import { alerta, ayuda, campo, campoFecha, etiqueta, enviar } from "@/components/admin/clases";
 import { SelectorMarca } from "@/components/SelectorMarca";
 import type { EstadoFormulario } from "@/lib/formulario";
@@ -108,21 +109,14 @@ export function FormularioArticulo({ articulo }: { articulo: ValoresArticulo }) 
           <textarea name="extracto" rows={2} defaultValue={articulo.extracto} className={campo} />
           <span className={ayuda}>Una o dos frases para el listado. Si lo dejas vacío, se usa el primer párrafo.</span>
         </label>
-        <label className="mt-4 block">
+        <div className="mt-4">
           <span className={etiqueta}>Texto</span>
-          <textarea
-            name="contenido"
-            required
-            rows={18}
-            defaultValue={articulo.contenido}
-            className={campo}
-            placeholder={"Primer párrafo.\n\n## Subtítulo\n\n- Un punto de la lista\n- Otro punto"}
-          />
+          <EditorArticulo inicial={articulo.contenido} />
           <span className={ayuda}>
-            Separa los párrafos con una línea en blanco. Una línea que empieza con ## es un subtítulo. Varias líneas
-            seguidas que empiezan con - forman una lista. Varias que empiezan con 1. 2. 3. forman pasos.
+            Puedes escribir, pegar desde Word o copiar una imagen (por ejemplo de WhatsApp) y pegarla donde esté el
+            cursor. Si una foto no entra, súbela con el botón de imagen.
           </span>
-        </label>
+        </div>
         <label className="mt-4 flex items-center gap-2 text-sm">
           <input type="checkbox" name="patrocinado" defaultChecked={articulo.patrocinado} />
           Contenido patrocinado

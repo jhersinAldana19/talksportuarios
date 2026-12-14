@@ -5,7 +5,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { PanelArticulo } from "@/components/PanelArticulo";
 import { ui } from "@/i18n/interfaz";
 import { formatearFecha } from "@/lib/formato";
+import { aplicarPartesHtml, esHtml, partesDeHtml, textoPlanoDe } from "@/lib/html-articulo";
 import { idiomaDe, ruta, type ParamsIdiomaSlug } from "@/lib/idioma";
+import { sanitizarHtmlArticulo } from "@/lib/sanitizar-articulo";
 import { metas } from "@/lib/metas";
 import { SITIO } from "@/lib/sitio";
 import {
@@ -82,20 +84,25 @@ export default async function PaginaArticulo({ params }: ParamsIdiomaSlug) {
     notFound();
   }
 
-  const bloques = bloquesDe(articulo.contenido);
+  const htmlBase = esHtml(articulo.contenido) ? sanitizarHtmlArticulo(articulo.contenido) : "";
+  const bloques = htmlBase ? [] : bloquesDe(articulo.contenido);
+  const partesHtml = htmlBase ? partesDeHtml(htmlBase) : [];
   const [titulo, lead, ...traducidos] = await Promise.all([
     traducirTexto(idioma, articulo.titulo),
     traducirTexto(idioma, articulo.extracto?.trim() || ""),
-    ...textosDe(bloques).map((texto) => traducirTexto(idioma, texto)),
+    ...(htmlBase ? partesHtml : textosDe(bloques)).map((texto) => traducirTexto(idioma, texto)),
   ]);
-  const cuerpo = conTextos(bloques, traducidos);
-  const textoPlano = cuerpo
-    .map((bloque) => {
-      if (bloque.tipo === "titulo") return bloque.texto;
-      if (bloque.tipo === "lista" || bloque.tipo === "pasos") return bloque.items.map((item) => `• ${item}`).join("\n");
-      return bloque.texto;
-    })
-    .join("\n\n");
+  const cuerpo = htmlBase ? [] : conTextos(bloques, traducidos);
+  const htmlTraducido = htmlBase ? aplicarPartesHtml(htmlBase, traducidos) : "";
+  const textoPlano = htmlTraducido
+    ? textoPlanoDe(htmlTraducido)
+    : cuerpo
+        .map((bloque) => {
+          if (bloque.tipo === "titulo") return bloque.texto;
+          if (bloque.tipo === "lista" || bloque.tipo === "pasos") return bloque.items.map((item) => `• ${item}`).join("\n");
+          return bloque.texto;
+        })
+        .join("\n\n");
   const portada = portadaDe(articulo.imagenes);
   const url = `${SITIO.url}${ruta(idioma, `/voces/${articulo.slug}`)}`;
 
@@ -186,7 +193,16 @@ export default async function PaginaArticulo({ params }: ParamsIdiomaSlug) {
         .voz-cuerpo h2 + ul,
         .voz-cuerpo h2 + ol { margin-top: 0.55rem; }
         .voz-cuerpo ul,
-        .voz-cuerpo ol { margin-bottom: 0; padding-left: 1.15rem; }
+        .voz-cuerpo ol { margin-bottom: 0; padding-left: 1.25rem; }
+        .voz-cuerpo ul { list-style: disc; }
+        .voz-cuerpo ol { list-style: decimal; }
+        .voz-cuerpo a { color: inherit; text-decoration: underline; }
+        .voz-cuerpo img { display: block; max-width: 100%; height: auto; margin: 1rem 0; }
+        .voz-cuerpo blockquote {
+          margin: 1rem 0 0;
+          padding-left: 0.9rem;
+          border-left: 2px solid color-mix(in srgb, var(--texto) 28%, transparent);
+        }
         .voz-cuerpo li + li { margin-top: 0.35rem; }
         .voz-fija { display: none; }
         .voz-panel { display: flex; flex-direction: column; gap: 2rem; color: var(--texto); }
@@ -268,6 +284,9 @@ export default async function PaginaArticulo({ params }: ParamsIdiomaSlug) {
         <img src={portada} alt="" className="voz-foto" />
       ) : null}
       <div className="voz-cuerpo">
+        {htmlTraducido ? (
+          <div dangerouslySetInnerHTML={{ __html: htmlTraducido }} />
+        ) : null}
         {cuerpo.map((bloque, i) => {
           if (bloque.tipo === "titulo") return <h2 key={i}>{bloque.texto}</h2>;
           if (bloque.tipo === "lista") {

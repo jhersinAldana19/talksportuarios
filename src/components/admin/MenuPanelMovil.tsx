@@ -13,11 +13,9 @@ import { Logo } from "@/components/Logo";
  */
 export function MenuPanelMovil({
   logoContrasteUrl,
-  nombre,
   pendientes = 0,
 }: {
   logoContrasteUrl?: string | null;
-  nombre: string;
   pendientes?: number;
 }) {
   const [abierto, setAbierto] = useState(false);
@@ -196,7 +194,7 @@ export function MenuPanelMovil({
           <NavegacionPanel pendientes={pendientes} />
         </div>
         <div className="menu-panel-drawer-pie">
-          <PiePanel nombre={nombre} />
+          <PiePanel />
         </div>
       </div>
     </>

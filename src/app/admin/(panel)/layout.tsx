@@ -31,7 +31,7 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
   return (
     <div className="marco-panel">
       <style>{`
-        .marco-panel { min-height: 100dvh; background: #f7f7fc; }
+        .marco-panel { flex: 1; min-height: 100dvh; background: #f7f7fc; }
         .dark .marco-panel { background: var(--fondo); }
         .barra-panel { background: var(--color-marino); color: var(--color-claro); }
         .barra-escritorio { display: none; }
@@ -343,19 +343,23 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
           border-color: rgb(254 253 253 / 0.12);
         }
         @media (min-width: 768px) {
-          .marco-panel { display: flex; }
+          body:has(.marco-panel) { height: 100%; overflow: hidden; }
+          .marco-panel { display: flex; height: 100%; min-height: 0; overflow: hidden; }
           .barra-panel {
             position: sticky;
             top: 0;
             display: flex;
             flex-direction: column;
             width: 17rem;
-            height: 100dvh;
+            height: 100%;
             flex: none;
+            overflow: hidden;
           }
-          .barra-escritorio { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+          .barra-escritorio { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow: hidden; }
+          .barra-escritorio > .nav-panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+          .barra-panel-pie { flex: none; }
           .barra-movil { display: none; }
-          .zona-panel { flex: 1; min-width: 0; min-height: 100dvh; }
+          .zona-panel { flex: 1; min-width: 0; height: 100%; min-height: 0; overflow: auto; }
           .barra-bienvenida { padding: 1rem 2rem; }
           .barra-bienvenida p { font-size: 1rem; }
           .zona-contenido { padding: 1.75rem 2rem 2.75rem; }
@@ -367,7 +371,7 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
           <Link href="/admin" aria-label="Inicio del panel" className="min-w-0">
             <Logo claro logoContrasteUrl={marca.logoContrasteUrl} />
           </Link>
-          <MenuPanelMovil logoContrasteUrl={marca.logoContrasteUrl} nombre={nombreVisible} pendientes={pendientes} />
+          <MenuPanelMovil logoContrasteUrl={marca.logoContrasteUrl} pendientes={pendientes} />
         </div>
         <div className="barra-escritorio">
           <div className="barra-panel-cabecera">
@@ -377,7 +381,7 @@ async function MarcoPanel({ children }: { children: React.ReactNode }) {
           </div>
           <NavegacionPanel pendientes={pendientes} />
           <div className="barra-panel-pie">
-            <PiePanel nombre={nombreVisible} />
+            <PiePanel />
           </div>
         </div>
       </aside>

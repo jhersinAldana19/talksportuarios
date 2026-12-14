@@ -50,7 +50,7 @@ export function NavegacionPanel({ pendientes = 0 }: { pendientes?: number }) {
           display: flex;
           align-items: center;
           gap: 1.05rem;
-          padding: 0.7rem 1.35rem;
+          padding: 0.55rem 1.35rem;
           border-radius: 0;
           color: rgb(254 253 253 / 0.88);
           font-size: 0.875rem;

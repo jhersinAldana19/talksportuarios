@@ -9,13 +9,14 @@ import { prisma } from "@/lib/prisma";
 /**
  * hero: ancho máx. 2880 (mín. 1280). logo: alto máx. 400, sin pérdida (mín. 60).
  * foto: retrato de invitado, máx. 800 × 800 (mín. 150). ancha: imagen de destacado, ancho máx. 1600 (mín. 400).
+ * cuerpo: foto dentro del artículo, ancho máx. 1600 (mín. 20).
  */
-export type UsoImagen = "hero" | "logo" | "foto" | "ancha";
+export type UsoImagen = "hero" | "logo" | "foto" | "ancha" | "cuerpo";
 
 /** Peso máximo del archivo original (antes de convertirlo). */
 export const MAX_MB_IMAGEN = 10;
 const MAX_BYTES = MAX_MB_IMAGEN * 1024 * 1024;
-const FORMATOS = new Set(["jpeg", "png", "webp"]);
+const FORMATOS = new Set(["jpeg", "png", "webp", "gif"]);
 const RUTA = /^\/imagenes\/([a-z0-9]{20,40})\.webp$/;
 
 type Resultado = { ok: true; url: string } | { ok: false; error: string };
@@ -34,7 +35,7 @@ export async function guardarImagenSubida(archivo: File | null, uso: UsoImagen):
     return { ok: false, error: "El archivo no es una imagen válida." };
   }
   if (!formato || !FORMATOS.has(formato)) {
-    return { ok: false, error: "Formato no admitido. Usa JPG, PNG o WebP." };
+    return { ok: false, error: "Formato no admitido. Usa JPG, PNG, WebP o GIF." };
   }
 
   // rotate() sin argumentos endereza las fotos según la orientación de la cámara.
@@ -60,6 +61,9 @@ export async function guardarImagenSubida(archivo: File | null, uso: UsoImagen):
   }
   if (uso === "ancha" && info.width < 400) {
     return { ok: false, error: `La imagen mide ${info.width} px de ancho. Usa una de al menos 800 px.` };
+  }
+  if (uso === "cuerpo" && info.width < 20) {
+    return { ok: false, error: "La imagen es demasiado pequeña." };
   }
 
   const fila = await prisma.imagen.create({
@@ -116,13 +120,14 @@ export async function borrarImagenSubida(url: string | null | undefined) {
 export async function borrarImagenSiQuedaLibre(url: string | null | undefined) {
   const id = idImagenDeUrl(url);
   if (!id || !url) return;
-  const [enNotas, enCarrusel, enDestacados, enArticulos] = await Promise.all([
+  const [enNotas, enCarrusel, enDestacados, enArticulos, enCuerpo] = await Promise.all([
     prisma.noticiaImagen.count({ where: { url } }),
     prisma.slideCarrusel.count({ where: { imagenUrl: url } }),
     prisma.destacado.count({ where: { imagenUrl: url } }),
     prisma.articuloImagen.count({ where: { url } }),
+    prisma.articulo.count({ where: { contenido: { contains: url } } }),
   ]);
-  if (enNotas + enCarrusel + enDestacados + enArticulos === 0) await borrarImagenes([id]);
+  if (enNotas + enCarrusel + enDestacados + enArticulos + enCuerpo === 0) await borrarImagenes([id]);
 }
 
 /** Tras guardar una ficha: si la imagen cambió, se borra la anterior subida al panel. */

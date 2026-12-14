@@ -1,10 +1,14 @@
 import { cacheLife, cacheTag, updateTag } from "next/cache";
 import { Estado } from "@/generated/prisma/enums";
 import { fechaMediodiaLima } from "@/lib/formato";
+import { htmlDeTextoPlano, primerParrafoDe, textoPlanoDe, urlsDeContenido } from "@/lib/html-articulo";
 import { prisma } from "@/lib/prisma";
+import { sanitizarHtmlArticulo } from "@/lib/sanitizar-articulo";
 import { slugify, slugValido } from "@/lib/slug";
 import { borrarImagenSiQuedaLibre } from "@/services/imagenes";
 import type { Resultado } from "@/services/talks";
+
+export { bloquesDe, type BloqueArticulo } from "@/lib/html-articulo";
 
 const incluirImagenes = { imagenes: { orderBy: { orden: "asc" as const } } };
 
@@ -22,42 +26,10 @@ export type EntradaArticulo = {
   imagenes: ImagenArticulo[];
 };
 
-export type BloqueArticulo =
-  | { tipo: "parrafo"; texto: string }
-  | { tipo: "titulo"; texto: string }
-  | { tipo: "lista"; items: string[] }
-  | { tipo: "pasos"; items: string[] };
-
-function parrafos(texto: string) {
-  return texto
-    .split(/\n\s*\n/)
-    .map((p) => p.trim())
-    .filter(Boolean);
-}
-
-/** El texto del panel: párrafo, subtítulo (##), lista (- ) o pasos (1. ). */
-export function bloquesDe(texto: string): BloqueArticulo[] {
-  return parrafos(texto).map((parte) => {
-    if (parte.startsWith("## ")) return { tipo: "titulo", texto: parte.replace(/^##\s+/, "").trim() };
-    const lineas = parte
-      .split("\n")
-      .map((linea) => linea.trim())
-      .filter(Boolean);
-    if (lineas.length > 0 && lineas.every((linea) => linea.startsWith("- "))) {
-      return { tipo: "lista", items: lineas.map((linea) => linea.slice(2).trim()) };
-    }
-    if (lineas.length > 1 && lineas.every((linea) => /^\d+\.\s/.test(linea))) {
-      return { tipo: "pasos", items: lineas.map((linea) => linea.replace(/^\d+\.\s/, "").trim()) };
-    }
-    return { tipo: "parrafo", texto: lineas.join(" ") };
-  });
-}
-
 export function extractoDe(articulo: { extracto: string | null; contenido: string }) {
   const propio = articulo.extracto?.trim();
   if (propio) return propio;
-  const primero = bloquesDe(articulo.contenido).find((bloque) => bloque.tipo === "parrafo");
-  const texto = primero && primero.tipo === "parrafo" ? primero.texto : "";
+  const texto = primerParrafoDe(articulo.contenido);
   return texto.length > 180 ? `${texto.slice(0, 177).trimEnd()}…` : texto;
 }
 
@@ -71,7 +43,8 @@ function rutaDeImagen(url: string) {
 
 function preparar(entrada: EntradaArticulo) {
   const titulo = entrada.titulo.trim();
-  const contenido = entrada.contenido.trim();
+  const contenido = sanitizarHtmlArticulo(htmlDeTextoPlano(entrada.contenido));
+  const visible = textoPlanoDe(contenido);
   const autor = entrada.autor.trim() || "Talks Portuarios";
   const extracto = entrada.extracto.trim();
   const slug = slugify(entrada.slug.trim() || titulo);
@@ -81,10 +54,10 @@ function preparar(entrada: EntradaArticulo) {
     return { ok: false as const, error: "El título tiene que decir de qué trata el artículo." };
   }
   if (!slugValido(slug)) return { ok: false as const, error: "La dirección del artículo no es válida." };
-  if (bloquesDe(contenido).length === 0 || contenido.length < 80) {
+  if (visible.length < 80) {
     return { ok: false as const, error: "Escribe el texto del artículo." };
   }
-  if (contenido.length > 40000) return { ok: false as const, error: "El texto es demasiado largo." };
+  if (contenido.length > 100000) return { ok: false as const, error: "El texto es demasiado largo." };
   if (!fecha) return { ok: false as const, error: "La fecha no es válida." };
   if (autor.length > 120) return { ok: false as const, error: "El nombre del autor es demasiado largo." };
   if (extracto.length > 400) return { ok: false as const, error: "El extracto es demasiado largo." };
@@ -192,6 +165,8 @@ export async function actualizarArticulo(id: string, entrada: EntradaArticulo): 
   const { imagenes, fecha, ...resto } = preparado.datos;
   const urlsNuevas = new Set(imagenes.map((img) => img.url));
   const sobrantes = actual.imagenes.filter((img) => !urlsNuevas.has(img.url));
+  const cuerpoViejo = new Set(urlsDeContenido(actual.contenido));
+  const cuerpoNuevo = new Set(urlsDeContenido(resto.contenido));
 
   await prisma.articulo.update({
     where: { id },
@@ -201,7 +176,11 @@ export async function actualizarArticulo(id: string, entrada: EntradaArticulo): 
       imagenes: { deleteMany: {}, create: datosImagenes(imagenes) },
     },
   });
-  await Promise.all(sobrantes.map((img) => borrarImagenSiQuedaLibre(img.url)));
+  const fotosQuitadas = [
+    ...sobrantes.map((img) => img.url),
+    ...[...cuerpoViejo].filter((url) => !cuerpoNuevo.has(url)),
+  ];
+  await Promise.all(fotosQuitadas.map((url) => borrarImagenSiQuedaLibre(url)));
   updateTag("voces");
   updateTag(`voz:${resto.slug}`);
   if (actual.slug !== resto.slug) updateTag(`voz:${actual.slug}`);
@@ -229,8 +208,9 @@ export async function cambiarEstadoArticulo(id: string, estado: string): Promise
 export async function eliminarArticulo(id: string): Promise<Resultado<{ id: string }>> {
   const actual = await prisma.articulo.findUnique({ where: { id }, include: incluirImagenes });
   if (!actual) return { ok: false, error: "Ese artículo ya no existe." };
+  const fotos = [...new Set([...actual.imagenes.map((img) => img.url), ...urlsDeContenido(actual.contenido)])];
   await prisma.articulo.delete({ where: { id } });
-  await Promise.all(actual.imagenes.map((img) => borrarImagenSiQuedaLibre(img.url)));
+  await Promise.all(fotos.map((url) => borrarImagenSiQuedaLibre(url)));
   updateTag("voces");
   updateTag(`voz:${actual.slug}`);
   return { ok: true, datos: { id } };

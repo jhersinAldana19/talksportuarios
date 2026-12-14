@@ -2,11 +2,8 @@ import Link from "next/link";
 import { BotonCerrarSesion } from "@/components/admin/BotonCerrarSesion";
 import { IconoVerSitio } from "@/components/admin/iconos-panel";
 
-/** Pie de la barra: sitio público, quién está dentro y salir. */
-export function PiePanel({ nombre }: { nombre: string }) {
-  const rol = "Administrador";
-  const muestraRol = nombre.trim().toLowerCase() !== rol.toLowerCase();
-
+/** Pie de la barra: sitio público y salir. El nombre ya está en «Bienvenido». */
+export function PiePanel() {
   return (
     <div className="pie-panel">
       <style>{`
@@ -35,8 +32,8 @@ export function PiePanel({ nombre }: { nombre: string }) {
           text-align: left;
         }
         .pie-panel-sitio {
-          margin-bottom: 0.85rem;
-          padding-bottom: 0.85rem;
+          margin-bottom: 0.35rem;
+          padding-bottom: 0.65rem;
           border-bottom: 1px solid rgb(254 253 253 / 0.22);
         }
         .pie-panel-sitio:hover,
@@ -52,19 +49,6 @@ export function PiePanel({ nombre }: { nombre: string }) {
           height: 1.25rem;
           flex: none;
         }
-        .pie-panel-quien {
-          margin: 0.15rem 0 0.2rem;
-          padding: 0 0.85rem;
-          max-width: 100%;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          white-space: nowrap;
-          font-size: 0.8125rem;
-          line-height: 1.35;
-          font-weight: 400;
-          color: rgb(254 253 253 / 0.72);
-        }
-        .pie-panel-nombre { font-weight: 500; color: rgb(254 253 253 / 0.92); }
       `}</style>
       <Link href="/" target="_blank" rel="noopener noreferrer" className="pie-panel-sitio">
         <span className="pie-panel-icono" aria-hidden="true">
@@ -72,10 +56,6 @@ export function PiePanel({ nombre }: { nombre: string }) {
         </span>
         Ver sitio público
       </Link>
-      <p className="pie-panel-quien">
-        <span className="pie-panel-nombre">{nombre}</span>
-        {muestraRol ? <span> · {rol}</span> : null}
-      </p>
       <BotonCerrarSesion />
     </div>
   );
