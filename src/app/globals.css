@@ -2,6 +2,7 @@
 
 /* Perfiles de Chrome/Edge de pruebas locales; no escanear (bloquean Turbopack). */
 @source not "../../tmp-verificacion";
+@source not "../../tmp-chrome-formacion";
 
 /* El tema oscuro se activa con la clase .dark en <html> (botón del header + preferencia del sistema). */
 @custom-variant dark (&:where(.dark, .dark *));

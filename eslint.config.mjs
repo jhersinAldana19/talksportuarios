@@ -16,6 +16,7 @@ const eslintConfig = defineConfig([
     "src/generated/**",
     // Perfil de navegador de pruebas locales (archivos bloqueados).
     "tmp-verificacion/**",
+    "tmp-chrome-formacion/**",
   ]),
 ]);
 

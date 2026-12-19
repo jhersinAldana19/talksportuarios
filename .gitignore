@@ -24,6 +24,7 @@
 .DS_Store
 *.pem
 /tmp-verificacion/
+/tmp-chrome-formacion/
 
 # debug
 npm-debug.log*

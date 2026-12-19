@@ -356,17 +356,18 @@ export default async function InicioPage({ params }: ParamsIdioma) {
               border-bottom: 1px solid var(--borde);
             }
             .inicio-noticias {
-              display: flex;
-              flex-wrap: wrap;
-              align-items: flex-start;
+              display: grid;
+              grid-template-columns: repeat(3, minmax(0, 1fr));
+              align-items: start;
               gap: 1.25rem;
               margin: 1.15rem 0 0;
               padding: 0;
               list-style: none;
             }
-            .inicio-noticias li { flex: 0 1 15.5rem; width: min(100%, 15.5rem); min-width: 0; }
+            /* Siempre en una fila de 3 (las 3 noticias más recientes); en celular, una debajo de otra. */
+            .inicio-noticias li { min-width: 0; }
             @media (max-width: 639px) {
-              .inicio-noticias li { flex-basis: 100%; width: 100%; }
+              .inicio-noticias { grid-template-columns: minmax(0, 1fr); }
             }
             .inicio-noticias,
             .inicio-noticias h3 {
