@@ -8,8 +8,9 @@ export function idiomaDe(valor: string | undefined | null): Idioma {
 
 /** Quita el prefijo /en para comparar la ruta visible con los enlaces en español. */
 export function sinPrefijo(pathname: string) {
-  if (pathname === "/en") return "/";
-  if (pathname.startsWith("/en/")) return pathname.slice(3) || "/";
+  // /es es la ruta interna que crea proxy.ts; a veces llega aquí y no debe quedar en los enlaces.
+  if (pathname === "/en" || pathname === "/es") return "/";
+  if (pathname.startsWith("/en/") || pathname.startsWith("/es/")) return pathname.slice(3) || "/";
   return pathname;
 }
 
